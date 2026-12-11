@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# ==========================================================================
+# make imagem - monta a imagem de producao com o modelo de servico/modelo.
+#
+# Por baixo, e um `docker build` com dois argumentos (a versao do modelo e o
+# commit do codigo), seguido da anotacao da imagem no Model Registry.
+# ==========================================================================
+set -euo pipefail
+cd "$(dirname "$0")/.."
+V="\033[92m"; R="\033[91m"; C="\033[90m"; N="\033[1m"; F="\033[0m"
+
+if [ ! -f servico/Dockerfile ]; then
+  echo -e "  ${R}❌${F} falta o arquivo ${N}servico/Dockerfile${F}: você o escreve na seção 1.4 do roteiro."
+  echo "     Travou? make gabarito e=1"
+  exit 1
+fi
+if [ ! -f servico/modelo/modelo.json ]; then
+  echo -e "  ${R}❌${F} servico/modelo está vazia. Rode antes: ${N}make exportar${F}"
+  exit 1
+fi
+versao=$(sed -n 's/.*"versao": *"\([0-9][0-9]*\)".*/\1/p' servico/modelo/modelo.json | head -1)
+commit=$(git rev-parse --short HEAD 2>/dev/null || echo sem-commit)
+tag="jornada_dados_mlops/antifraude:v${versao}"
+
+echo -e "${C}docker build -f servico/Dockerfile --build-arg MODELO_VERSAO=${versao} --build-arg GIT_COMMIT=${commit} -t ${tag} .${F}"
+docker build -f servico/Dockerfile \
+  --build-arg MODELO_VERSAO="$versao" --build-arg GIT_COMMIT="$commit" \
+  -t "$tag" .
+
+id=$(docker image inspect -f '{{.Id}}' "$tag")
+mb=$(( $(docker image inspect -f '{{.Size}}' "$tag") / 1000 / 1000 ))
+echo
+echo -e "${V}✅ imagem ${tag} montada${F} ${C}(${mb} MB, ${id:7:12})${F}"
+docker compose exec -T jupyter python -W ignore -m servico.marcar "$versao" "$tag" "$id" "$commit"
+echo -e "   ${N}Próximo passo: make testar-imagem${F}"

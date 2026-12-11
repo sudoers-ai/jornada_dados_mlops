@@ -1,0 +1,24 @@
+# ==========================================================================
+# O contexto do build da imagem de producao (servico/Dockerfile) e a raiz do
+# repositorio. Sem este arquivo, o Docker mandaria TUDO para o build: o .git,
+# o .env, os dados, os notebooks...
+#
+# Aqui e o contrario: a primeira linha exclui tudo, e cada `!` libera so o
+# que a imagem precisa. Arquivo novo nao entra na imagem por acidente.
+# (A imagem de ferramentas nao e afetada: o contexto dela e ferramentas/.)
+# ==========================================================================
+*
+
+# o contrato e o pipeline do treino: as mesmas classes que estao dentro do modelo
+!liga/__init__.py
+!liga/contrato.py
+!liga/features.py
+!liga/codificacao.py
+
+# a API da imagem, o autoteste, as bibliotecas e o modelo exportado
+!servico/__init__.py
+!servico/app.py
+!servico/autoteste.py
+!servico/exemplo.json
+!servico/requirements.txt
+!servico/modelo/

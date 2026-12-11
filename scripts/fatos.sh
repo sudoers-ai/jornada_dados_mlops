@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# ==========================================================================
+# Junta o que so o Docker da SUA maquina sabe (imagens, containers) num
+# arquivo que o `make conferir` le de dentro do container.
+#
+#   bash scripts/fatos.sh [etapa]      grava .fatos/*.json
+#
+# O conferir roda dentro do container `jupyter`, que nao enxerga o Docker
+# (de proposito: dar o Docker a um container e dar a ele a sua maquina).
+# ==========================================================================
+set -uo pipefail
+cd "$(dirname "$0")/.."
+mkdir -p .fatos
+etapa="${1:-}"
+
+# etapa 1: a imagem da versao exportada, o autoteste sem rede e o container no ar
+if [ -z "$etapa" ] || [ "$etapa" = "1" ]; then
+  rm -f .fatos/imagem.json .fatos/sem_rede.json .fatos/servico.json .fatos/ferramentas.json
+  versao=$(sed -n 's/.*"versao": *"\([0-9][0-9]*\)".*/\1/p' servico/modelo/modelo.json 2>/dev/null | head -1)
+  docker image inspect jornada_dados_mlops/ferramentas --format '{{json .}}' > .fatos/ferramentas.json 2>/dev/null \
+    || rm -f .fatos/ferramentas.json
+  if [ -n "$versao" ]; then
+    tag="jornada_dados_mlops/antifraude:v${versao}"
+    if docker image inspect "$tag" --format '{{json .}}' > .fatos/imagem.json 2>/dev/null; then
+      saida=$(docker run --rm --network none "$tag" python -m servico.autoteste --json 2>.fatos/sem_rede.erro)
+      codigo=$?
+      erro=$(tail -3 .fatos/sem_rede.erro 2>/dev/null | tr '\n' ' ' | sed 's/["\\]/ /g')
+      rm -f .fatos/sem_rede.erro
+      if [ $codigo -eq 0 ] && [ -n "$saida" ]; then
+        echo "{\"codigo\": 0, \"resultado\": ${saida}}" > .fatos/sem_rede.json
+      else
+        echo "{\"codigo\": ${codigo}, \"erro\": \"${erro}\"}" > .fatos/sem_rede.json
+      fi
+    else
+      rm -f .fatos/imagem.json
+    fi
+  fi
+  docker inspect mlops_servico --format '{{json .}}' > .fatos/servico.json 2>/dev/null || rm -f .fatos/servico.json
+fi
+exit 0

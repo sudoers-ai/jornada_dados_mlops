@@ -1,0 +1,159 @@
+# ==========================================================================
+# Liga Sudoers - MLOps
+#
+#   postgres   o Data Warehouse (e o banco onde o MLflow guarda o historico)
+#   mlflow     o MLflow: experimentos, runs e o Model Registry
+#   jupyter    JupyterLab e as ferramentas da disciplina (make conferir roda aqui)
+#   api        a API de jornada_dados_ml: le o modelo do MLflow ao subir (o "antes")
+#   servico    a imagem de PRODUCAO que voce constroi na etapa 1 (perfil "producao")
+#
+# Repositorio AUTOCONTIDO: nao depende de nenhum outro repo no ar.
+# As portas so ficam visiveis na sua maquina (127.0.0.1).
+# postgres, mlflow, jupyter e api usam a MESMA imagem de ferramentas.
+# O servico usa a SUA imagem, e so ela.
+# ==========================================================================
+name: jornada_dados_mlops
+
+services:
+
+  postgres:
+    image: postgres:16
+    container_name: mlops_postgres
+    environment:
+      TZ: America/Sao_Paulo
+      POSTGRES_USER: sudoers
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: liga_sudoers_dw
+    ports:
+      - "127.0.0.1:${PORTA_POSTGRES:-5470}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./carga/ddl/00_criar_bancos.sql:/docker-entrypoint-initdb.d/00_criar_bancos.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U sudoers -d mlflow"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    networks: [mlops_net]
+
+  mlflow:
+    build: ./ferramentas
+    image: jornada_dados_mlops/ferramentas
+    container_name: mlops_mlflow
+    environment:
+      TZ: America/Sao_Paulo
+      # os agendadores de avaliacao de LLM do MLflow 3: nao usamos, e custam mais de 1 GB de RAM
+      MLFLOW_SERVER_ENABLE_JOB_EXECUTION: "false"
+    # --allowed-hosts: o MLflow recusa pedidos cujo endereco ele nao conhece.
+    #   mlflow:5000  e como o jupyter e a api o chamam, de dentro do Docker
+    #   localhost:*  e como voce o abre no navegador
+    command: >
+      mlflow server
+      --host 0.0.0.0 --port 5000
+      --backend-store-uri postgresql://sudoers:password@postgres:5432/mlflow
+      --artifacts-destination /mlartifacts
+      --workers 1
+      --allowed-hosts "mlflow:5000,localhost:*,127.0.0.1:*"
+    ports:
+      - "127.0.0.1:${PORTA_MLFLOW:-5051}:5000"
+    volumes:
+      - mlartifacts:/mlartifacts
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:5000/health >/dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+    networks: [mlops_net]
+
+  jupyter:
+    image: jornada_dados_mlops/ferramentas
+    container_name: mlops_jupyter
+    # roda com o SEU usuario: os arquivos que ele grava (servico/modelo, notebooks) continuam seus
+    user: "${UID:-1000}:${GID:-1000}"
+    environment:
+      TZ: America/Sao_Paulo
+      PGHOST: postgres
+      PGUSER: sudoers
+      PGPASSWORD: password
+      PGDATABASE: liga_sudoers_dw
+      PYTHONPATH: /app
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      # o nome que aparece como autor dos runs no MLflow
+      LOGNAME: aluno
+      MLFLOW_SUPPRESS_PRINTING_URL_TO_STDOUT: "true"
+      API_URL: http://api:8000
+      SERVICO_URL: http://servico:8000
+      PORTA_MLFLOW: ${PORTA_MLFLOW:-5051}
+      PORTA_API: ${PORTA_API:-8101}
+      PORTA_SERVICO: ${PORTA_SERVICO:-8200}
+    ports:
+      - "127.0.0.1:${PORTA_JUPYTER:-8899}:8888"
+    volumes:
+      - ./:/app
+    working_dir: /app
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mlflow:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8888/api >/dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+    networks: [mlops_net]
+
+  api:
+    image: jornada_dados_mlops/ferramentas
+    container_name: mlops_api
+    user: "${UID:-1000}:${GID:-1000}"
+    environment:
+      TZ: America/Sao_Paulo
+      PYTHONPATH: /app
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      LOGNAME: aluno
+      MLFLOW_SUPPRESS_PRINTING_URL_TO_STDOUT: "true"
+    command: uvicorn api.app:app --host 0.0.0.0 --port 8000
+    ports:
+      - "127.0.0.1:${PORTA_API:-8101}:8000"
+    volumes:
+      - ./:/app
+    working_dir: /app
+    depends_on:
+      mlflow:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8000/health >/dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+    networks: [mlops_net]
+
+  # ------------------------------------------------------------------------
+  # A imagem de producao (etapa 1). Nao sobe com `make subir`: ela so existe
+  # depois de `make imagem`. Quem a liga e `make servir`.
+  #
+  # Repare no que NAO esta aqui: nenhum volume (o codigo e o modelo estao
+  # DENTRO da imagem) e nenhum endereco do MLflow (ela nao precisa dele).
+  # ------------------------------------------------------------------------
+  servico:
+    image: jornada_dados_mlops/antifraude:${VERSAO:-v1}
+    container_name: mlops_servico
+    profiles: [producao]
+    environment:
+      TZ: America/Sao_Paulo
+    ports:
+      - "127.0.0.1:${PORTA_SERVICO:-8200}:8000"
+    restart: unless-stopped
+    networks: [mlops_net]
+
+networks:
+  mlops_net:
+    name: jornada_dados_mlops_net
+
+volumes:
+  pgdata:
+  mlartifacts:

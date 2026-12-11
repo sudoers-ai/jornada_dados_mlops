@@ -1,0 +1,12 @@
+.env
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.virtual_documents/
+saida/
+entregas/
+mlruns/
+# o modelo exportado do registry (make exportar): vai para DENTRO da imagem, nao para o git
+servico/modelo/
+# o que o `make conferir` coleta do Docker na sua maquina
+.fatos/

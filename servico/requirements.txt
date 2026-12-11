@@ -1,0 +1,44 @@
+# As bibliotecas da imagem de PRODUCAO: so o que e preciso para prever.
+#
+# As versoes sao as MESMAS do treino (ferramentas/requirements.txt). Com
+# outra versao do scikit-learn, o mesmo arquivo de modelo pode dar outra
+# nota, ou nem carregar. O `make conferir e=1` compara estas versoes com as
+# que o MLflow anotou ao guardar o modelo.
+#
+# Todas fixadas, inclusive as dependencias das dependencias: assim a imagem
+# montada hoje e a montada daqui a um ano tem exatamente o mesmo conteudo.
+
+# o modelo
+scikit-learn==1.7.2
+pandas==2.2.3
+numpy==2.1.3
+scipy==1.17.1
+joblib==1.6.0
+cloudpickle==3.1.3
+threadpoolctl==3.8.0
+python-dateutil==2.9.0.post0
+pytz==2026.6
+tzdata==2026.6
+six==1.17.0
+
+# o formato em que o MLflow guarda o modelo: skops, que so carrega tipos declarados
+skops==0.16.0
+packaging==26.4
+prettytable==3.19.0
+wcwidth==0.9.6
+
+# a API
+fastapi==0.165.0
+starlette==1.10.0
+pydantic==2.14.4
+pydantic_core==2.50.5
+annotated-types==0.8.0
+annotated-doc==0.0.7
+typing_extensions==4.16.0
+typing-inspection==0.4.5
+anyio==4.16.0
+idna==3.22
+uvicorn==0.55.0
+click==8.5.1
+h11==0.16.0
+opentelemetry-api==1.46.1

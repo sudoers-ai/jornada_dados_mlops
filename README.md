@@ -1,0 +1,244 @@
+# 🚀 Liga Sudoers — MLOps
+
+> Parte da **Jornada de Dados**, e a continuação direta de
+> [`jornada_dados_ml`](https://github.com/sudoers-ai/jornada_dados_ml). Lá, o antifraude foi do
+> primeiro baseline ao Model Registry e a uma API. Aqui ele vira um **sistema em produção**:
+> empacotado, testado, reproduzível, promovido por regra, observado e auditável.
+>
+> Este repositório é **autocontido**: não depende de nenhum outro no ar. Você só precisa de
+> Docker, `make` e `git`. Fez `jornada_dados_ml`? O ponto de partida daqui é o mesmo estado em que
+> você terminou. Não fez? O `make subir` o recria para você.
+
+Você agora é a pessoa de MLOps da Liga Sudoers. O modelo de fraude funciona no notebook e responde
+numa API. A pergunta mudou: **dá para confiar nele em produção, e provar isso?**
+
+---
+
+## 🎯 O que você vai aprender
+
+| Conceito | A pergunta que ele responde |
+|---|---|
+| **Imagem imutável** (Docker) | "O que exatamente está no ar, e do que ele depende?" |
+| **Testes e CI** | "Esta mudança quebrou alguma coisa?" |
+| **Reprodutibilidade** | "Consigo refazer o modelo de março, com as mesmas notas?" |
+| **Portão de promoção** | "Quem decide que o candidato vira campeão?" |
+| **Deploy e rollback** | "Como trocar o modelo sem derrubar nada, e voltar em segundos?" |
+| **Shadow, canary e A/B** | "O novo é melhor com pedidos de verdade?" |
+| **Observabilidade** | "A API está bem? E o modelo?" |
+| **Drift e retreino** | "Quando o mundo mudou o bastante para retreinar?" |
+| **Governança e LGPD** | "Quem trocou o modelo, quando e por quê?" |
+| **Segurança da cadeia** | "E se uma biblioteca, ou o próprio modelo, for um ataque?" |
+| **LLMOps** | "E quando o modelo é um LLM?" |
+
+---
+
+## 🧭 Como a disciplina funciona
+
+```
+ jornada_dados_ml terminou aqui                         esta disciplina
+ ──────────────────────────────                         ───────────────
+ MLflow: Model Registry                                 imagem vN (1) ── testes e CI (2)
+   antifraude v1 @champion   ── exportar ──────────►        │
+   antifraude v2 @challenger                                 ▼
+   antifraude v3 @candidato  ◄── retreino (3, 8) ◄── portão (4) ── deploy, canary (5, 6)
+                                                             │
+                              governança (9), segurança (10) ◄── métricas e drift (7, 8)
+```
+
+1. **O ponto de partida é o fim de `jornada_dados_ml`**: os mesmos dados, o mesmo pipeline, as
+   mesmas três versões no MLflow, com os mesmos números.
+2. **Tudo roda em Docker.** Nada de Python, MLflow ou Jupyter instalados na sua máquina.
+3. **Cada etapa tem um roteiro** na pasta `trilha/`, com os comandos na ordem.
+4. **Toda etapa termina com uma prova** (`make conferir e=N`), que olha o estado real: a imagem que
+   o Docker guardou, o container no ar, o que o MLflow sabe.
+5. **Travou?** `make gabarito e=N` faz os passos por você.
+
+---
+
+## ✅ Pré-requisitos
+
+* [ ] **Docker** e **Docker Compose v2**
+* [ ] **`make`** e **`git`**
+* [ ] ~4 GB de RAM livres e ~5 GB de disco
+* [ ] Um navegador
+
+> **Você não precisa instalar Python, Jupyter, scikit-learn nem MLflow.** Tudo roda em containers.
+
+### 🪟 Estou no Windows
+
+Siga primeiro o guia **[Preparando o Windows](./docs/windows.md)** e depois continue do passo
+[3. Confira o terreno](#3-confira-o-terreno). **Todos os comandos são digitados no terminal do
+Ubuntu (WSL)**, nunca no PowerShell.
+
+### 🐧 Estou no Linux ou no Mac
+
+| Sistema | Como instalar o `make` |
+|---|---|
+| Ubuntu / Debian | `sudo apt update && sudo apt install make git` |
+| Fedora | `sudo dnf install make git` |
+| Mac | `xcode-select --install` |
+
+---
+
+## ▶️ Começando em 5 minutos
+
+### 1. Baixe o repositório
+
+```bash
+cd ~
+git clone https://github.com/sudoers-ai/jornada_dados_mlops.git
+cd jornada_dados_mlops
+```
+
+### 2. Confira se você tem o `make`
+
+```bash
+make --version
+```
+
+### 3. Confira o terreno
+
+```bash
+make verificar
+```
+
+Todas as linhas com ✅. Porta ocupada? O próprio comando diz que linha do `.env` trocar.
+
+### 4. Suba o ambiente
+
+```bash
+make subir
+```
+
+Na primeira vez ele monta a imagem de ferramentas (alguns minutos), carrega os dados e recria o fim
+de `jornada_dados_ml` no MLflow (cerca de 1 minuto). No fim:
+
+```text
+✅ Ponto de partida pronto: o modelo antifraude no MLflow
+    versão 1   random_forest                @champion      threshold 0,178
+    versão 2   logistica_l1                 @challenger    threshold 0,166
+    versão 3   random_forest (retreino)     @candidato     threshold 0,188
+
+  JupyterLab        http://localhost:8899
+  MLflow            http://localhost:5051
+  API de antes      http://localhost:8101/docs
+```
+
+### 5. Abra os endereços
+
+| Serviço | Endereço | O que você deve ver |
+|---|---|---|
+| **MLflow** | http://localhost:5051 | em **Models**, o `antifraude` com três versões |
+| **API de antes** | http://localhost:8101/docs | a API de `jornada_dados_ml`, servindo a versão 1 |
+| **JupyterLab** | http://localhost:8899 | o repositório (as etapas com notebook o usam) |
+
+### 6. Confira o seu placar
+
+```bash
+make progresso
+```
+
+---
+
+## 🗺️ A trilha
+
+Leia o roteiro de cada etapa e siga na ordem: cada etapa usa a anterior.
+
+| # | Etapa (roteiro) | Você constrói | A prova |
+|---|---|---|---|
+| 1 | [Do registry à imagem](./trilha/01_do_registry_a_imagem/README.md) | a imagem de produção, que funciona sem o MLflow | `make conferir e=1` |
+| 2 | [Testes e integração contínua](./trilha/02_testes_e_ci/README.md) 🚧 | os testes do modelo e o CI | em construção |
+| 3 | [Pipeline reprodutível](./trilha/03_pipeline_reprodutivel/README.md) 🚧 | o treino com um comando, versionado | em construção |
+| 4 | [O portão de promoção](./trilha/04_portao_de_promocao/README.md) 🚧 | a regra que promove ou barra um candidato | em construção |
+| 5 | [Deploy e rollback](./trilha/05_deploy_e_rollback/README.md) 🚧 | a troca de versão sem derrubar nada | em construção |
+| 6 | [Shadow, canary e A/B](./trilha/06_shadow_canary_ab/README.md) 🚧 | o tráfego dividido e a análise | em construção |
+| 7 | [Observabilidade: Prometheus e Grafana](./trilha/07_observabilidade/README.md) 🚧 | métricas, painel e alerta | em construção |
+| 8 | [Drift e o gatilho de retreino](./trilha/08_drift_e_retreino/README.md) 🚧 | o job que vigia e dispara o retreino | em construção |
+| 9 | [Governança e LGPD](./trilha/09_governanca/README.md) 🚧 | model card, auditoria e linhagem | em construção |
+| 10 | [Segurança da cadeia](./trilha/10_seguranca/README.md) 🚧 | dependências com hash e o risco do pickle | em construção |
+| 11 | [LLMOps (bônus)](./trilha/11_llmops/README.md) 🚧 | um LLM local, versionado e avaliado | em construção |
+| 12 | [Desafios](./desafios/desafios.md) | o que você quiser | os seus entregáveis |
+
+---
+
+## 🧭 Onde eu parei? Fiz certo?
+
+```bash
+make status          # os containers e o placar: onde eu parei?
+make conferir e=1    # a etapa 1, item por item: fiz certo?
+make conferir        # todas as etapas prontas
+```
+
+| O que você fez | `make derruba` | `make recomecar` | `make limpar` |
+|---|---|---|---|
+| Seus arquivos (`servico/Dockerfile`, notebooks) | ficam | ficam | ficam |
+| Imagens que você montou | ficam | ficam | ficam |
+| Versões e runs no MLflow | ficam | **apagados** (e o ponto de partida é recriado) | **apagados** |
+| Data Warehouse | fica | fica | **apagado** (o `make subir` recarrega) |
+
+### 🔄 Atualizar o repositório
+
+```bash
+git pull --ff-only
+```
+
+---
+
+## 🗂️ Estrutura do projeto
+
+```text
+trilha/        o roteiro passo a passo de cada etapa
+servico/       a imagem de produção: a API, o autoteste e o Dockerfile que você escreve
+api/           a API de jornada_dados_ml (o "antes")
+liga/          o código: o contrato e o pipeline herdados, o ponto de partida e as provas
+gabarito/      o que o make gabarito usa quando você trava
+carga/         do gerador ao Data Warehouse e à tabela ml.pedidos (a mesma de jornada_dados_ml)
+gerador/       o universo da Liga Sudoers (o mesmo gerador e a mesma semente dos outros repositórios)
+scripts/       o que está por trás de cada make
+docs/          material de apoio        desafios/  Júnior, Pleno e Sênior
+```
+
+---
+
+## 📺 Recursos complementares
+
+O curso **MLOps na Prática** é a base teórica desta disciplina (em breve no canal). Os vídeos que
+ele usa e que já estão publicados:
+
+- [Aula 02 - Git New Game](https://www.youtube.com/watch?v=FGNX5V7Ug-8)
+- [Aula 03 - Rodando Docker](https://www.youtube.com/watch?v=JjW6LEd0ExM)
+- [Aula 09 - O que é um pipeline de Machine Learning](https://www.youtube.com/watch?v=7H4eg46n2qo)
+- [Aula 19 - Pipeline de Machine Learning para Classificação (Titanic)](https://www.youtube.com/watch?v=UDI1iL6KMgQ)
+- [Import e Export - MLflow](https://www.youtube.com/watch?v=RlaFzdT26eE)
+
+**📖 Artigos** (Medium, para ler com calma):
+
+- [A Era da Inteligência](https://medium.com/@aquino.vale/cap%C3%ADtulo-08-a-era-da-intelig%C3%AAncia-quando-os-sistemas-come%C3%A7aram-a-decidir-2d597759678c): das regras ao aprendizado de máquina
+- [A Era dos Agentes](https://medium.com/@aquino.vale/cap%C3%ADtulo-09-a-era-dos-agentes-quando-a-intelig%C3%AAncia-aprendeu-a-agir-57b36771e457): da resposta ao propósito
+
+Deixe seu like e comentário nos vídeos do YouTube, isso ajuda e incentiva nosso trabalho.
+
+---
+
+## 📚 Material de apoio
+
+* [⌨️ Comandos](./docs/comandos.md) — o que está por trás de cada `make`
+* [📖 Glossário](./docs/glossario.md)
+* [❓ FAQ](./docs/faq.md)
+* [🪟 Preparando o Windows](./docs/windows.md)
+* [🔗 A continuação de jornada_dados_ml](./integracao/README.md)
+
+---
+
+## 🤝 Contribuição
+
+Contribuições são bem-vindas! Abra uma *issue* ou envie um *pull request*. Antes: `make testar-trilha`
+e `make testar-docs`.
+
+## 📜 Licença
+
+Este projeto está licenciado sob a **Licença SUDOERS**.
+
+---
+
+# ➡️ Comece em [trilha/01_do_registry_a_imagem/README.md](./trilha/01_do_registry_a_imagem/README.md)

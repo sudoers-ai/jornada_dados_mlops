@@ -1,0 +1,22 @@
+{
+  "pedidos": [
+    {
+      "id_pedido": 1, "dt_venda": "2026-09-01T14:20:00", "valor_total": 1200.00, "qtd_itens": 2,
+      "qtd_categorias": 2, "peso_kg": 3.4, "forma_pagamento": "pix", "categoria_principal": "Livros",
+      "uf_compra": "SP", "geohash5": "6gyf4", "device_id": "d-exemplo1",
+      "dispositivo_modelo": "iPhone 15", "dispositivo_sistema": "iOS",
+      "is_fora_da_area": false, "is_uf_diferente_do_cadastro": false, "is_dispositivo_novo": false,
+      "qtd_outras_contas_no_dispositivo": 0, "dias_de_cadastro": 400, "qtd_pedidos_total": 9,
+      "qtd_pedidos_30d": 1, "valor_medio_pedido": 1500.0, "dias_desde_ultimo_pedido": 20, "qtd_dispositivos": 1
+    },
+    {
+      "id_pedido": 2, "dt_venda": "2026-09-01T03:10:00", "valor_total": 48000.00, "qtd_itens": 4,
+      "qtd_categorias": 3, "peso_kg": null, "forma_pagamento": "cartao_credito", "categoria_principal": "Eletronicos",
+      "uf_compra": "SP", "geohash5": "6gyf4", "device_id": "d-exemplo2",
+      "dispositivo_modelo": null, "dispositivo_sistema": null,
+      "is_fora_da_area": false, "is_uf_diferente_do_cadastro": false, "is_dispositivo_novo": true,
+      "qtd_outras_contas_no_dispositivo": 3, "dias_de_cadastro": 400, "qtd_pedidos_total": 9,
+      "qtd_pedidos_30d": 1, "valor_medio_pedido": 15000.0, "dias_desde_ultimo_pedido": 20, "qtd_dispositivos": 1
+    }
+  ]
+}
