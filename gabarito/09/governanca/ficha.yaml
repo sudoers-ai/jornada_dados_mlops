@@ -1,0 +1,33 @@
+# A ficha do antifraude: a parte do model card que o registry nao sabe.
+# Os numeros, a receita, o portao e a trilha o make model-card busca sozinho.
+
+finalidade: >
+  Separar, entre os pedidos do e-commerce da Liga, os que a equipe
+  antifraude revisa antes de liberar a entrega.
+
+dono: equipe de dados da Liga            # quem responde pelo modelo
+contato: dados@liga.example
+
+decisao: >
+  O modelo não recusa pedido: ele manda para a revisão. Quem aprova ou
+  recusa é uma pessoa da equipe antifraude, e o cliente pode pedir que a
+  decisão seja revista (LGPD, art. 20).
+
+base_legal: legítimo interesse, na prevenção à fraude (LGPD, art. 7º, IX)
+
+# o que acontece com cada dado pessoal que o pedido traz
+dados_pessoais:
+  id_pessoa: não entra no modelo; nos logs e na ml.producao, só o pseudônimo
+  device_id: entra no modelo (target encoding); fica na ml.producao pelo prazo de retenção
+  geohash5: vem no pedido e não entra no modelo; fica na ml.producao pelo prazo de retenção
+
+retencao_dias: 90                        # depois disso, o make esquecer apaga a semana da ml.producao
+
+limitacoes:
+  - Treinado com pedidos de março a julho de 2026. Promoções mudam as notas (etapa 8).
+  - A fila de revisão é calibrada para 10% dos pedidos; numa semana atípica, ela muda.
+  - Não sabe nada de fraude que nunca apareceu no treino.
+
+uso_proibido:
+  - Recusar pedido sem revisão humana
+  - Avaliar crédito, ou qualquer outra decisão sobre a pessoa

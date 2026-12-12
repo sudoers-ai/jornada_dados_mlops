@@ -1,0 +1,12 @@
+# As premissas do negócio: quanto custa revisar, quanto custa deixar passar.
+# Os números são do financeiro e da operação, não do time de dados.
+# Cada um diz de onde veio: quando alguém discordar do placar, é aqui que se discute.
+custo_revisao:
+  valor: 4.00
+  fonte: "operação: um analista revisa um pedido em 5 minutos e custa R$ 48 por hora"
+perda_fraude:
+  valor: 1.0
+  fonte: "financeiro: no chargeback, a loja devolve o valor inteiro do pedido"
+custo_atrito:
+  valor: 10.00
+  fonte: "atendimento: 1 em cada 5 clientes honestos retidos liga, e cada ligação custa R$ 50"

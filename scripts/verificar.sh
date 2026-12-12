@@ -13,6 +13,8 @@ PORTA_JUPYTER="${PORTA_JUPYTER:-8899}"
 PORTA_MLFLOW="${PORTA_MLFLOW:-5051}"
 PORTA_API="${PORTA_API:-8101}"
 PORTA_SERVICO="${PORTA_SERVICO:-8200}"
+PORTA_PROMETHEUS="${PORTA_PROMETHEUS:-9190}"
+PORTA_GRAFANA="${PORTA_GRAFANA:-3100}"
 erros=0
 
 ok()    { echo -e "  ${V}✅${F} $1"; }
@@ -56,8 +58,10 @@ porta_ocupada() {
 
 conferir_porta() {
   local nome="$1" porta="$2" container="$3" variavel="$4"
-  if docker ps --format '{{.Names}}' 2>/dev/null | grep -qx "$container"; then
-    ok "porta $porta ($nome) em uso pelo próprio $container — já está no ar"
+  local dono
+  dono=$(docker ps --format '{{.Names}}' 2>/dev/null | grep -xE "$container" | head -1)
+  if [ -n "$dono" ]; then
+    ok "porta $porta ($nome) em uso pelo próprio $dono — já está no ar"
   elif porta_ocupada "$porta"; then
     erro "porta $porta ($nome) está ocupada por outro programa."
     echo "       Abra o arquivo .env e troque $variavel=$porta por outra, ex.: $variavel=$((porta + 100))"
@@ -69,7 +73,9 @@ conferir_porta "PostgreSQL (o Data Warehouse)" "$PORTA_POSTGRES" mlops_postgres 
 conferir_porta "JupyterLab"                   "$PORTA_JUPYTER"  mlops_jupyter  PORTA_JUPYTER
 conferir_porta "MLflow"                       "$PORTA_MLFLOW"   mlops_mlflow   PORTA_MLFLOW
 conferir_porta "API de antes"                 "$PORTA_API"      mlops_api      PORTA_API
-conferir_porta "imagem de produção"           "$PORTA_SERVICO"  mlops_servico  PORTA_SERVICO
+conferir_porta "produção"                     "$PORTA_SERVICO"  "mlops_servico|mlops_proxy" PORTA_SERVICO
+conferir_porta "Prometheus (etapa 7)"         "$PORTA_PROMETHEUS" mlops_prometheus PORTA_PROMETHEUS
+conferir_porta "Grafana (etapa 7)"            "$PORTA_GRAFANA"  mlops_grafana  PORTA_GRAFANA
 
 mem_kb=$(docker info --format '{{.MemTotal}}' 2>/dev/null || echo 0)
 mem_gb=$(( mem_kb / 1024 / 1024 / 1024 ))

@@ -14,6 +14,7 @@
 !liga/contrato.py
 !liga/features.py
 !liga/codificacao.py
+!liga/confianca.py
 
 # a API da imagem, o autoteste, as bibliotecas e o modelo exportado
 !servico/__init__.py
@@ -21,4 +22,5 @@
 !servico/autoteste.py
 !servico/exemplo.json
 !servico/requirements.txt
+!servico/requirements.lock
 !servico/modelo/

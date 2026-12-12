@@ -8,8 +8,12 @@ Confere se a documentacao diz a verdade sobre o repositorio:
   2. todo `make <alvo>` citado existe, e todo e=N e uma etapa;
   3. todo arquivo `pasta/arquivo` citado em codigo no texto existe
      (menos os que o aluno cria: servico/Dockerfile e servico/modelo/);
-  4. o Dockerfile do roteiro da etapa 1 e o do gabarito sao o mesmo.
+  4. o Dockerfile do roteiro da etapa 1 e o do gabarito sao o mesmo;
+  5. todo bloco de codigo marcado com <!-- arquivo: gabarito/... --> e
+     igual ao arquivo do gabarito (o aluno copia do roteiro; o make
+     gabarito copia do gabarito: os dois tem que dar o mesmo resultado).
 """
+import glob
 import os
 import re
 import sys
@@ -17,7 +21,14 @@ from urllib.parse import unquote
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 V, R, F = "\033[92m", "\033[91m", "\033[0m"
-CRIADOS_PELO_ALUNO = {"servico/Dockerfile"}
+CRIADOS_PELO_ALUNO = {"servico/Dockerfile", "testes/test_features.py", "testes/test_modelo.py", "testes/test_api.py",
+                      ".github/workflows/ci.yml", "treino/params.yaml", "treino/treinar.py",
+                      "treino/portao.yaml", "treino/portao.py", "treino/ruim.yaml",
+                      "producao/deploy.sh", "producao/nginx/ativo.inc",
+                      "treino/desafiante.yaml", "treino/ab.py",
+                      "producao/nginx/experimento.location", "producao/nginx/experimento.http",
+                      "observabilidade/alertas.yml", "governanca/model_card.md",
+                      "servico/requirements.lock", "negocio/placar.md"}
 erros, n_links, n_make = [], 0, 0
 
 
@@ -69,7 +80,7 @@ for arq, texto in textos:
         for e in re.findall(r"\be=(\d+)", resto):
             if not 1 <= int(e) <= len(etapas):
                 erros.append("%s: etapa %s nao existe" % (arq, e))
-    for c in re.findall(r"`((?:liga|api|servico|carga|scripts|docs|trilha|tests|gabarito)/[\w./-]+\.\w+|servico/Dockerfile)`", texto):
+    for c in re.findall(r"`((?:liga|api|servico|carga|scripts|docs|trilha|testes|manutencao|gabarito|treino|producao|observabilidade|governanca|negocio|\.github)/[\w./-]+\.\w+|servico/Dockerfile)`", texto):
         if c not in CRIADOS_PELO_ALUNO and not os.path.exists(os.path.join(RAIZ, c)):
             erros.append("%s: arquivo citado nao existe -> %s" % (arq, c))
 
@@ -80,7 +91,18 @@ gabarito = gabarito[gabarito.index("# 1. A base"):]
 if roteiro.strip() != gabarito.strip():
     erros.append("trilha/01: o Dockerfile do roteiro e diferente de gabarito/01/Dockerfile")
 
-print("links: %d   comandos make: %d   etapas: %d" % (n_links, n_make, len(etapas)))
+# os arquivos que o roteiro mostra inteiros tem que ser iguais aos do gabarito
+n_blocos = 0
+for arq in sorted(glob.glob(os.path.join(RAIZ, "trilha", "*", "README.md"))):
+    texto = ler(os.path.relpath(arq, RAIZ))
+    for alvo, bloco in re.findall(r"<!-- arquivo: ([\w./-]+) -->\n```\w*\n(.*?)```", texto, re.S):
+        n_blocos += 1
+        if not os.path.exists(os.path.join(RAIZ, alvo)):
+            erros.append("%s: o bloco aponta para um arquivo que nao existe -> %s" % (os.path.relpath(arq, RAIZ), alvo))
+        elif bloco.strip() != ler(alvo).strip():
+            erros.append("%s: o bloco do roteiro e diferente de %s" % (os.path.relpath(arq, RAIZ), alvo))
+
+print("links: %d   comandos make: %d   etapas: %d   arquivos do gabarito: %d" % (n_links, n_make, len(etapas), n_blocos))
 for e in erros:
     print("%s❌%s %s" % (R, F, e))
 if erros:

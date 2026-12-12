@@ -89,6 +89,8 @@ services:
       PORTA_MLFLOW: ${PORTA_MLFLOW:-5051}
       PORTA_API: ${PORTA_API:-8101}
       PORTA_SERVICO: ${PORTA_SERVICO:-8200}
+      PORTA_PROMETHEUS: ${PORTA_PROMETHEUS:-9190}
+      PORTA_GRAFANA: ${PORTA_GRAFANA:-3100}
     ports:
       - "127.0.0.1:${PORTA_JUPYTER:-8899}:8888"
     volumes:
@@ -147,6 +149,84 @@ services:
       TZ: America/Sao_Paulo
     ports:
       - "127.0.0.1:${PORTA_SERVICO:-8200}:8000"
+    restart: unless-stopped
+    networks: [mlops_net]
+
+  # ---- etapa 5: a producao azul/verde. Quem sobe estes tres e o make deploy.
+  proxy:
+    image: nginx:1.27-alpine
+    container_name: mlops_proxy
+    profiles: [azulverde]
+    ports:
+      - "127.0.0.1:${PORTA_SERVICO:-8200}:80"
+    volumes:
+      - ./producao/nginx:/etc/nginx/conf.d:ro
+    restart: unless-stopped
+    networks: [mlops_net]
+
+  azul:
+    image: jornada_dados_mlops/antifraude:azul
+    container_name: mlops_azul
+    profiles: [azulverde]
+    pull_policy: never
+    environment:
+      TZ: America/Sao_Paulo
+    restart: unless-stopped
+    networks: [mlops_net]
+
+  verde:
+    image: jornada_dados_mlops/antifraude:verde
+    container_name: mlops_verde
+    profiles: [azulverde]
+    pull_policy: never
+    environment:
+      TZ: America/Sao_Paulo
+    restart: unless-stopped
+    networks: [mlops_net]
+
+  # ---- etapa 6: o desafiante, ao lado do campeao (make experimento)
+  desafiante:
+    image: jornada_dados_mlops/antifraude:desafiante
+    container_name: mlops_desafiante
+    profiles: [azulverde]
+    pull_policy: never
+    environment:
+      TZ: America/Sao_Paulo
+      LOG_PREDICOES: "1"
+    restart: unless-stopped
+    networks: [mlops_net]
+
+  # ---- etapa 7: a observabilidade. Quem sobe e o make observar.
+  prometheus:
+    image: prom/prometheus:v3.1.0
+    container_name: mlops_prometheus
+    profiles: [observabilidade]
+    command: ["--config.file=/etc/prometheus/liga/prometheus.yml", "--web.enable-lifecycle",
+              "--storage.tsdb.retention.time=2d"]
+    volumes:
+      - ./observabilidade:/etc/prometheus/liga:ro
+    ports:
+      - "127.0.0.1:${PORTA_PROMETHEUS:-9190}:9090"
+    restart: unless-stopped
+    networks: [mlops_net]
+
+  grafana:
+    image: grafana/grafana:11.4.0
+    container_name: mlops_grafana
+    profiles: [observabilidade]
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Admin
+      GF_AUTH_DISABLE_LOGIN_FORM: "true"
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/paineis/antifraude.json
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_NEWS_NEWS_FEED_ENABLED: "false"
+    volumes:
+      - ./observabilidade/grafana/provisionamento:/etc/grafana/provisioning:ro
+      - ./observabilidade/grafana/paineis:/var/lib/grafana/paineis:ro
+    ports:
+      - "127.0.0.1:${PORTA_GRAFANA:-3100}:3000"
     restart: unless-stopped
     networks: [mlops_net]
 

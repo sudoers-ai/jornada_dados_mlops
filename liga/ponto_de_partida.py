@@ -20,6 +20,8 @@ import sys
 import numpy as np
 import pandas as pd
 from mlflow import MlflowClient
+
+from liga.auditoria import mover
 from mlflow.exceptions import MlflowException
 
 from liga.banco import C, F, N, V
@@ -75,7 +77,7 @@ def criar():
         modelo = pipe.fit(X, y)
         prova = {"teste_" + k: v for k, v in medir(yt, modelo.predict_proba(Xt)[:, 1]).items()}
         v = registrar_versao(nome, 9, modelo, X, threshold, descricao=nome, metricas={**cv.metricas(), **prova})
-        cliente.set_registered_model_alias(MODELO, alias, v)
+        mover(cliente, alias, v, "ponto de partida: o fim de jornada_dados_ml (make recomecar)")
         cliente.set_model_version_tag(MODELO, v, "origem", "jornada_dados_ml, etapa 9")
     # etapa 11 de la: o teste vira passado e entra no treino do retreino
     X2, y2 = pd.concat([X, Xt], ignore_index=True), np.r_[y, yt]
@@ -84,7 +86,7 @@ def criar():
     novo = pipe.fit(X2, y2)
     v = registrar_versao("retreino", 11, novo, X2, float(np.nanquantile(cv2.oof, 0.90)),
                          descricao="random_forest (retreino)", metricas=cv2.metricas())
-    cliente.set_registered_model_alias(MODELO, "candidato", v)
+    mover(cliente, "candidato", v, "ponto de partida: o retreino da etapa 11 de jornada_dados_ml")
     cliente.set_model_version_tag(MODELO, v, "origem", "jornada_dados_ml, etapa 11")
     cliente.update_registered_model(MODELO, description=DESCRICAO)
     _recarregar_api()

@@ -1,0 +1,7 @@
+apiVersion: 1
+providers:
+  - name: liga
+    folder: Liga Sudoers
+    type: file
+    options:
+      path: /var/lib/grafana/paineis

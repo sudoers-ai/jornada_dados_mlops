@@ -11,6 +11,27 @@ def _comecou(n):
     """A etapa ja tem alguma coisa feita (mesmo que com pendencias)?"""
     if n == 1:
         return os.path.exists(os.path.join(RAIZ, "servico", "modelo", "modelo.json"))
+    if n == 2:
+        return any(os.path.exists(os.path.join(RAIZ, "testes", a))
+                   for a in ("test_features.py", "test_modelo.py", "test_api.py"))
+    if n == 3:
+        return os.path.exists(os.path.join(RAIZ, "treino", "params.yaml"))
+    if n == 4:
+        return os.path.exists(os.path.join(RAIZ, "treino", "portao.yaml"))
+    if n == 5:
+        return os.path.exists(os.path.join(RAIZ, "producao", "deploy.sh"))
+    if n == 6:
+        return os.path.exists(os.path.join(RAIZ, "treino", "desafiante.yaml"))
+    if n == 7:
+        return os.path.exists(os.path.join(RAIZ, "observabilidade", "alertas.yml"))
+    if n == 8:
+        return os.path.exists(os.path.join(RAIZ, "treino", "vigia.yaml"))
+    if n == 9:
+        return os.path.exists(os.path.join(RAIZ, "governanca", "ficha.yaml"))
+    if n == 10:
+        return os.path.exists(os.path.join(RAIZ, "servico", "requirements.lock"))
+    if n == 11:
+        return os.path.exists(os.path.join(RAIZ, "negocio", "premissas.yaml"))
     return False
 
 

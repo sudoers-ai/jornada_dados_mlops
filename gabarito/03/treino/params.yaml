@@ -1,0 +1,18 @@
+# A receita do treino: tudo o que muda o modelo, num arquivo so.
+# make treinar le este arquivo. Mudou uma linha? E outro modelo.
+
+modelo: random_forest          # random_forest, logistica_l1 ou boosting (liga/pipeline.py)
+
+hiperparametros:               # os nomes sao os do scikit-learn
+  n_estimators: 300
+  min_samples_leaf: 3
+
+semente: 0                     # o sorteio das arvores: a mesma semente, o mesmo sorteio
+
+dados:
+  particoes: [treino]          # [treino, teste] e o retreino da etapa 11 de jornada_dados_ml
+
+threshold:
+  fila: 0.10                   # a equipe revisa 10% dos pedidos
+
+alias: candidato               # a versao nova entra como candidata: quem promove e o portao (etapa 4)

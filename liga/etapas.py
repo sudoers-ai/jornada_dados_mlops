@@ -3,16 +3,16 @@
 
 ETAPAS = [
     (1,  "Do registry à imagem",                  "01_do_registry_a_imagem",   True),
-    (2,  "Testes e integração contínua",          "02_testes_e_ci",            False),
-    (3,  "Pipeline reprodutível",                 "03_pipeline_reprodutivel",  False),
-    (4,  "O portão de promoção",                  "04_portao_de_promocao",     False),
-    (5,  "Deploy e rollback",                     "05_deploy_e_rollback",      False),
-    (6,  "Shadow, canary e A/B",                  "06_shadow_canary_ab",       False),
-    (7,  "Observabilidade: Prometheus e Grafana", "07_observabilidade",        False),
-    (8,  "Drift e o gatilho de retreino",         "08_drift_e_retreino",       False),
-    (9,  "Governança e LGPD",                     "09_governanca",             False),
-    (10, "Segurança da cadeia",                   "10_seguranca",              False),
-    (11, "LLMOps (bônus)",                        "11_llmops",                 False),
+    (2,  "Testes e integração contínua",          "02_testes_e_ci",            True),
+    (3,  "Pipeline reprodutível",                 "03_pipeline_reprodutivel",  True),
+    (4,  "O portão de promoção",                  "04_portao_de_promocao",     True),
+    (5,  "Deploy e rollback",                     "05_deploy_e_rollback",      True),
+    (6,  "Shadow, canary e A/B",                  "06_shadow_canary_ab",       True),
+    (7,  "Observabilidade: Prometheus e Grafana", "07_observabilidade",        True),
+    (8,  "Drift e o gatilho de retreino",         "08_drift_e_retreino",       True),
+    (9,  "Governança e LGPD",                     "09_governanca",             True),
+    (10, "Segurança da cadeia",                   "10_seguranca",              True),
+    (11, "Valor para o negócio",                  "11_valor_para_o_negocio",   True),
 ]
 
 

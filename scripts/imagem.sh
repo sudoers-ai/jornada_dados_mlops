@@ -4,6 +4,10 @@
 #
 # Por baixo, e um `docker build` com dois argumentos (a versao do modelo e o
 # commit do codigo), seguido da anotacao da imagem no Model Registry.
+#
+#   scripts/imagem.sh ci   monta a imagem de TESTE do make ci, com a tag :ci,
+#                          sem anotar o registry: o CI nao mexe no que esta
+#                          em producao (quem troca a imagem no ar e o deploy).
 # ==========================================================================
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -21,6 +25,7 @@ fi
 versao=$(sed -n 's/.*"versao": *"\([0-9][0-9]*\)".*/\1/p' servico/modelo/modelo.json | head -1)
 commit=$(git rev-parse --short HEAD 2>/dev/null || echo sem-commit)
 tag="jornada_dados_mlops/antifraude:v${versao}"
+[ "${1:-}" = "ci" ] && tag="jornada_dados_mlops/antifraude:ci"
 
 echo -e "${C}docker build -f servico/Dockerfile --build-arg MODELO_VERSAO=${versao} --build-arg GIT_COMMIT=${commit} -t ${tag} .${F}"
 docker build -f servico/Dockerfile \
@@ -31,5 +36,6 @@ id=$(docker image inspect -f '{{.Id}}' "$tag")
 mb=$(( $(docker image inspect -f '{{.Size}}' "$tag") / 1000 / 1000 ))
 echo
 echo -e "${V}✅ imagem ${tag} montada${F} ${C}(${mb} MB, ${id:7:12})${F}"
+[ "${1:-}" = "ci" ] && exit 0
 docker compose exec -T jupyter python -W ignore -m servico.marcar "$versao" "$tag" "$id" "$commit"
 echo -e "   ${N}Próximo passo: make testar-imagem${F}"

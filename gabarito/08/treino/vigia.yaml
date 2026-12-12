@@ -1,0 +1,18 @@
+# O vigia: o que olhar na semana que chegou, e quando agir.
+# make vigiar compara a semana (a tabela ml.producao) com o treino e chama
+# o seu treino/vigia.py.
+
+# colunas que mudam com o calendario: so crescem, ou mudam junto com as que
+# crescem. O alarme delas e esperado e nao quer dizer que o mundo mudou.
+ignorar:
+  - qtd_pedidos_total
+  - qtd_dispositivos
+  - dias_de_cadastro
+  - valor_medio_pedido
+  - dias_desde_ultimo_pedido
+  - is_dispositivo_novo
+
+psi_maximo: 0.25             # acima disso, a coluna mudou (a regra de bolso do mercado)
+fila_minima: 0.05            # abaixo, a equipe fica parada
+fila_maxima: 0.15            # acima, a fila nao fecha no dia
+acao: treino/retreino.yaml   # a receita que o gatilho treina

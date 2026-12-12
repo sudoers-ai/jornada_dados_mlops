@@ -161,8 +161,9 @@ CMD ["uvicorn", "servico.app:app", "--host", "0.0.0.0", "--port", "8000"]
 ```
 
 Repare no passo 4: `COPY liga/ liga/` copia a pasta inteira, mas o `.dockerignore` só libera
-quatro arquivos dela (`__init__.py`, `contrato.py`, `features.py` e `codificacao.py`). São as
-classes que estão **dentro** do modelo. O `liga/banco.py`, que fala com o PostgreSQL, fica de fora.
+cinco arquivos dela: as classes que estão **dentro** do modelo (`contrato.py`, `features.py` e
+`codificacao.py`), a lista dos tipos que o modelo pode montar (`confianca.py`, etapa 10) e o
+`__init__.py`. O `liga/banco.py`, que fala com o PostgreSQL, fica de fora.
 
 Abra também `servico/app.py` e compare com `api/app.py`: o contrato de entrada é o mesmo
 (`liga/contrato.py`), mas o modelo vem da pasta da imagem, e não do MLflow.
@@ -267,7 +268,7 @@ make conferir e=1
   ```
 
   O `liga/banco.py`, com o endereço e a senha do banco, foi junto para a imagem de produção.
-  Descomente a linha e rode `make imagem` de novo: voltam a ser só quatro arquivos.
+  Descomente a linha e rode `make imagem` de novo: voltam a ser só cinco arquivos.
 
 ## 🆘 Se deu errado
 

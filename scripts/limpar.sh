@@ -9,7 +9,7 @@
 set -uo pipefail
 cd "$(dirname "$0")/.."
 V="\033[92m"; R="\033[91m"; N="\033[1m"; F="\033[0m"
-PERFIS="--profile producao"
+PERFIS="--profile producao --profile azulverde --profile observabilidade"
 
 projeto=$(docker compose config 2>/dev/null | sed -n 's/^name: *//p' | head -1)
 if [ -z "$projeto" ]; then

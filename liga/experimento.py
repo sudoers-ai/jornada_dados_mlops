@@ -61,17 +61,9 @@ def registrar_run(nome, etapa, resultado=None, params=None, metricas=None, pipel
     return run.info.run_id
 
 
-# O MLflow guarda o modelo no formato skops, que so carrega tipos conhecidos.
-# Estes sao os nossos: as duas classes da disciplina e as pecas internas das
-# arvores. Declarar a lista e dizer "confio nisto, e em mais nada".
-TIPOS_CONFIAVEIS = [
-    "liga.features.CriarFeatures", "liga.codificacao.TargetEncodingTemporal", "numpy.dtype",
-    "sklearn.tree._tree.Tree",
-    "sklearn.ensemble._hist_gradient_boosting.predictor.TreePredictor",
-    "sklearn.ensemble._hist_gradient_boosting.binning._BinMapper",
-    "sklearn._loss.link.Interval", "sklearn._loss.link.LogitLink", "sklearn._loss.loss.HalfBinomialLoss",
-    "sklearn._loss._loss.CyHalfBinomialLoss",
-]
+# O MLflow guarda o modelo no formato skops, que so carrega os tipos da lista
+# de liga/confianca.py: "confio nisto, e em mais nada".
+from liga.confianca import TIPOS_CONFIAVEIS  # noqa: E402
 
 
 def salvar_modelo(pipeline, X_exemplo):
@@ -92,7 +84,7 @@ def registrar_versao(nome, etapa, pipeline, X, threshold, descricao, metricas=No
     """
     from mlflow import MlflowClient
     preparar()
-    with mlflow.start_run(run_name=nome) as run:
+    with mlflow.start_run(run_name=nome):
         mlflow.set_tag("etapa", str(etapa))
         if params:
             mlflow.log_params(params)

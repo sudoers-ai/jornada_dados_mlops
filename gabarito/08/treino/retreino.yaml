@@ -1,0 +1,23 @@
+# O retreino do gatilho (etapa 8): a receita do campeao, com o threshold
+# tirado das notas da SEMANA que chegou, e nao da validacao.
+#
+# A semana nova nao tem rotulos (ninguem sabe ainda quais eram fraude): o
+# modelo nao tem o que aprender com ela. O que se ajusta e o corte, para a
+# fila voltar ao tamanho da equipe.
+
+modelo: random_forest
+
+hiperparametros:
+  n_estimators: 300
+  min_samples_leaf: 3
+
+semente: 0
+
+dados:
+  particoes: [treino]
+
+threshold:
+  fila: 0.10
+  referencia: semana           # o corte sai das notas da semana em ml.producao
+
+alias: candidato               # e o portao da etapa 4 que decide

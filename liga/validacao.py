@@ -24,8 +24,6 @@ from sklearn.base import clone
 from sklearn.metrics import average_precision_score, roc_auc_score
 from sklearn.model_selection import TimeSeriesSplit
 
-from liga.banco import C, F
-
 REVISAO = 0.10       # a equipe antifraude consegue revisar 10% dos pedidos
 DIVISOES = 5
 

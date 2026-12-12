@@ -1,0 +1,20 @@
+# Configuracao das ferramentas do CI (etapa 2). O codigo nao e instalado
+# como pacote: os containers rodam com PYTHONPATH=/app.
+
+[tool.pytest.ini_options]
+# make testar roda tudo o que estiver em testes/
+testpaths = ["testes"]
+addopts = "-q -p no:cacheprovider"
+filterwarnings = ["ignore::DeprecationWarning", "ignore::RuntimeWarning", "ignore::UserWarning"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+# o cache do ruff fica no container, e nao no repositorio
+cache-dir = "/tmp/ruff"
+include = ["liga/**/*.py", "servico/**/*.py", "api/**/*.py", "testes/**/*.py", "treino/**/*.py"]
+
+[tool.ruff.lint]
+# so o que e erro de verdade: nome que nao existe, import que sobra, variavel
+# que nunca e usada, codigo que nem compila. Estilo fica para cada equipe.
+select = ["F", "E9"]

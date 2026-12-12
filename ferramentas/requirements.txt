@@ -16,3 +16,8 @@ fastapi==0.165.0
 uvicorn[standard]==0.55.0
 pydantic==2.14.4
 requests==2.32.3
+# os testes e o CI (etapa 2)
+pytest==9.2.0
+ruff==0.17.7
+# a API da imagem expoe /metrics (etapa 7): os testes importam
+prometheus-client==0.21.1

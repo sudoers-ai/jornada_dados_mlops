@@ -28,7 +28,7 @@ numa API. A pergunta mudou: **dá para confiar nele em produção, e provar isso
 | **Drift e retreino** | "Quando o mundo mudou o bastante para retreinar?" |
 | **Governança e LGPD** | "Quem trocou o modelo, quando e por quê?" |
 | **Segurança da cadeia** | "E se uma biblioteca, ou o próprio modelo, for um ataque?" |
-| **LLMOps** | "E quando o modelo é um LLM?" |
+| **Valor para o negócio** | "Quanto o MLOps rendeu, em reais, e o que decidir com isso?" |
 
 ---
 
@@ -43,6 +43,9 @@ numa API. A pergunta mudou: **dá para confiar nele em produção, e provar isso
    antifraude v3 @candidato  ◄── retreino (3, 8) ◄── portão (4) ── deploy, canary (5, 6)
                                                              │
                               governança (9), segurança (10) ◄── métricas e drift (7, 8)
+                                        │
+                                        ▼
+                              o placar: valeu a pena? (11)
 ```
 
 1. **O ponto de partida é o fim de `jornada_dados_ml`**: os mesmos dados, o mesmo pipeline, as
@@ -147,16 +150,16 @@ Leia o roteiro de cada etapa e siga na ordem: cada etapa usa a anterior.
 | # | Etapa (roteiro) | Você constrói | A prova |
 |---|---|---|---|
 | 1 | [Do registry à imagem](./trilha/01_do_registry_a_imagem/README.md) | a imagem de produção, que funciona sem o MLflow | `make conferir e=1` |
-| 2 | [Testes e integração contínua](./trilha/02_testes_e_ci/README.md) 🚧 | os testes do modelo e o CI | em construção |
-| 3 | [Pipeline reprodutível](./trilha/03_pipeline_reprodutivel/README.md) 🚧 | o treino com um comando, versionado | em construção |
-| 4 | [O portão de promoção](./trilha/04_portao_de_promocao/README.md) 🚧 | a regra que promove ou barra um candidato | em construção |
-| 5 | [Deploy e rollback](./trilha/05_deploy_e_rollback/README.md) 🚧 | a troca de versão sem derrubar nada | em construção |
-| 6 | [Shadow, canary e A/B](./trilha/06_shadow_canary_ab/README.md) 🚧 | o tráfego dividido e a análise | em construção |
-| 7 | [Observabilidade: Prometheus e Grafana](./trilha/07_observabilidade/README.md) 🚧 | métricas, painel e alerta | em construção |
-| 8 | [Drift e o gatilho de retreino](./trilha/08_drift_e_retreino/README.md) 🚧 | o job que vigia e dispara o retreino | em construção |
-| 9 | [Governança e LGPD](./trilha/09_governanca/README.md) 🚧 | model card, auditoria e linhagem | em construção |
-| 10 | [Segurança da cadeia](./trilha/10_seguranca/README.md) 🚧 | dependências com hash e o risco do pickle | em construção |
-| 11 | [LLMOps (bônus)](./trilha/11_llmops/README.md) 🚧 | um LLM local, versionado e avaliado | em construção |
+| 2 | [Testes e integração contínua](./trilha/02_testes_e_ci/README.md) | os testes das features, do modelo e da API, e o CI | `make conferir e=2` |
+| 3 | [Pipeline reprodutível](./trilha/03_pipeline_reprodutivel/README.md) | o treino com um comando, que guarda de onde o modelo veio | `make conferir e=3` |
+| 4 | [O portão de promoção](./trilha/04_portao_de_promocao/README.md) | a regra que promove ou barra um candidato | `make conferir e=4` |
+| 5 | [Deploy e rollback](./trilha/05_deploy_e_rollback/README.md) | a troca de versão sem derrubar nada, e a volta | `make conferir e=5` |
+| 6 | [Shadow, canary e A/B](./trilha/06_shadow_canary_ab/README.md) | o desafiante em sombra e em canary, e a análise que decide | `make conferir e=6` |
+| 7 | [Observabilidade: Prometheus e Grafana](./trilha/07_observabilidade/README.md) | as métricas, o painel e os alertas, testados num simulado | `make conferir e=7` |
+| 8 | [Drift e o gatilho de retreino](./trilha/08_drift_e_retreino/README.md) | o vigia da semana e o gatilho que recalibra, passa no portão e promove | `make conferir e=8` |
+| 9 | [Governança e LGPD](./trilha/09_governanca/README.md) | a trilha de auditoria, o model card do registry e o pseudônimo nos logs | `make conferir e=9` |
+| 10 | [Segurança da cadeia](./trilha/10_seguranca/README.md) | as bibliotecas com hash, e três ataques: o pacote falso, o pickle e o modelo trocado | `make conferir e=10` |
+| 11 | [Valor para o negócio](./trilha/11_valor_para_o_negocio/README.md) | as premissas e a conta em R$; o placar da entrega e do valor de cada campeão | `make conferir e=11` |
 | 12 | [Desafios](./desafios/desafios.md) | o que você quiser | os seus entregáveis |
 
 ---

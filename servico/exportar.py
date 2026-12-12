@@ -26,7 +26,8 @@ from mlflow.exceptions import MlflowException
 from liga.banco import C, F, N, R, V
 from liga.experimento import MODELO, TIPOS_CONFIAVEIS, preparar
 
-PASTA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "modelo")
+# EXPORTAR_PARA troca o destino (scripts/imagem_da_versao.sh monta a imagem de outra versao sem mexer aqui)
+PASTA = os.getenv("EXPORTAR_PARA") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "modelo")
 
 
 def sha256(caminho):
@@ -89,8 +90,9 @@ def exportar(alias="champion"):
         fh.write("\n")
 
     tamanho = sum(os.path.getsize(os.path.join(PASTA, f)) for f in os.listdir(PASTA)) / 1e6
-    print("%s✅ versão %s (@%s, %s) exportada para servico/modelo/%s %s(%.1f MB)%s"
-          % (V, mv.version, alias, meta["descricao"], F, C, tamanho, F))
+    destino = os.path.relpath(PASTA, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    print("%s✅ versão %s (@%s, %s) exportada para %s/%s %s(%.1f MB)%s"
+          % (V, mv.version, alias, meta["descricao"], destino, F, C, tamanho, F))
     print("   threshold %s · arquivo %s · sha256 %s…" % (("%.3f" % meta["threshold"]).replace(".", ","),
                                                         arquivo, meta["sha256"][:12]))
     print("   %sPróximo passo: make imagem%s" % (N, F))

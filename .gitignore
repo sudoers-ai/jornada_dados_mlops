@@ -10,3 +10,13 @@ mlruns/
 servico/modelo/
 # o que o `make conferir` coleta do Docker na sua maquina
 .fatos/
+# o slot ativo da producao azul/verde (o make deploy escreve)
+producao/nginx/ativo.inc
+# o experimento da etapa 6 (make experimento escreve) e a copia de construcao de imagens
+producao/nginx/experimento.*
+.construcao/
+.segredos/
+.varredura/
+governanca/model_card.md
+.ataque/
+negocio/placar.md

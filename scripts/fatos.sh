@@ -35,6 +35,29 @@ if [ -z "$etapa" ] || [ "$etapa" = "1" ]; then
       rm -f .fatos/imagem.json
     fi
   fi
+fi
+
+# a producao: o mlops_servico da etapa 1 ou, depois da etapa 5, o slot ativo atras do proxy
+source scripts/producao.sh
+a=$(ativo)
+proxy=false
+[ "$(docker inspect -f '{{.State.Running}}' mlops_proxy 2>/dev/null)" = "true" ] && proxy=true
+echo "{\"ativo\": \"${a}\", \"proxy\": ${proxy}, \"azul\": \"$(versao_do_slot azul)\", \"verde\": \"$(versao_do_slot verde)\"}" \
+  > .fatos/producao.json
+if [ -n "$a" ]; then
+  docker inspect "mlops_$a" --format '{{json .}}' > .fatos/servico.json 2>/dev/null || rm -f .fatos/servico.json
+else
   docker inspect mlops_servico --format '{{json .}}' > .fatos/servico.json 2>/dev/null || rm -f .fatos/servico.json
+fi
+
+# etapa 10: o que esta instalado na imagem que esta no ar, e quando ela foi montada
+rm -f .fatos/pip_freeze.txt .fatos/imagem_no_ar.json .fatos/historia_no_ar.txt
+c=mlops_servico
+[ -n "$a" ] && c="mlops_$a"
+if [ "$(docker inspect -f '{{.State.Running}}' "$c" 2>/dev/null)" = "true" ]; then
+  docker exec "$c" pip freeze > .fatos/pip_freeze.txt 2>/dev/null || rm -f .fatos/pip_freeze.txt
+  # as instrucoes com que a imagem foi montada (o docker image history)
+  docker image history --no-trunc --format '{{.CreatedBy}}' "$(docker inspect -f '{{.Image}}' "$c")" \
+    > .fatos/historia_no_ar.txt 2>/dev/null || rm -f .fatos/historia_no_ar.txt
 fi
 exit 0
