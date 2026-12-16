@@ -1,0 +1,9 @@
+# O lote noturno: so o essencial.
+# (Tirei as dependencias das dependencias, que o pip instala sozinho, e soltei as
+# versoes para pegar sempre a mais nova. So o numpy ficou fixo: deu problema uma vez.)
+scikit-learn
+pandas
+numpy==2.1.3
+skops
+fastapi
+prometheus-client

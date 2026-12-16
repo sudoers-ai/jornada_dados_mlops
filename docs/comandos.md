@@ -49,6 +49,10 @@ Todo `make` é um atalho para comandos `docker`. Nada roda direto na sua máquin
 | `make conferir e=1` | `bash scripts/fatos.sh` e `python -m liga.conferir 1` | a prova da etapa |
 | `make progresso` | `python -m liga.progresso` | o placar |
 | `make gabarito e=1` | `bash scripts/gabarito.sh 1` | faz os passos da etapa por você |
+| `make cenarios` | `bash scripts/cenario.sh listar` | os chamados do dia a dia: abertos, resolvidos e as dicas vistas |
+| `make cenario c=j1` | `bash scripts/cenario.sh abrir j1` | abre o chamado `j1`: cria o problema e mostra o pedido (`c=0` desfaz os abertos) |
+| `make dica c=j1` | `bash scripts/cenario.sh dica j1` | a próxima dica do chamado (são 3) |
+| `make conferir c=j1` | `bash scripts/cenario.sh conferir j1` | resolveu o chamado? sem estragar o resto? |
 | `make psql` | `psql` no container `mlops_postgres` | consultar o banco |
 | `make logs s=servico` | `docker compose logs -f servico` | log de um serviço |
 | `make recomecar` | `python -m liga.limpar` e `python -m liga.ponto_de_partida` | apaga as versões e os runs e volta ao ponto de partida |

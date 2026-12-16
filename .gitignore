@@ -20,3 +20,6 @@ producao/nginx/experimento.*
 governanca/model_card.md
 .ataque/
 negocio/placar.md
+# os chamados do dia a dia (make cenario): o estado e os arquivos do aluno
+.cenarios/
+chamados/
