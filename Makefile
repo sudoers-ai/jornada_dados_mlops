@@ -33,7 +33,8 @@ export VERSAO = v$(v)
 .PHONY: ajuda verificar subir carregar ponto-de-partida status derruba limpar logs consertar diagnostico \
         enderecos psql conferir progresso gabarito recomecar prever exportar imagem testar-imagem servir \
         prever-servico testar mutantes ci treinar reproduzir comparar portao promover deploy rollback ensaio \
-        ensaio-ingenuo producao experimento trafego analise observar incidente semana vigiar auditoria assumir model-card varrer esquecer travar ataque placar testar-trilha testar-docs
+        ensaio-ingenuo producao experimento trafego analise observar incidente semana vigiar auditoria assumir model-card varrer esquecer travar ataque placar testar-trilha testar-docs \
+        cenario dica cenarios testar-cenarios
 
 ajuda:  ## mostra esta ajuda
 	@echo ""
@@ -237,10 +238,9 @@ placar:      ## o placar do MLOps: a entrega da trilha e o valor de cada @champi
 	@$(PY) -m liga.placar
 
 # ---------------------------------------------------------------- provas
-conferir:    ## confere uma etapa (make conferir e=1) ou todas (make conferir)
-	@bash scripts/esperar.sh
-	@bash scripts/fatos.sh $(e)
-	@$(PY) -m liga.conferir $(e)
+conferir:    ## confere uma etapa (make conferir e=1), todas (make conferir) ou um chamado (make conferir c=j1)
+	@if [ -n "$(c)" ]; then bash scripts/cenario.sh conferir "$(c)"; else \
+	  bash scripts/esperar.sh && bash scripts/fatos.sh $(e) && $(PY) -m liga.conferir $(e); fi
 
 progresso:   ## o seu placar na trilha
 	@bash scripts/esperar.sh
@@ -255,7 +255,22 @@ recomecar:   ## APAGA o modelo no MLflow e recria o ponto de partida (seus arqui
 	@$(PY) -m liga.limpar
 	@$(PY) -m liga.ponto_de_partida
 
+# ---------------------------------------------------------------- chamados
+cenario:     ## abre um chamado do dia a dia (make cenario c=j1); c=0 desfaz os abertos
+	@test -n "$(c)" || (echo "uso: make cenario c=j1   (c=0 desfaz os abertos; a lista: make cenarios)" && exit 1)
+	@bash scripts/cenario.sh abrir "$(c)"
+
+dica:        ## a proxima dica de um chamado (make dica c=j1)
+	@test -n "$(c)" || (echo "uso: make dica c=j1" && exit 1)
+	@bash scripts/cenario.sh dica "$(c)"
+
+cenarios:    ## os chamados do dia a dia: abertos, resolvidos e as dicas vistas
+	@bash scripts/cenario.sh listar
+
 # -------------------------------------------------------------- manutencao
+testar-cenarios: ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA testa tambem as solucoes
+	@bash scripts/testar_cenarios.sh $(s)
+
 testar-trilha: ## (manutencao) faz a trilha inteira pelo gabarito e confere (APAGA o seu trabalho no MLflow)
 	@bash manutencao/testar_trilha.sh
 

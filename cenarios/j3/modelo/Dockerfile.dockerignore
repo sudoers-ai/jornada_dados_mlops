@@ -1,0 +1,23 @@
+# O contexto da imagem do lote (chamados/j3/Dockerfile): o mesmo da imagem de
+# producao (.dockerignore da raiz), mais os dois arquivos do lote.
+*
+
+# o contrato e o pipeline do treino: as mesmas classes que estao dentro do modelo
+!liga/__init__.py
+!liga/contrato.py
+!liga/features.py
+!liga/codificacao.py
+!liga/confianca.py
+
+# a API da imagem, o autoteste, as bibliotecas e o modelo exportado
+!servico/__init__.py
+!servico/app.py
+!servico/autoteste.py
+!servico/exemplo.json
+!servico/requirements.txt
+!servico/requirements.lock
+!servico/modelo/
+
+# o lote noturno
+!chamados/j3/requirements.txt
+!chamados/j3/lote.py
