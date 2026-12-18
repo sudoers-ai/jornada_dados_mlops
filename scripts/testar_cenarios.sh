@@ -14,7 +14,10 @@
 set -uo pipefail
 cd "$(dirname "$0")/.."
 S="${1:-}"
-[ -z "$S" ] || S=$(cd "$S" && pwd)
+if [ -n "$S" ]; then
+  [ -d "$S" ] || { echo "  A pasta das solucoes nao existe: $S"; exit 1; }
+  S=$(cd "$S" && pwd) || exit 1
+fi
 guarda=$(mktemp -d)
 for x in .cenarios chamados; do [ -e "$x" ] && cp -a "$x" "$guarda/"; done
 falhas=0

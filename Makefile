@@ -305,6 +305,7 @@ testar-docs: ## (prova) coerencia dos .md e sentinela da familia de imagens
 	@docker run --rm -v "$$PWD":/app -w /app ghcr.io/sudoers-ai/liga-jupyter:$(FAMILIA) python manutencao/conferir_docs.py
 	@python3 checar_familia.py .
 	@$(MAKE) --no-print-directory conferir-videos
+	@bash manutencao/provar_solucao_inexistente.sh
 
 # ------------------------------------------------- provas publicas (sem solucao)
 testar-sem-solucao: subir ## (prova) etapas reprovam sem nada feito + sentinela da familia
@@ -313,6 +314,7 @@ testar-sem-solucao: subir ## (prova) etapas reprovam sem nada feito + sentinela 
 
 testar-com-solucao: subir ## (prova, repo privado) aplica SOLUCOES=pasta nos chamados: aprovam, e sem elas reprovam
 	@test -n "$(SOLUCOES)" || (echo "uso: make testar-com-solucao SOLUCOES=caminho/da/pasta" && exit 1)
+	@test -d "$(SOLUCOES)" || { echo "  A pasta das solucoes nao existe: $(SOLUCOES)"; exit 1; }
 	@bash manutencao/testar_trilha.sh
 	@bash scripts/testar_cenarios.sh "$(SOLUCOES)"
 
