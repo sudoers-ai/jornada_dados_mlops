@@ -19,7 +19,7 @@ import os
 import sys
 
 from liga.banco import A, C, F, N, R, RAIZ, V
-from liga.etapas import ETAPAS, pasta, pronta
+from liga.etapas import ETAPAS, EXTRAS, pasta, pronta
 from liga.experimento import MODELO
 
 IMAGEM = "jornada_dados_mlops/antifraude"
@@ -1506,7 +1506,7 @@ def conferir(etapa=None):
 def conferiu(etapa=None, silencioso=True):
     """Confere e devolve True se estiver tudo certo (sem imprimir, por padrao)."""
     if etapa in (None, "", "todas"):
-        return all([conferiu(n, silencioso) for n, _, _, ok in ETAPAS if ok])
+        return all([conferiu(n, silencioso) for n, _, _, ok in ETAPAS if ok and n not in EXTRAS])
     try:
         etapa = int(etapa)
         assert 1 <= etapa <= len(ETAPAS)
