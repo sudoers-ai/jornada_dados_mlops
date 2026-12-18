@@ -59,7 +59,8 @@ def ancoras(md):
     return {ancora(t) for t in re.findall(r"^#+ (.*)$", ler(md), re.M)}
 
 
-alvos = set(re.findall(r"^([a-zA-Z0-9_-]+):", ler("Makefile"), re.M))
+_mk = ler("Makefile") + ("\n" + ler("liga.mk") if os.path.exists(os.path.join(RAIZ, "liga.mk")) else "")
+alvos = set(re.findall(r"^([a-zA-Z0-9_-]+):", _mk, re.M))  # tambem os alvos do liga.mk incluido (make instalar etc.)
 etapas = sorted(d for d in os.listdir(os.path.join(RAIZ, "trilha")) if re.match(r"\d\d_", d))
 textos = [(m, ler(m)) for m in arquivos(".md")]
 
