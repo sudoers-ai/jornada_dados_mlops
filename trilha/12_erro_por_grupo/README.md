@@ -45,6 +45,9 @@ Os dois erros não doem igual, então olhamos **duas taxas, cada uma com um dono
 * o **atrito** — os honestos que foram mandados para revisão: aparece **à parte**, porque é um custo
   de outra natureza (a fila de revisão, o cliente incomodado), não o prejuízo da fraude.
 
+A pior fatia sai só de fatias com um mínimo de fraudes (as mesmas 10 do `s3`): **com poucas fraudes, a
+taxa é sorte** — uma ou duas que passam já viram 100%.
+
 É o mesmo jeito de olhar do chamado `s3` do Sênior: medir a fraude que passa grupo a grupo, e tratar
 o atrito separado. É simples de propósito: o que importa aqui é **comparar fatias**, não cravar um
 número.
@@ -130,7 +133,7 @@ escreve `monitoramento/erro.md`:
 ```text
 Onde o modelo erra  (@champion v9, 1481 pedidos de teste)
   fraude que passa direto (o prejuízo): 22,2% das 117 fraudes
-  pior fatia: forma_pagamento=pix em 2026-07 — 100,0% das 5 fraudes passaram (contra 22,2% no geral)
+  pior fatia: uf_compra=SP em 2026-07 — 33,3% das 18 fraudes passaram (contra 22,2% no geral)
   gravado em monitoramento/erro.md. Confira: make conferir e=12
 ```
 
@@ -154,10 +157,10 @@ make conferir e=12
 ## ✅ A prova
 
 ```text
-  ✅ monitoramento/grupos.yaml: grupos forma_pagamento, uf_compra, por mes, mínimo 30 pedidos, destaque acima de 1,5x o geral
+  ✅ monitoramento/grupos.yaml: grupos forma_pagamento, uf_compra, por mes, mínimo 30 pedidos e 10 fraudes, destaque acima de 1,5x o geral
   ✅ o erro() acerta a conta em 3 casos conhecidos (fraude que passa e honesto revisado), com listas e com pd.Series
   ✅ o @champion v9 no teste: 0,222 das 117 fraudes passaram direto (o prejuízo) em 1481 pedidos; 54 honestos revisados (o atrito, à parte)
-  ✅ a pior fatia (onde investigar): forma_pagamento=pix em 2026-07, 1,000 das 5 fraudes passaram direto
+  ✅ a pior fatia (onde investigar): uf_compra=SP em 2026-07, 0,333 das 18 fraudes passaram direto
 
 ✅ Etapa 12 concluída!
 ```
