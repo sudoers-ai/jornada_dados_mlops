@@ -24,10 +24,12 @@ sem resposta:
 A resposta do MLOps: o que vai para produção é um **artefato imutável**, uma imagem com o código, o
 modelo e as bibliotecas exatas do treino. Trocar de modelo passa a ser trocar de imagem.
 
-## 📺 Antes de começar (opcional)
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
 
-- [Aula 03 - Rodando Docker](https://www.youtube.com/watch?v=JjW6LEd0ExM)
-- [Aula 02 - Git New Game](https://www.youtube.com/watch?v=FGNX5V7Ug-8)
+- [Aula 03 -  Rodando Docker](https://www.youtube.com/watch?v=JjW6LEd0ExM)
+- [Aula 02 -  Git New Game](https://www.youtube.com/watch?v=FGNX5V7Ug-8)
+<!-- videos:fim -->
 
 Do curso **MLOps na Prática** (em breve no canal): *"Na minha máquina funciona": o problema que
 originou o DevOps*, *Docker e containers: o fim do "funciona na minha máquina"* e *Do modelo ao

@@ -22,11 +22,14 @@ Um modelo é o resultado de quatro coisas: **os dados, o código, a receita** (p
 treino vira um comando, `make treinar`, e cada versão passa a guardar a impressão digital das
 quatro.
 
-## 📺 Antes de começar (opcional)
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
 
 - [Aula 09 - O que é um pipeline de Machine Learning](https://www.youtube.com/watch?v=7H4eg46n2qo)
 - [Aula 19 - Pipeline de Machine Learning para Classificação (Titanic)](https://www.youtube.com/watch?v=UDI1iL6KMgQ)
-- [Import e Export - MLflow](https://www.youtube.com/watch?v=RlaFzdT26eE)
+- [Import e Export - MLFlow](https://www.youtube.com/watch?v=RlaFzdT26eE)
+- [Aula 11 - Introdução ao pipeline de Machine Learning](https://www.youtube.com/watch?v=h1tiPPxNIj4)
+<!-- videos:fim -->
 
 Do curso **MLOps na Prática** (em breve no canal): *O que o MLOps gerencia: código, dados,
 hiperparâmetros e retreino*, *Reprodutibilidade de modelos: Git, dados de produção, DVC e registry*

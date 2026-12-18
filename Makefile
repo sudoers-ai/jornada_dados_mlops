@@ -304,6 +304,7 @@ testar-trilha: ## (manutencao) faz a trilha inteira pelo gabarito e confere (APA
 testar-docs: ## (prova) coerencia dos .md e sentinela da familia de imagens
 	@docker run --rm -v "$$PWD":/app -w /app ghcr.io/sudoers-ai/liga-jupyter:$(FAMILIA) python manutencao/conferir_docs.py
 	@python3 checar_familia.py .
+	@$(MAKE) --no-print-directory conferir-videos
 
 # ------------------------------------------------- provas publicas (sem solucao)
 testar-sem-solucao: subir ## (prova) etapas reprovam sem nada feito + sentinela da familia

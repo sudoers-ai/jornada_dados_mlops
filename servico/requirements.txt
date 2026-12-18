@@ -1,6 +1,6 @@
 # As bibliotecas da imagem de PRODUCAO: so o que e preciso para prever.
 #
-# As versoes sao as MESMAS do treino (ferramentas/requirements.txt). Com
+# As versoes sao as MESMAS do treino (servico/modelo/requirements.txt). Com
 # outra versao do scikit-learn, o mesmo arquivo de modelo pode dar outra
 # nota, ou nem carregar. O `make conferir e=1` compara estas versoes com as
 # que o MLflow anotou ao guardar o modelo.

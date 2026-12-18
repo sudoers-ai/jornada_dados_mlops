@@ -246,14 +246,31 @@ docs/          material de apoio        desafios/  Júnior, Pleno e Sênior
 
 ## 📺 Recursos complementares
 
-O curso **MLOps na Prática** é a base teórica desta disciplina (em breve no canal). Os vídeos que
-ele usa e que já estão publicados:
+O curso **MLOps na Prática** é a base teórica desta disciplina (em breve no canal). Cada etapa
+aponta o vídeo que casa com ela; abaixo ficam os cortes de apoio e as aulas para aprofundar.
 
-- [Aula 02 - Git New Game](https://www.youtube.com/watch?v=FGNX5V7Ug-8)
-- [Aula 03 - Rodando Docker](https://www.youtube.com/watch?v=JjW6LEd0ExM)
-- [Aula 09 - O que é um pipeline de Machine Learning](https://www.youtube.com/watch?v=7H4eg46n2qo)
-- [Aula 19 - Pipeline de Machine Learning para Classificação (Titanic)](https://www.youtube.com/watch?v=UDI1iL6KMgQ)
-- [Import e Export - MLflow](https://www.youtube.com/watch?v=RlaFzdT26eE)
+<!-- videos:inicio apoio -->
+## 📚 Material de apoio
+
+Cortes rápidos que ajudam no dia a dia.
+
+**Práticas de MLOps em 1 minuto**
+
+- [A importância do versionamento de dados](https://www.youtube.com/shorts/kWVAAT_fgEs)
+- [Feature Store está mudando o jogo no Machine Learning](https://www.youtube.com/shorts/jC7NVm31doc)
+- [Governança de Machine Learning importa!](https://www.youtube.com/shorts/tRqdzuiGugA)
+- [Dados sintéticos são o futuro do teste de IA](https://www.youtube.com/shorts/dyS5cCTjBJE)
+<!-- videos:fim apoio -->
+
+<!-- videos:inicio aprofundar -->
+## Para aprofundar
+
+Aulas mais longas, para quem quer ir além da trilha.
+
+**MLOps, do modelo ao serviço confiável**
+
+- [Aula 03 - Ferramentas e metodologia para governança](https://www.youtube.com/watch?v=p-1COTAHoS4)
+<!-- videos:fim aprofundar -->
 
 **📖 Artigos** (Medium, para ler com calma):
 
