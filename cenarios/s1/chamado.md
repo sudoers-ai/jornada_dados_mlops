@@ -15,5 +15,5 @@
 1. Veja o que está no ar e o que a trilha diz: `make producao` e `make auditoria`
 2. Investigue a versão que entrou, no MLflow (http://localhost:5051, Models, antifraude): as tags contam por onde ela passou
 3. Decida entre assumir e desfazer. Antes de mexer, deixe na trilha o que estava no ar
-4. Feche a porta: o seu `producao/deploy.sh` (etapa 5) passa a consultar a trilha antes de virar o tráfego
+4. Feche a porta: o seu `producao/deploy.sh` (etapa 5) passa a consultar a trilha antes de subir qualquer coisa (antes do passo 1, que recria o slot livre)
 5. Confira: `make conferir c=s1` (ela tenta repetir a troca por fora e faz um deploy de verdade: leva cerca de um minuto)

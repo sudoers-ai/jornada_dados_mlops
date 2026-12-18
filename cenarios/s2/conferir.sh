@@ -5,12 +5,12 @@ precisa_no_ar postgres mlflow jupyter
 . "$ESTADO/s2.env"
 a=$(ativo); o=$(outro "$a")
 if ! ligado "$o"; then falhou "o slot $o (o do rollback) está desligado: sem ele, o próximo rollback não é instantâneo"; return 0; fi
-inicio=$(date -u +%Y-%m-%dT%H:%M:%SZ); sleep 1
 py_linhas cenarios/s2/pedidos.py mandar http://proxy:80 ativo
 py_linhas cenarios/s2/pedidos.py mandar "http://$o:8000" outro
 sleep 1
-docker logs --since "$inicio" "mlops_$a" > "$ESTADO/s2.log_ativo" 2>&1
-docker logs --since "$inicio" "mlops_$o" > "$ESTADO/s2.log_outro" 2>&1
+# o fim de cada log (sem --since: o relogio do Docker pode nao ser o da maquina); o verificar fica com a ultima linha de cada pedido
+docker logs --tail 2000 "mlops_$a" > "$ESTADO/s2.log_ativo" 2>&1
+docker logs --tail 2000 "mlops_$o" > "$ESTADO/s2.log_outro" 2>&1
 py_linhas cenarios/s2/verificar.py "$a" "$o" "$CAMP"
 rm -f "$ESTADO"/s2.log_*      # a copia dos logs tambem e dado pessoal: nao fica
 echo -e "  ${C}make varrer (os logs de agora, os fatos e a ml.producao)${F}"

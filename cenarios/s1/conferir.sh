@@ -34,7 +34,8 @@ tentar "$X"; cod=$?
 if [ $cod -ne 0 ] && [ "$(fotografia)" = "$antes" ]; then
   passou "o seu deploy recusa a versão $X com o registry em dia: ela não é o @champion nem o @anterior (e nada mudou na produção)"
 else
-  falhou "com o registry em dia, o seu deploy $([ $cod -eq 0 ] && echo "pôs no ar" || echo "mexeu na produção com") a versão $X, que a trilha não sustenta"
+  if [ $cod -eq 0 ]; then falhou "com o registry em dia, o seu deploy pôs no ar a versão $X, que a trilha não sustenta"
+  else falhou "com o registry em dia, o seu deploy recusou tarde: o slot livre já foi recriado com a versão $X, e o próximo rollback a põe no ar"; fi
   devolver; return 0
 fi
 alias_champion "$X"
@@ -43,7 +44,8 @@ alias_champion "$CAMP"
 if [ $cod -ne 0 ] && [ "$(fotografia)" = "$antes" ]; then
   passou "a troca por fora de novo (o @champion apontado para a $X no MLflow, sem a trilha): o seu deploy recusa"
 else
-  falhou "a troca por fora de novo (o @champion apontado para a $X no MLflow, sem a trilha): o seu deploy $([ $cod -eq 0 ] && echo "a pôs no ar" || echo "mexeu na produção")"
+  if [ $cod -eq 0 ]; then falhou "a troca por fora de novo (o @champion apontado para a $X no MLflow, sem a trilha): o seu deploy a pôs no ar"
+  else falhou "a troca por fora de novo (o @champion apontado para a $X no MLflow, sem a trilha): o seu deploy recusou tarde: o slot livre já foi recriado com a versão $X, e o próximo rollback a põe no ar"; fi
   devolver; return 0
 fi
 ant=$(py -c "from mlflow import MlflowClient; from liga.experimento import MODELO, preparar; preparar(); print(MlflowClient().get_model_version_by_alias(MODELO, 'anterior').version)" 2>/dev/null | tr -d '\r' | tail -1)

@@ -12,6 +12,8 @@ ref = {r["id_pedido"]: r for r in ler("s2.referencia.json")}
 
 
 def linhas(nome):
+    """A ultima linha de cada pedido de referencia (por evento): o fim do log traz tambem as de antes."""
+    ultima = {}
     caminho = ESTADO / ("s2.log_%s" % nome)
     for linha in (caminho.read_text(encoding="utf-8", errors="replace").splitlines() if caminho.exists() else []):
         linha = linha.strip()
@@ -23,7 +25,8 @@ def linhas(nome):
         except ValueError:
             continue
         if isinstance(d, dict) and d.get("id_pedido") in ref:
-            yield d
+            ultima[(str(d.get("evento")), d["id_pedido"])] = d
+    return list(ultima.values())
 
 
 def tem(valor, cru):
