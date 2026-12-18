@@ -1,6 +1,8 @@
 # 🔟 Segurança da cadeia
 
-> ⬅️ Anterior: [9. Governança e LGPD](../09_governanca/README.md) · [README principal](../../README.md) · Etapa 10 de 11
+> ⬅️ Anterior: [9. Governança e LGPD](../09_governanca/README.md) · [README principal](../../README.md) · Etapa 10 de 13
+
+> ⭐ **Extra (opcional):** pode seguir para a [11. Valor para o negócio](../11_valor_para_o_negocio/README.md).
 
 | | |
 |---|---|

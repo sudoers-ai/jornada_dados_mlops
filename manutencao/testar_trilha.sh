@@ -17,7 +17,8 @@ DO_ALUNO=(servico/Dockerfile testes/test_features.py testes/test_modelo.py teste
           treino/desafiante.yaml treino/ab.py observabilidade/alertas.yml
           treino/vigia.yaml treino/vigia.py treino/retreino.yaml
           governanca/ficha.yaml governanca/privacidade.py servico/requirements.lock
-          negocio/premissas.yaml negocio/valor.py)
+          negocio/premissas.yaml negocio/valor.py
+          monitoramento/grupos.yaml monitoramento/erro.py lote/lote.yaml lote/pontuar.py)
 copia="entregas/antes_do_teste_$(date +%F_%H%M%S)"
 for f in "${DO_ALUNO[@]}"; do
   if [ -f "$f" ]; then
@@ -27,7 +28,7 @@ for f in "${DO_ALUNO[@]}"; do
   fi
 done
 [ -d "$copia" ] && echo "  os seus arquivos foram guardados em $copia"
-rm -rf servico/modelo .fatos producao/nginx/ativo.inc producao/nginx/experimento.* .construcao governanca/model_card.md .varredura .ataque negocio/placar.md
+rm -rf servico/modelo .fatos producao/nginx/ativo.inc producao/nginx/experimento.* .construcao governanca/model_card.md .varredura .ataque negocio/placar.md monitoramento/erro.md lote/resultado.md
 docker compose --profile producao --profile azulverde rm -sf servico proxy azul verde desafiante >/dev/null 2>&1 || true
 docker compose --profile observabilidade rm -sf prometheus grafana >/dev/null 2>&1 || true
 for img in $(docker image ls jornada_dados_mlops/antifraude --format '{{.Repository}}:{{.Tag}}'); do

@@ -33,7 +33,7 @@ export VERSAO = v$(v)
 .PHONY: ajuda verificar subir carregar ponto-de-partida status derruba limpar logs consertar diagnostico \
         enderecos psql conferir progresso gabarito recomecar prever exportar imagem testar-imagem servir \
         prever-servico testar mutantes ci treinar reproduzir comparar portao promover deploy rollback ensaio \
-        ensaio-ingenuo producao experimento trafego analise observar incidente semana vigiar auditoria assumir model-card varrer esquecer travar ataque placar testar-trilha testar-docs \
+        ensaio-ingenuo producao experimento trafego analise observar incidente semana vigiar auditoria assumir model-card varrer esquecer travar ataque placar erro lote testar-trilha testar-docs \
         cenario dica cenarios testar-cenarios
 
 ajuda:  ## mostra esta ajuda
@@ -236,6 +236,16 @@ ataque:      ## um ataque a cadeia, sem rede e descartavel: tipo=pacote, tipo=pi
 # ---------------------------------------------- etapa 11: valor para o negocio
 placar:      ## o placar do MLOps: a entrega da trilha e o valor de cada @champion, em R$ (negocio/placar.md)
 	@$(PY) -m liga.placar
+
+# ---------------------------------------------- etapa 12: erro por grupo ao longo do tempo
+erro:        ## onde o @champion erra no teste, por grupo e por periodo (monitoramento/grupos.yaml e erro.py)
+	@bash scripts/esperar.sh
+	@$(PY) -m liga.segmentos
+
+# ---------------------------------------------- etapa 13: previsao em lote
+lote:        ## pontua em lote os pedidos da fonte com o @champion e grava em ml.lote (lote/lote.yaml e pontuar.py)
+	@bash scripts/esperar.sh
+	@$(PY) -m liga.lote
 
 # ---------------------------------------------------------------- provas
 conferir:    ## confere uma etapa (make conferir e=1), todas (make conferir) ou um chamado (make conferir c=j1)

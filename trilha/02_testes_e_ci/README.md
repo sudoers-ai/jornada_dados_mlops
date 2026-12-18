@@ -1,6 +1,6 @@
 # 2️⃣ Testes e integração contínua
 
-> ⬅️ Anterior: [1. Do registry à imagem](../01_do_registry_a_imagem/README.md) · [README principal](../../README.md) · Etapa 2 de 11
+> ⬅️ Anterior: [1. Do registry à imagem](../01_do_registry_a_imagem/README.md) · [README principal](../../README.md) · Etapa 2 de 13
 
 | | |
 |---|---|
