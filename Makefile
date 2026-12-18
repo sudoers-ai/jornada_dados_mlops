@@ -312,6 +312,7 @@ testar-sem-solucao: subir ## (prova) etapas reprovam sem nada feito + sentinela 
 
 testar-com-solucao: subir ## (prova, repo privado) aplica SOLUCOES=pasta nos chamados: aprovam, e sem elas reprovam
 	@test -n "$(SOLUCOES)" || (echo "uso: make testar-com-solucao SOLUCOES=caminho/da/pasta" && exit 1)
+	@bash manutencao/testar_trilha.sh
 	@bash scripts/testar_cenarios.sh "$(SOLUCOES)"
 
 # ---- restaurar-momento do MLOps: carga GERATIVA (= momento por md5) ----

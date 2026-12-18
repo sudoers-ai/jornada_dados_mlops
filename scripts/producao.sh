@@ -74,7 +74,7 @@ apontar() {                   # o proxy passa a mandar os pedidos para o slot
     echo "     (a primeira vez: o proxy assume a porta ${PORTA_SERVICO:-8200} no lugar do mlops_servico)"
     $_DC up -d --no-deps --quiet-pull proxy >/dev/null 2>&1 || true
     for _ in $(seq 1 20); do
-      docker exec mlops_proxy wget -qO- http://127.0.0.1/proxy/saude >/dev/null 2>&1 && return 0
+      docker exec mlops_proxy curl -fsS http://127.0.0.1/proxy/saude >/dev/null 2>&1 && return 0
       sleep 0.5
     done
     echo "❌ o proxy não subiu: make logs s=proxy" >&2
