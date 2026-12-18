@@ -147,22 +147,26 @@ make progresso
 
 Leia o roteiro de cada etapa e siga na ordem: cada etapa usa a anterior.
 
-| # | Etapa (roteiro) | Você constrói | A prova |
-|---|---|---|---|
-| 1 | [Do registry à imagem](./trilha/01_do_registry_a_imagem/README.md) | a imagem de produção, que funciona sem o MLflow | `make conferir e=1` |
-| 2 | [Testes e integração contínua](./trilha/02_testes_e_ci/README.md) | os testes das features, do modelo e da API, e o CI | `make conferir e=2` |
-| 3 | [Pipeline reprodutível](./trilha/03_pipeline_reprodutivel/README.md) | o treino com um comando, que guarda de onde o modelo veio | `make conferir e=3` |
-| 4 | [O portão de promoção](./trilha/04_portao_de_promocao/README.md) | a regra que promove ou barra um candidato | `make conferir e=4` |
-| 5 | [Deploy e rollback](./trilha/05_deploy_e_rollback/README.md) | a troca de versão sem derrubar nada, e a volta | `make conferir e=5` |
-| 6 | [Shadow, canary e A/B](./trilha/06_shadow_canary_ab/README.md) | o desafiante em sombra e em canary, e a análise que decide | `make conferir e=6` |
-| 7 | [Observabilidade: Prometheus e Grafana](./trilha/07_observabilidade/README.md) | as métricas, o painel e os alertas, testados num simulado | `make conferir e=7` |
-| 8 | [Drift e o gatilho de retreino](./trilha/08_drift_e_retreino/README.md) | o vigia da semana e o gatilho que recalibra, passa no portão e promove | `make conferir e=8` |
-| 9 | [Governança e LGPD](./trilha/09_governanca/README.md) | a trilha de auditoria, o model card do registry e o pseudônimo nos logs | `make conferir e=9` |
-| 10 | [Segurança da cadeia](./trilha/10_seguranca/README.md) | as bibliotecas com hash, e três ataques: o pacote falso, o pickle e o modelo trocado | `make conferir e=10` |
-| 11 | [Valor para o negócio](./trilha/11_valor_para_o_negocio/README.md) | as premissas e a conta em R$; o placar da entrega e do valor de cada campeão | `make conferir e=11` |
-| 12 | [Onde o modelo erra, ao longo do tempo](./trilha/12_erro_por_grupo/README.md) | o erro do campeão por grupo e por período, e onde ele piora | `make conferir e=12` |
-| 13 | [Previsão em lote](./trilha/13_previsao_em_lote/README.md) | o job que pontua um lote de pedidos com o campeão e grava o resultado | `make conferir e=13` |
-| 14 | [Desafios](./desafios/desafios.md) | o que você quiser | os seus entregáveis |
+| # | Etapa (roteiro) | Você constrói | A prova | Conta para a disciplina |
+|---|---|---|---|---|
+| 1 | [Do registry à imagem](./trilha/01_do_registry_a_imagem/README.md) | a imagem de produção, que funciona sem o MLflow | `make conferir e=1` | ✅ conta |
+| 2 | [Testes e integração contínua](./trilha/02_testes_e_ci/README.md) | os testes das features, do modelo e da API, e o CI | `make conferir e=2` | ✅ conta |
+| 3 | [Pipeline reprodutível](./trilha/03_pipeline_reprodutivel/README.md) | o treino com um comando, que guarda de onde o modelo veio | `make conferir e=3` | ✅ conta |
+| 4 | [O portão de promoção](./trilha/04_portao_de_promocao/README.md) | a regra que promove ou barra um candidato | `make conferir e=4` | ✅ conta |
+| 5 | [Deploy e rollback](./trilha/05_deploy_e_rollback/README.md) | a troca de versão sem derrubar nada, e a volta | `make conferir e=5` | ✅ conta |
+| 6 | [Shadow, canary e A/B](./trilha/06_shadow_canary_ab/README.md) | o desafiante em sombra e em canary, e a análise que decide | `make conferir e=6` | ✅ conta |
+| 7 | [Observabilidade: Prometheus e Grafana](./trilha/07_observabilidade/README.md) | as métricas, o painel e os alertas, testados num simulado | `make conferir e=7` | ✅ conta |
+| 8 | [Drift e o gatilho de retreino](./trilha/08_drift_e_retreino/README.md) | o vigia da semana e o gatilho que recalibra, passa no portão e promove | `make conferir e=8` | ✅ conta |
+| 9 | [Governança e LGPD](./trilha/09_governanca/README.md) | a trilha de auditoria, o model card do registry e o pseudônimo nos logs | `make conferir e=9` | ✅ conta |
+| 10 | [Segurança da cadeia](./trilha/10_seguranca/README.md) | as bibliotecas com hash, e três ataques: o pacote falso, o pickle e o modelo trocado | `make conferir e=10` | ⭐ extra |
+| 11 | [Valor para o negócio](./trilha/11_valor_para_o_negocio/README.md) | as premissas e a conta em R$; o placar da entrega e do valor de cada campeão | `make conferir e=11` | ✅ conta |
+| 12 | [Onde o modelo erra, ao longo do tempo](./trilha/12_erro_por_grupo/README.md) | o erro do campeão por grupo e por período, e onde ele piora | `make conferir e=12` | ✅ conta |
+| 13 | [Previsão em lote](./trilha/13_previsao_em_lote/README.md) | o job que pontua um lote de pedidos com o campeão e grava o resultado | `make conferir e=13` | ✅ conta |
+| 14 | [Desafios](./desafios/desafios.md) | o que você quiser | os seus entregáveis | ⭐ extra |
+
+> **⭐ Extra = opcional.** As etapas marcadas como extra continuam na trilha e aprofundam o assunto,
+> mas não são exigidas para concluir a trilha. Contam para a disciplina as etapas 1 a 9, a 11, a 12 e
+> a 13; a **10 (Segurança da cadeia)** fica como extra.
 
 ---
 

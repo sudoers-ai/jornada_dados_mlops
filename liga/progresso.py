@@ -4,7 +4,7 @@ import os
 
 from liga.banco import A, C, F, N, RAIZ, V
 from liga.conferir import conferiu
-from liga.etapas import ETAPAS
+from liga.etapas import ETAPAS, EXTRAS
 
 
 def _comecou(n):
@@ -35,26 +35,37 @@ def _comecou(n):
     return False
 
 
+def completa():
+    """A trilha esta completa? Exige so as etapas que CONTAM; as extras (como a 10) sao opcionais."""
+    return all(conferiu(n) for n, _, _, ok in ETAPAS if ok and n not in EXTRAS)
+
+
 def progresso():
     feitas = 0
-    prontas = [n for n, _, _, ok in ETAPAS if ok]
+    contam = [n for n, _, _, ok in ETAPAS if ok and n not in EXTRAS]
     print()
     print("%sO seu placar%s" % (N, F))
     print()
     for n, nome, _, ok in ETAPAS:
+        extra = n in EXTRAS
         if not ok:
             estado = "%s🚧 em construção%s" % (C, F)
         elif conferiu(n):
-            feitas += 1
+            if not extra:
+                feitas += 1
             estado = "%s✅ concluída%s" % (V, F)
         elif _comecou(n):
             estado = "%s⚠️  com pendências: make conferir e=%d%s" % (A, n, F)
         else:
             estado = "%s⏳ a fazer%s" % (C, F)
-        print("  Etapa %2d  %-38s %s" % (n, nome, estado))
-    total = len(prontas)
+        marca = "  %s(extra, opcional)%s" % (C, F) if extra else ""
+        print("  Etapa %2d  %-38s %s%s" % (n, nome, estado, marca))
+    total = len(contam)
     print()
-    print("  %s  %d de %d etapas prontas concluídas" % ("█" * feitas + "░" * (total - feitas), feitas, total))
+    print("  %s  %d de %d etapas que contam concluídas" % ("█" * feitas + "░" * (total - feitas), feitas, total))
+    if completa():
+        print("  %s🏁 Trilha completa.%s A etapa 10 é extra (opcional). Siga para os desafios: desafios/desafios.md"
+              % (V, F))
     print()
 
 

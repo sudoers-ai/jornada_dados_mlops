@@ -24,3 +24,13 @@ def pasta(n):
 
 def pronta(n):
     return ETAPAS[n - 1][3]
+
+
+# As etapas EXTRAS continuam na trilha, mas sao opcionais: aprofundam o assunto
+# e nao contam para a disciplina (nao prendem a conclusao da trilha).
+EXTRAS = (10,)
+
+
+def conta(n):
+    """A etapa conta para a disciplina (esta pronta e nao e extra)?"""
+    return pronta(n) and n not in EXTRAS
