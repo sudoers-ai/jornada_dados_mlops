@@ -1,5 +1,8 @@
 # 🚀 Liga Sudoers — MLOps
 
+> 🗺️ **Na Jornada, este curso é «O acerto que foi sumindo».** Você coloca a decisão automática em produção e garante que ela continue certa com o tempo, sem susto.
+> Veja onde ele fica no [Mapa da Jornada](https://sudoers-ai.github.io/#/mapa/jornada_dados_mlops) e [como a Jornada funciona](https://sudoers-ai.github.io/#/como).
+
 > Parte da **Jornada de Dados**, e a continuação direta de
 > [`jornada_dados_ml`](https://github.com/sudoers-ai/jornada_dados_ml). Lá, o antifraude foi do
 > primeiro baseline ao Model Registry e a uma API. Aqui ele vira um **sistema em produção**:
