@@ -94,3 +94,5 @@ if errados:
     erro("o vigia errou %d das semanas inventadas da etapa 8: %s" % (len(errados), errados[0]))
 else:
     ok("o resto do vigia continua certo: as %d semanas inventadas da etapa 8" % len(_casos_do_vigia(regras)))
+
+ok("mexer no vigia muda as regras dele: para a etapa 8 voltar a passar, refaça o ciclo dela (seções 8.4 a 8.9) e rode make conferir e=8")

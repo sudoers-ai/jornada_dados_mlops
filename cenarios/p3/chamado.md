@@ -16,3 +16,4 @@
 2. Compare com a semana normal: `make semana tipo=normal` e `make vigiar` (a semana da promoção volta para a `ml.producao` com `make cenario c=p3`)
 3. Corrija o vigia: `treino/vigia.yaml` e `treino/vigia.py`
 4. Confira: `make conferir c=p3` (ela passa as três semanas, a normal, a da etapa 8 e a "Volta, cliente!", pela produção e pelo seu vigia)
+5. Mexer no vigia muda as regras dele: para a etapa 8 voltar a passar, refaça o ciclo dela (seções 8.4 a 8.9) e rode `make conferir e=8`.
