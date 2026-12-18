@@ -100,7 +100,7 @@ O `make lote` carrega o `@champion`, pontua os pedidos da `fonte` com a sua cont
 ```text
 Previsão em lote  (@champion v1)
   186 pedidos da partição sem_rotulo, pontuados e gravados em ml.lote
-  24 mandados para revisão (corte 0,178)
+  26 mandados para revisão (corte 0,178)
   gravado. Confira: make conferir e=13
 ```
 
@@ -134,7 +134,7 @@ make conferir e=13
   ✅ lote/lote.yaml: pontua com @champion a partição sem_rotulo e grava em ml.lote
   ✅ o pontuar() acerta num modelo de teste: a nota, a decisão (nota >= corte) e a ordem dos pedidos
   ✅ ml.lote: 186 pedidos pontuados pelo @champion v1, a mesma nota que o registry dá
-  ✅ a decisão revisar segue o corte da v1: 24 dos 186 pedidos para revisão (threshold 0,178)
+  ✅ a decisão revisar segue o corte da v1: 26 dos 186 pedidos para revisão (threshold 0,178)
 
 ✅ Etapa 13 concluída!
 ```

@@ -121,7 +121,7 @@ escreve `monitoramento/erro.md`:
 ```text
 Onde o modelo erra  (@champion v1, 1481 pedidos de teste)
   taxa de erro geral: 7,2%
-  pior fatia: forma_pagamento=boleto em 2026-08 — 21,4% (contra 7,2% no geral)
+  pior fatia: forma_pagamento=cartao_credito em 2026-07 — 14,7% (contra 7,2% no geral)
   gravado em monitoramento/erro.md. Confira: make conferir e=12
 ```
 
@@ -146,8 +146,8 @@ make conferir e=12
 ```text
   ✅ monitoramento/grupos.yaml: grupos forma_pagamento, uf_compra, por mes, mínimo 30 pedidos, destaque acima de 1,5x o geral
   ✅ o erro() acerta a conta em 3 casos conhecidos (fraude que passa e honesto revisado)
-  ✅ o erro do @champion v1 no teste: taxa geral 0,072 em 1481 pedidos (65 fraudes passaram)
-  ✅ a pior fatia: forma_pagamento=boleto em 2026-08, taxa 0,214 (é onde investigar: o roteiro pede achar onde piora)
+  ✅ o erro do @champion v1 no teste: taxa geral 0,072 em 1481 pedidos (17 fraudes passaram)
+  ✅ a pior fatia: forma_pagamento=cartao_credito em 2026-07, taxa 0,147 (é onde investigar: o roteiro pede achar onde piora)
 
 ✅ Etapa 12 concluída!
 ```
