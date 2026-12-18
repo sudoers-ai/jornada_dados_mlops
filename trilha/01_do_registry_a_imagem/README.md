@@ -24,10 +24,12 @@ sem resposta:
 A resposta do MLOps: o que vai para produção é um **artefato imutável**, uma imagem com o código, o
 modelo e as bibliotecas exatas do treino. Trocar de modelo passa a ser trocar de imagem.
 
-## 📺 Antes de começar (opcional)
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
 
-- [Aula 03 - Rodando Docker](https://www.youtube.com/watch?v=JjW6LEd0ExM)
-- [Aula 02 - Git New Game](https://www.youtube.com/watch?v=FGNX5V7Ug-8)
+- [Aula 03 -  Rodando Docker](https://www.youtube.com/watch?v=JjW6LEd0ExM)
+- [Aula 02 -  Git New Game](https://www.youtube.com/watch?v=FGNX5V7Ug-8)
+<!-- videos:fim -->
 
 Do curso **MLOps na Prática** (em breve no canal): *"Na minha máquina funciona": o problema que
 originou o DevOps*, *Docker e containers: o fim do "funciona na minha máquina"* e *Do modelo ao
@@ -116,14 +118,16 @@ Agora crie o arquivo **`servico/Dockerfile`** no seu editor, com o conteúdo aba
 passos um a um, lendo o comentário de cada um:
 
 ```dockerfile
-# 1. A base: Python 3.11, a mesma versao do treino, na variante enxuta (slim).
-FROM python:3.11-slim
+# 1. A base: a liga-python da familia (python 3.11 slim, com fuso e usuario
+#    padrao), a mesma base do treino, presa a VERSAO da familia (nao "a mais
+#    nova": a imagem montada hoje e a de daqui a um ano sao iguais).
+ARG FAMILIA=2027.1
+FROM ghcr.io/sudoers-ai/liga-python:${FAMILIA}
 
-ENV PYTHONUNBUFFERED=1 \
-    PYTHONDONTWRITEBYTECODE=1 \
-    PIP_NO_CACHE_DIR=1 \
-    PIP_DISABLE_PIP_VERSION_CHECK=1 \
-    PIP_ROOT_USER_ACTION=ignore
+# A liga-python ja roda como usuario sem privilegios (liga). Para instalar as
+# bibliotecas e criar o usuario do servico, voltamos a root por enquanto.
+USER root
+ENV PIP_ROOT_USER_ACTION=ignore
 
 # 2. As bibliotecas ANTES do codigo: mudam pouco, entao esta camada fica em
 #    cache e o proximo build nao baixa tudo de novo.
@@ -132,7 +136,8 @@ ENV PYTHONUNBUFFERED=1 \
 COPY servico/requirements.txt /tmp/requirements.txt
 RUN pip install --no-deps -r /tmp/requirements.txt && pip check
 
-# 3. Um usuario sem privilegios. Se alguem conseguir explorar a API, nao vira root.
+# 3. Um usuario sem privilegios, so para o servico. Se alguem conseguir
+#    explorar a API, nao vira root.
 RUN useradd --uid 10001 --no-create-home --shell /usr/sbin/nologin servico
 
 # 4. O codigo: o MESMO contrato e o MESMO pipeline do treino, e a API.
@@ -177,7 +182,7 @@ make imagem
 Por baixo, é um `docker build` com dois argumentos, a versão do modelo e o commit do código:
 
 ```text
-docker build -f servico/Dockerfile --build-arg MODELO_VERSAO=1 --build-arg GIT_COMMIT=<commit> -t jornada_dados_mlops/antifraude:v1 .
+docker build -f servico/Dockerfile --build-arg FAMILIA=2027.1 --build-arg MODELO_VERSAO=1 --build-arg GIT_COMMIT=<commit> -t jornada_dados_mlops/antifraude:v1 .
 ```
 
 O nome da imagem leva a versão do modelo (`:v1`), e não `:latest`. Veja o que foi montado:

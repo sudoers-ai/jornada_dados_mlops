@@ -1,0 +1,3 @@
+# Imagens de terceiros proprias deste curso (alem do terceiros.txt comum).
+# O copiar_familia.sh nao mexe neste arquivo; o checar_familia.py le os dois.
+jornada_dados_mlops/antifraude

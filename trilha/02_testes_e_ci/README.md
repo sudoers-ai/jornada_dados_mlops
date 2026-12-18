@@ -21,9 +21,11 @@ contínua** (CI): a cada mudança, uma máquina zerada refaz tudo do começo. Em
 mais o que testar do que o código: o contrato do pedido, as features, a qualidade e o
 comportamento do modelo e a API.
 
-## 📺 Antes de começar (opcional)
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
 
-- [Aula 02 - Git New Game](https://www.youtube.com/watch?v=FGNX5V7Ug-8)
+- [Aula 02 -  Git New Game](https://www.youtube.com/watch?v=FGNX5V7Ug-8)
+<!-- videos:fim -->
 
 Do curso **MLOps na Prática** (em breve no canal): *Waterfall, SDLC e falhas de transição*,
 *DevOps na prática: versionamento com Git, CI/CD e teste A/B*, *O ciclo infinito do DevOps e as

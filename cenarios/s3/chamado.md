@@ -1,6 +1,6 @@
 # O modelo foi piorando só para um grupo
 
-**De:** Marcos, do Financeiro
+**De:** Rafaela, da Controladoria
 
 > As perdas com fraude subiram nas últimas semanas, e a Prevenção jura que tem fraude
 > passando direto. Só que o painel mostra o modelo pegando quase a mesma fração de

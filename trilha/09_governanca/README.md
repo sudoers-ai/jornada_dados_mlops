@@ -289,6 +289,13 @@ make conferir e=9
 * [ ] Sei por que um sha256 sem segredo não protege o `id_pessoa`
 * [ ] `make conferir e=9` deu ✅
 
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
+
+- [Aula 02 - Governança de Dados](https://www.youtube.com/watch?v=SaSXiymcBUE)
+- [Governança de Machine Learning importa!](https://www.youtube.com/shorts/tRqdzuiGugA) — corte rápido
+<!-- videos:fim -->
+
 ---
 
 # ➡️ Continue em [trilha/10_seguranca/README.md](../10_seguranca/README.md)

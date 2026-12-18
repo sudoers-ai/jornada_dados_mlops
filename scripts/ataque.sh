@@ -6,6 +6,10 @@
 # ==========================================================================
 set -uo pipefail
 cd "$(dirname "$0")/.."
+# imagens da familia (liga.versao); o padrao vale fora do make
+source ./liga.versao 2>/dev/null || true; FAMILIA="${FAMILIA:-2027.1}"
+FERRAMENTAS="ghcr.io/sudoers-ai/liga-jupyter:${FAMILIA}"
+PYTHON_BASE="ghcr.io/sudoers-ai/liga-python:${FAMILIA}"
 V="\033[92m"; R="\033[91m"; A="\033[93m"; C="\033[90m"; N="\033[1m"; F="\033[0m"
 tipo="${1:-}"
 PY="docker compose exec -T jupyter python -W ignore -m liga.ataque"
@@ -20,7 +24,7 @@ pacote)
   echo
   echo -e "1. ${N}sem hash${F} ${C}(pip install --no-deps -r requirements.txt, como até a etapa 9)${F}"
   saida=$($DESCARTAVEL -v "$PWD/.ataque/pacote":/falso:ro -e PIP_ROOT_USER_ACTION=ignore \
-    -e PIP_DISABLE_PIP_VERSION_CHECK=1 python:3.11-slim sh -c \
+    -e PIP_DISABLE_PIP_VERSION_CHECK=1 "$PYTHON_BASE" sh -c \
     "pip install -q --no-index --find-links /falso --no-deps threadpoolctl==$versao && python -c 'import threadpoolctl' && cat /tmp/invadido" 2>&1)
   if echo "$saida" | grep -q "pacote falso rodou"; then
     sem=executou
@@ -36,7 +40,7 @@ pacote)
     echo -e "   ${A}⚠️  não há servico/requirements.lock: nada confere o arquivo. Rode make travar (seção 10.2)${F}"
   else
     saida=$($DESCARTAVEL -v "$PWD/.ataque/pacote":/falso:ro -e PIP_ROOT_USER_ACTION=ignore \
-      -e PIP_DISABLE_PIP_VERSION_CHECK=1 python:3.11-slim \
+      -e PIP_DISABLE_PIP_VERSION_CHECK=1 "$PYTHON_BASE" \
       pip install --no-index --find-links /falso --require-hashes --no-deps -r /falso/so_este.lock 2>&1)
     if echo "$saida" | grep -q "DO NOT MATCH THE HASHES"; then
       com=barrado
@@ -54,7 +58,7 @@ pickle)
   echo -e "${N}Um \"modelo\" que roda um comando ao ser carregado${F} ${C}(num container descartável, sem rede)${F}"
   echo
   docker run --rm --network none --user "$(id -u):$(id -g)" -v "$PWD":/app -w /app -e PYTHONPATH=/app \
-    jornada_dados_mlops/ferramentas python -W ignore -m liga.ataque carregar-pickle .ataque/pickle
+    "$FERRAMENTAS" python -W ignore -m liga.ataque carregar-pickle .ataque/pickle
   ;;
 modelo)
   [ -f servico/modelo/modelo.json ] || { echo -e "${R}❌ servico/modelo está vazia: make exportar${F}"; exit 1; }

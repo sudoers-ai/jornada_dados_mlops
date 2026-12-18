@@ -1,6 +1,6 @@
 # Chove alerta, e ninguém olha mais
 
-**De:** Diego, do Plantão
+**De:** Mariana, do Plantão
 
 > Na semana passada a gente escreveu um alerta para a fila de revisão de cada slot,
 > o `FilaAltaNoSlot`. Desde então ele toca o dia inteiro, em dia calmo, sem

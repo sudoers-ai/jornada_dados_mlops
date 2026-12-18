@@ -1,6 +1,6 @@
 # A imagem do lote não monta na máquina nova
 
-**De:** Lucas, da Plataforma
+**De:** Mariana, da Plataforma
 
 > Fiz uma imagem para o lote noturno, que pontua os pedidos do dia de uma vez:
 > `chamados/j3/`. Na minha máquina ela montou e roda há meses. Hoje trocaram a

@@ -10,6 +10,7 @@
 # ==========================================================================
 set -euo pipefail
 cd "$(dirname "$0")/.."
+source ./liga.versao 2>/dev/null || true; FAMILIA="${FAMILIA:-2027.1}"
 alias="${1:-challenger}"
 [ -f servico/Dockerfile ] || { echo "❌ falta o servico/Dockerfile (etapa 1)"; exit 1; }
 rm -rf .construcao
@@ -24,6 +25,7 @@ versao=$(sed -n 's/.*"versao": *"\([0-9][0-9]*\)".*/\1/p' .construcao/servico/mo
 commit=$(git rev-parse --short HEAD 2>/dev/null || echo sem-commit)
 tag="jornada_dados_mlops/antifraude:v${versao}"
 docker build -q -f .construcao/servico/Dockerfile \
+  --build-arg FAMILIA="$FAMILIA" \
   --build-arg MODELO_VERSAO="$versao" --build-arg GIT_COMMIT="$commit" -t "$tag" .construcao >/dev/null
 rm -rf .construcao
 id=$(docker image inspect -f '{{.Id}}' "$tag")

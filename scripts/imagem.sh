@@ -11,6 +11,8 @@
 # ==========================================================================
 set -euo pipefail
 cd "$(dirname "$0")/.."
+# versao da familia (liga.versao): vai para o docker build como --build-arg
+source ./liga.versao 2>/dev/null || true; FAMILIA="${FAMILIA:-2027.1}"
 V="\033[92m"; R="\033[91m"; C="\033[90m"; N="\033[1m"; F="\033[0m"
 
 if [ ! -f servico/Dockerfile ]; then
@@ -27,8 +29,9 @@ commit=$(git rev-parse --short HEAD 2>/dev/null || echo sem-commit)
 tag="jornada_dados_mlops/antifraude:v${versao}"
 [ "${1:-}" = "ci" ] && tag="jornada_dados_mlops/antifraude:ci"
 
-echo -e "${C}docker build -f servico/Dockerfile --build-arg MODELO_VERSAO=${versao} --build-arg GIT_COMMIT=${commit} -t ${tag} .${F}"
+echo -e "${C}docker build -f servico/Dockerfile --build-arg FAMILIA=${FAMILIA} --build-arg MODELO_VERSAO=${versao} --build-arg GIT_COMMIT=${commit} -t ${tag} .${F}"
 docker build -f servico/Dockerfile \
+  --build-arg FAMILIA="$FAMILIA" \
   --build-arg MODELO_VERSAO="$versao" --build-arg GIT_COMMIT="$commit" \
   -t "$tag" .
 

@@ -9,15 +9,18 @@
 #
 # Repositorio AUTOCONTIDO: nao depende de nenhum outro repo no ar.
 # As portas so ficam visiveis na sua maquina (127.0.0.1).
-# postgres, mlflow, jupyter e api usam a MESMA imagem de ferramentas.
-# O servico usa a SUA imagem, e so ela.
+# mlflow, jupyter e api usam a MESMA imagem da familia (liga-jupyter:FAMILIA);
+# o postgres e o unico da familia (pgvector/pgvector:pg16).
+# A versao (FAMILIA) sai de liga.versao; o docker compose a le do ambiente
+# (o liga.mk a exporta) e cai no padrao da linha de baixo fora do make.
+# O servico usa a SUA imagem, e so ela (o Dockerfile que voce escreve na etapa 1).
 # ==========================================================================
 name: jornada_dados_mlops
 
 services:
 
   postgres:
-    image: postgres:16
+    image: pgvector/pgvector:pg16
     container_name: mlops_postgres
     environment:
       TZ: America/Sao_Paulo
@@ -37,9 +40,11 @@ services:
     networks: [mlops_net]
 
   mlflow:
-    build: ./ferramentas
-    image: jornada_dados_mlops/ferramentas
+    image: ghcr.io/sudoers-ai/liga-jupyter:${FAMILIA:-2027.1}
     container_name: mlops_mlflow
+    # root: o volume nomeado mlartifacts nasce dono de root; o servidor (sem
+    # dados do aluno) precisa grava-lo. Os artefatos sao lidos via API do MLflow.
+    user: "0:0"
     environment:
       TZ: America/Sao_Paulo
       # os agendadores de avaliacao de LLM do MLflow 3: nao usamos, e custam mais de 1 GB de RAM
@@ -69,7 +74,7 @@ services:
     networks: [mlops_net]
 
   jupyter:
-    image: jornada_dados_mlops/ferramentas
+    image: ghcr.io/sudoers-ai/liga-jupyter:${FAMILIA:-2027.1}
     container_name: mlops_jupyter
     # roda com o SEU usuario: os arquivos que ele grava (servico/modelo, notebooks) continuam seus
     user: "${UID:-1000}:${GID:-1000}"
@@ -80,6 +85,8 @@ services:
       PGPASSWORD: password
       PGDATABASE: liga_sudoers_dw
       PYTHONPATH: /app
+      HOME: /tmp
+      MPLCONFIGDIR: /tmp/matplotlib
       MLFLOW_TRACKING_URI: http://mlflow:5000
       # o nome que aparece como autor dos runs no MLflow
       LOGNAME: aluno
@@ -95,12 +102,19 @@ services:
       - "127.0.0.1:${PORTA_JUPYTER:-8899}:8888"
     volumes:
       - ./:/app
+      # o momento (universo v1) so de leitura, para conferir-momento
+      - momento:/momento:ro
     working_dir: /app
+    command: ["jupyter", "lab", "--ip=0.0.0.0", "--port=8888", "--no-browser",
+              "--IdentityProvider.token=", "--ServerApp.password=",
+              "--ServerApp.root_dir=/app", "--LabApp.default_url=/lab/tree/trilha"]
     depends_on:
       postgres:
         condition: service_healthy
       mlflow:
         condition: service_healthy
+      liga-dados:
+        condition: service_completed_successfully
     healthcheck:
       test: ["CMD-SHELL", "curl -fsS http://localhost:8888/api >/dev/null"]
       interval: 5s
@@ -109,7 +123,7 @@ services:
     networks: [mlops_net]
 
   api:
-    image: jornada_dados_mlops/ferramentas
+    image: ghcr.io/sudoers-ai/liga-jupyter:${FAMILIA:-2027.1}
     container_name: mlops_api
     user: "${UID:-1000}:${GID:-1000}"
     environment:
@@ -154,7 +168,7 @@ services:
 
   # ---- etapa 5: a producao azul/verde. Quem sobe estes tres e o make deploy.
   proxy:
-    image: nginx:1.27-alpine
+    image: nginx:1.27
     container_name: mlops_proxy
     profiles: [azulverde]
     ports:
@@ -230,6 +244,18 @@ services:
     restart: unless-stopped
     networks: [mlops_net]
 
+  # Dados congelados do momento da Liga (universo v1): entrega /momento num
+  # volume nomeado. O banco deste curso NAO e carregado deste volume: a carga
+  # e GERATIVA (o gerador canonico, md5 c3dfeabc..., reproduz este mesmo
+  # momento e alimenta a extensao). O volume serve de ancora para o
+  # conferir-momento (as contagens batem com o momento congelado).
+  liga-dados:
+    image: ghcr.io/sudoers-ai/liga-dados:${MOMENTO:-v1-padrao-2026-09}
+    container_name: mlops_dados
+    volumes:
+      - momento:/momento
+    networks: [mlops_net]
+
 networks:
   mlops_net:
     name: jornada_dados_mlops_net
@@ -237,3 +263,4 @@ networks:
 volumes:
   pgdata:
   mlartifacts:
+  momento:

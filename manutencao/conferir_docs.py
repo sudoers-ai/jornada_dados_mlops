@@ -33,7 +33,15 @@ CRIADOS_PELO_ALUNO = {"servico/Dockerfile", "testes/test_features.py", "testes/t
                       "lote/lote.yaml", "lote/pontuar.py", "lote/resultado.md",
                       "treino/vigia.yaml", "treino/vigia.py", "treino/retreino.yaml",
                       "governanca/ficha.yaml", "governanca/privacidade.py",
-                      "negocio/premissas.yaml", "negocio/valor.py"}
+                      "negocio/premissas.yaml", "negocio/valor.py",
+                      # criados pelos chamados dos cenarios: nao ficam no repositorio.
+                      # observabilidade/alertas_plantao.yml: cenarios/p1/abrir.sh o copia de
+                      #   cenarios/p1/alertas_plantao.yml (o aluno conserta a regra FilaAltaNoSlot).
+                      # treino/grupos.py e treino/grupos.yaml: o que o aluno entrega no chamado s3.
+                      # governanca/liberar.py: o aluno escreve no chamado s1 (ver cenarios/s1/dica3.md).
+                      "observabilidade/alertas_plantao.yml",
+                      "treino/grupos.py", "treino/grupos.yaml",
+                      "governanca/liberar.py"}
 erros, n_links, n_make = [], 0, 0
 
 
@@ -59,7 +67,8 @@ def ancoras(md):
     return {ancora(t) for t in re.findall(r"^#+ (.*)$", ler(md), re.M)}
 
 
-alvos = set(re.findall(r"^([a-zA-Z0-9_-]+):", ler("Makefile"), re.M))
+_mk = ler("Makefile") + ("\n" + ler("liga.mk") if os.path.exists(os.path.join(RAIZ, "liga.mk")) else "")
+alvos = set(re.findall(r"^([a-zA-Z0-9_-]+):", _mk, re.M))  # tambem os alvos do liga.mk incluido (make instalar etc.)
 etapas = sorted(d for d in os.listdir(os.path.join(RAIZ, "trilha")) if re.match(r"\d\d_", d))
 textos = [(m, ler(m)) for m in arquivos(".md")]
 

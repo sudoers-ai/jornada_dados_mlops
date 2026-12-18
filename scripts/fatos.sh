@@ -10,6 +10,9 @@
 # ==========================================================================
 set -uo pipefail
 cd "$(dirname "$0")/.."
+# imagem de ferramentas da familia (liga.versao); o padrao vale fora do make
+source ./liga.versao 2>/dev/null || true; FAMILIA="${FAMILIA:-2027.1}"
+FERRAMENTAS="ghcr.io/sudoers-ai/liga-jupyter:${FAMILIA}"
 mkdir -p .fatos
 etapa="${1:-}"
 
@@ -17,7 +20,7 @@ etapa="${1:-}"
 if [ -z "$etapa" ] || [ "$etapa" = "1" ]; then
   rm -f .fatos/imagem.json .fatos/sem_rede.json .fatos/servico.json .fatos/ferramentas.json
   versao=$(sed -n 's/.*"versao": *"\([0-9][0-9]*\)".*/\1/p' servico/modelo/modelo.json 2>/dev/null | head -1)
-  docker image inspect jornada_dados_mlops/ferramentas --format '{{json .}}' > .fatos/ferramentas.json 2>/dev/null \
+  docker image inspect "$FERRAMENTAS" --format '{{json .}}' > .fatos/ferramentas.json 2>/dev/null \
     || rm -f .fatos/ferramentas.json
   if [ -n "$versao" ]; then
     tag="jornada_dados_mlops/antifraude:v${versao}"

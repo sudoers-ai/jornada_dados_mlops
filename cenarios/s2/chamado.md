@@ -1,10 +1,10 @@
 # Achamos o código do cliente no log
 
-**De:** Helena, encarregada de dados (DPO)
+**De:** Gabriela, encarregada de dados (DPO)
 
 > Na varredura de rotina, o log da produção apareceu com o código do cliente, o
 > `id_pessoa`, em texto puro. Depois do pseudônimo, isso não devia mais acontecer.
-> O Rafa, da Prevenção, diz que só pediu para "saber de quem é cada nota", e que o
+> A Marta, da Prevenção, diz que só pediu para "saber de quem é cada nota", e que o
 > time dele precisa disso para ligar a revisão ao cliente. Não quero o id em lugar
 > nenhum, e também não quero tirar a ferramenta da Prevenção.
 

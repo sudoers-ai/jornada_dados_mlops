@@ -6,6 +6,9 @@
 # ==========================================================================
 set -uo pipefail
 cd "$(dirname "$0")/.."
+# imagem de ferramentas da familia (liga.versao); o padrao vale fora do make
+source ./liga.versao 2>/dev/null || true; FAMILIA="${FAMILIA:-2027.1}"
+FERRAMENTAS="ghcr.io/sudoers-ai/liga-jupyter:${FAMILIA}"
 source scripts/producao.sh
 R="\033[91m"; C="\033[90m"; F="\033[0m"
 tipo="${1:-}"
@@ -18,7 +21,7 @@ mkdir -p .fatos
 
 rodar() {
   docker run --rm --network jornada_dados_mlops_net --user "$(id -u):$(id -g)" \
-    -v "$PWD":/app -w /app -e PYTHONPATH=/app jornada_dados_mlops/ferramentas \
+    -v "$PWD":/app -w /app -e PYTHONPATH=/app "$FERRAMENTAS" \
     python -W ignore -m liga.incidente "$@"
 }
 rodar esperar "$tipo" || exit 1

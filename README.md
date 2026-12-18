@@ -65,7 +65,7 @@ numa API. A pergunta mudou: **dá para confiar nele em produção, e provar isso
 
 * [ ] **Docker** e **Docker Compose v2**
 * [ ] **`make`** e **`git`**
-* [ ] ~4 GB de RAM livres e ~5 GB de disco
+* [ ] ~4 GB de RAM livres e ~6 GB de disco
 * [ ] Um navegador
 
 > **Você não precisa instalar Python, Jupyter, scikit-learn nem MLflow.** Tudo roda em containers.
@@ -113,11 +113,13 @@ Todas as linhas com ✅. Porta ocupada? O próprio comando diz que linha do `.en
 ### 4. Suba o ambiente
 
 ```bash
+make instalar
 make subir
 ```
 
-Na primeira vez ele monta a imagem de ferramentas (alguns minutos), carrega os dados e recria o fim
-de `jornada_dados_ml` no MLflow (cerca de 1 minuto). No fim:
+O `make instalar` baixa as imagens prontas da família (só na primeira vez; depois ficam guardadas
+no seu computador). Na primeira subida o `make subir` carrega os dados e recria o fim de
+`jornada_dados_ml` no MLflow (cerca de 1 minuto). No fim:
 
 ```text
 ✅ Ponto de partida pronto: o modelo antifraude no MLflow
@@ -220,7 +222,7 @@ resolve chamado, e o `make conferir` percebe quem resolve estragando o resto.
 
 > Quem é da Liga Sudoers (Os escolhidos) abre os chamados pela **Jornada**, na tela
 > **Meu trabalho**. Lá o chamado tem relógio, cada dica mostra o preço antes de abrir e
-> cada chamado resolvido vale 🪙 moedas da Liga.
+> cada chamado resolvido vale tokens de conhecimento da Liga.
 
 Para quem mantém o repositório: [como os chamados são feitos](./cenarios/README.md).
 
@@ -244,19 +246,34 @@ docs/          material de apoio        desafios/  Júnior, Pleno e Sênior
 
 ## 📺 Recursos complementares
 
-O curso **MLOps na Prática** é a base teórica desta disciplina (em breve no canal). Os vídeos que
-ele usa e que já estão publicados:
+O curso **MLOps na Prática** é a base teórica desta disciplina (em breve no canal). Cada etapa
+aponta o vídeo que casa com ela; abaixo ficam os cortes de apoio e as aulas para aprofundar.
 
-- [Aula 02 - Git New Game](https://www.youtube.com/watch?v=FGNX5V7Ug-8)
-- [Aula 03 - Rodando Docker](https://www.youtube.com/watch?v=JjW6LEd0ExM)
-- [Aula 09 - O que é um pipeline de Machine Learning](https://www.youtube.com/watch?v=7H4eg46n2qo)
-- [Aula 19 - Pipeline de Machine Learning para Classificação (Titanic)](https://www.youtube.com/watch?v=UDI1iL6KMgQ)
-- [Import e Export - MLflow](https://www.youtube.com/watch?v=RlaFzdT26eE)
+<!-- videos:inicio apoio -->
+## 🎬 Cortes de apoio
 
-**📖 Artigos** (Medium, para ler com calma):
+Cortes rápidos que ajudam no dia a dia.
 
-- [A Era da Inteligência](https://medium.com/@aquino.vale/cap%C3%ADtulo-08-a-era-da-intelig%C3%AAncia-quando-os-sistemas-come%C3%A7aram-a-decidir-2d597759678c): das regras ao aprendizado de máquina
-- [A Era dos Agentes](https://medium.com/@aquino.vale/cap%C3%ADtulo-09-a-era-dos-agentes-quando-a-intelig%C3%AAncia-aprendeu-a-agir-57b36771e457): da resposta ao propósito
+**Práticas de MLOps em 1 minuto**
+
+- [A importância do versionamento de dados](https://www.youtube.com/shorts/kWVAAT_fgEs)
+- [Feature Store está mudando o jogo no Machine Learning](https://www.youtube.com/shorts/jC7NVm31doc)
+- [Governança de Machine Learning importa!](https://www.youtube.com/shorts/tRqdzuiGugA)
+- [Dados sintéticos são o futuro do teste de IA](https://www.youtube.com/shorts/dyS5cCTjBJE)
+<!-- videos:fim apoio -->
+
+<!-- videos:inicio aprofundar -->
+## Para aprofundar
+
+Aulas e artigos mais longos, para quem quer ir além da trilha.
+
+**MLOps, do modelo ao serviço confiável**
+
+- [Aula 03 - Ferramentas e metodologia para governança](https://www.youtube.com/watch?v=p-1COTAHoS4)
+- [Capítulo 08 — A Era da Inteligência: Quando os Sistemas Começaram a Decidir](https://medium.com/@aquino.vale/cap%C3%ADtulo-08-a-era-da-intelig%C3%AAncia-quando-os-sistemas-come%C3%A7aram-a-decidir-2d597759678c) — artigo
+- [Capítulo 09 — A Era dos Agentes: Quando a Inteligência Aprendeu a Agir](https://medium.com/@aquino.vale/cap%C3%ADtulo-09-a-era-dos-agentes-quando-a-intelig%C3%AAncia-aprendeu-a-agir-57b36771e457) — artigo
+- [Capítulo 11 — A Célula Inteligente: Quando as Máquinas Aprenderam a Evoluir](https://medium.com/@aquino.vale/cap%C3%ADtulo-11-a-c%C3%A9lula-inteligente-quando-as-m%C3%A1quinas-aprenderam-a-evoluir-7c64a1560619) — artigo
+<!-- videos:fim aprofundar -->
 
 Deixe seu like e comentário nos vídeos do YouTube, isso ajuda e incentiva nosso trabalho.
 

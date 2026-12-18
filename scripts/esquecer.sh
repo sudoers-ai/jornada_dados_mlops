@@ -14,7 +14,7 @@ if docker inspect mlops_proxy >/dev/null 2>&1; then
   docker compose --profile azulverde up -d --no-deps --force-recreate proxy >/dev/null 2>&1 \
     || { echo -e "${R}❌ o proxy não voltou: make producao${F}"; exit 1; }
   for _ in $(seq 1 30); do
-    docker exec mlops_proxy wget -qO- http://localhost/proxy/saude >/dev/null 2>&1 && break
+    docker exec mlops_proxy curl -fsS http://localhost/proxy/saude >/dev/null 2>&1 && break
     sleep 1
   done
 fi

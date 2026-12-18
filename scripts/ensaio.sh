@@ -11,6 +11,9 @@
 # ==========================================================================
 set -uo pipefail
 cd "$(dirname "$0")/.."
+# imagem de ferramentas da familia (liga.versao); o padrao vale fora do make
+source ./liga.versao 2>/dev/null || true; FAMILIA="${FAMILIA:-2027.1}"
+FERRAMENTAS="ghcr.io/sudoers-ai/liga-jupyter:${FAMILIA}"
 source scripts/producao.sh
 R="\033[91m"; C="\033[90m"; F="\033[0m"
 modo="${1:-azulverde}"
@@ -43,7 +46,7 @@ done
 rm -f .fatos/carga.parar .fatos/carga.json
 docker rm -f mlops_carga >/dev/null 2>&1
 docker run -d --name mlops_carga --network jornada_dados_mlops_net --user "$(id -u):$(id -g)" \
-  -v "$PWD":/app -w /app -e PYTHONPATH=/app jornada_dados_mlops/ferramentas \
+  -v "$PWD":/app -w /app -e PYTHONPATH=/app "$FERRAMENTAS" \
   python -W ignore -m liga.carga correr "$url" >/dev/null
 echo -e "${C}carga: 4 clientes mandando pedidos para ${url} ...${F}"
 sleep 4

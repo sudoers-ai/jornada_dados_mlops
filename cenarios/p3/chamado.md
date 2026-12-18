@@ -1,6 +1,6 @@
 # Depois da promoção, nada mais bate
 
-**De:** Rita, do time de Risco
+**De:** Marta, da Prevenção a Fraude
 
 > Na semana passada o Marketing rodou a promoção "Volta, cliente!", um cupom para
 > trazer de volta quem tinha sumido. A fila de revisão ficou normal, e o vigia disse

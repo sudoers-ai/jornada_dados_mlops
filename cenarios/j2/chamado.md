@@ -1,6 +1,6 @@
 # A API cai com os pedidos do parceiro novo
 
-**De:** Bia, da Integração
+**De:** Diego, da Integração
 
 > O Marketplace Sul começou a mandar pedidos hoje, e a nossa API devolve erro 500
 > para o lote inteiro. Eles mandam a data da compra com fuso: às vezes `-03:00`,
