@@ -40,7 +40,7 @@ services:
     networks: [mlops_net]
 
   mlflow:
-    image: ghcr.io/sudoers-ai/liga-jupyter:${FAMILIA}
+    image: ghcr.io/sudoers-ai/liga-jupyter:${FAMILIA:-2027.1}
     container_name: mlops_mlflow
     # root: o volume nomeado mlartifacts nasce dono de root; o servidor (sem
     # dados do aluno) precisa grava-lo. Os artefatos sao lidos via API do MLflow.
@@ -74,7 +74,7 @@ services:
     networks: [mlops_net]
 
   jupyter:
-    image: ghcr.io/sudoers-ai/liga-jupyter:${FAMILIA}
+    image: ghcr.io/sudoers-ai/liga-jupyter:${FAMILIA:-2027.1}
     container_name: mlops_jupyter
     # roda com o SEU usuario: os arquivos que ele grava (servico/modelo, notebooks) continuam seus
     user: "${UID:-1000}:${GID:-1000}"
@@ -123,7 +123,7 @@ services:
     networks: [mlops_net]
 
   api:
-    image: ghcr.io/sudoers-ai/liga-jupyter:${FAMILIA}
+    image: ghcr.io/sudoers-ai/liga-jupyter:${FAMILIA:-2027.1}
     container_name: mlops_api
     user: "${UID:-1000}:${GID:-1000}"
     environment:
@@ -156,7 +156,7 @@ services:
   # DENTRO da imagem) e nenhum endereco do MLflow (ela nao precisa dele).
   # ------------------------------------------------------------------------
   servico:
-    image: jornada_dados_mlops/antifraude:${VERSAO}
+    image: jornada_dados_mlops/antifraude:${VERSAO:-v1}
     container_name: mlops_servico
     profiles: [producao]
     environment:
@@ -250,7 +250,7 @@ services:
   # momento e alimenta a extensao). O volume serve de ancora para o
   # conferir-momento (as contagens batem com o momento congelado).
   liga-dados:
-    image: ghcr.io/sudoers-ai/liga-dados:${MOMENTO}
+    image: ghcr.io/sudoers-ai/liga-dados:${MOMENTO:-v1-padrao-2026-09}
     container_name: mlops_dados
     volumes:
       - momento:/momento
