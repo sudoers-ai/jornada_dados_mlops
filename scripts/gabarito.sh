@@ -205,8 +205,34 @@ case "$e" in
     make --no-print-directory placar
     make --no-print-directory conferir e=11
     ;;
+  12)
+    mkdir -p monitoramento
+    for f in grupos.yaml erro.py; do
+      if [ -f "monitoramento/$f" ]; then
+        echo -e "${A}⚠️  monitoramento/$f já existe: o seu fica.${F}"
+      else
+        cp "gabarito/12/monitoramento/$f" "monitoramento/$f"
+        echo -e "${V}✅ monitoramento/$f copiado do gabarito${F}"
+      fi
+    done
+    make --no-print-directory erro
+    make --no-print-directory conferir e=12
+    ;;
+  13)
+    mkdir -p lote
+    for f in lote.yaml pontuar.py; do
+      if [ -f "lote/$f" ]; then
+        echo -e "${A}⚠️  lote/$f já existe: o seu fica.${F}"
+      else
+        cp "gabarito/13/lote/$f" "lote/$f"
+        echo -e "${V}✅ lote/$f copiado do gabarito${F}"
+      fi
+    done
+    make --no-print-directory lote
+    make --no-print-directory conferir e=13
+    ;;
   *)
-    echo "uso: make gabarito e=<número da etapa, de 1 a 11>"
+    echo "uso: make gabarito e=<número da etapa, de 1 a 13>"
     exit 1
     ;;
 esac

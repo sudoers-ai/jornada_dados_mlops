@@ -1,6 +1,6 @@
 # 8️⃣ Drift e o gatilho de retreino
 
-> ⬅️ Anterior: [7. Observabilidade: Prometheus e Grafana](../07_observabilidade/README.md) · [README principal](../../README.md) · Etapa 8 de 11
+> ⬅️ Anterior: [7. Observabilidade: Prometheus e Grafana](../07_observabilidade/README.md) · [README principal](../../README.md) · Etapa 8 de 13
 
 | | |
 |---|---|

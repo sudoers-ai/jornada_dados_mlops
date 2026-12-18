@@ -1,6 +1,6 @@
 # 3️⃣ Pipeline reprodutível
 
-> ⬅️ Anterior: [2. Testes e integração contínua](../02_testes_e_ci/README.md) · [README principal](../../README.md) · Etapa 3 de 11
+> ⬅️ Anterior: [2. Testes e integração contínua](../02_testes_e_ci/README.md) · [README principal](../../README.md) · Etapa 3 de 13
 
 | | |
 |---|---|

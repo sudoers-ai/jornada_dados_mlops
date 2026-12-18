@@ -1308,9 +1308,194 @@ def _etapa_11(rel, cliente):
         rel.aviso("com as suas premissas, o modelo custa mais do que evita: confira os números e as fontes")
 
 
+# ------------------------------------------------------------------ etapa 12
+def _casos_do_erro():
+    """Casos com a resposta conhecida: ((y, revisar), o que erro() tem que devolver)."""
+    return [
+        # 6 pedidos, 2 fraudes: uma passou (falso negativo), um honesto revisado (falso positivo)
+        (([1, 1, 0, 0, 0, 0], [True, False, True, False, False, False]),
+         {"n": 6, "fraudes": 2, "fraude_que_passou": 1, "honesto_revisado": 1, "erros": 2}),
+        # tudo certo: nenhum erro
+        (([1, 0, 0], [True, False, False]),
+         {"n": 3, "fraudes": 1, "fraude_que_passou": 0, "honesto_revisado": 0, "erros": 0}),
+        # revisa todo mundo: nenhuma fraude passa, mas os tres honestos viram atrito
+        (([1, 0, 0, 0], [True, True, True, True]),
+         {"n": 4, "fraudes": 1, "fraude_que_passou": 0, "honesto_revisado": 3, "erros": 3}),
+    ]
+
+
+def _etapa_12(rel, cliente):
+    from liga import segmentos
+    falta = [f for f in ("monitoramento/grupos.yaml", "monitoramento/erro.py")
+             if not os.path.exists(os.path.join(RAIZ, f))]
+    if falta:
+        rel.erro("falta%s: %s" % ("m" if len(falta) > 1 else "", ", ".join(falta)),
+                 "você os escreve nas seções 12.2 e 12.3 do roteiro")
+        return
+    try:
+        regras = segmentos.ler_regras()
+    except segmentos.ErroDeConfig as e:
+        rel.erro(str(e))
+        return
+    rel.ok("monitoramento/grupos.yaml: grupos %s, por %s, mínimo %d pedidos, destaque acima de %sx o geral"
+           % (", ".join(regras["grupos"]), regras["periodo"], regras["minimo"],
+              ("%.1f" % regras["piora"]).replace(".", ",")))
+    try:
+        erro = segmentos.conta()
+    except segmentos.ErroDeConfig as e:
+        rel.erro(str(e))
+        return
+    except Exception as e:                               # noqa: BLE001
+        rel.erro("o monitoramento/erro.py não carregou: %s" % (str(e).splitlines() or [repr(e)])[0][:120])
+        return
+    problemas = []
+    for args, esperado in _casos_do_erro():
+        try:
+            r = erro(*args)
+        except Exception as e:                           # noqa: BLE001
+            problemas.append((str(e).splitlines() or [repr(e)])[0][:80])
+            break
+        ruins = [k for k, x in esperado.items() if not isinstance(r, dict) or k not in r or r.get(k) != x]
+        if ruins:
+            problemas.append(", ".join("%s deu %s (o certo é %s)"
+                                       % (k, r.get(k) if isinstance(r, dict) else "?", esperado[k]) for k in ruins[:3]))
+            break
+    if problemas:
+        rel.erro("o erro() do monitoramento/erro.py errou a conta: " + "; ".join(problemas[:2]),
+                 "compare com a seção 12.3")
+        return
+    rel.ok("o erro() acerta a conta em 3 casos conhecidos (fraude que passa e honesto revisado)")
+    f = _fato("segmentos")
+    if f is None:
+        rel.erro("o make erro ainda não rodou", "rode: make erro (seção 12.4)")
+        return
+    try:
+        camp = cliente.get_model_version_by_alias(MODELO, "champion").version
+    except Exception:                                    # noqa: BLE001
+        camp = None
+    if f.get("grupos_sha256") != segmentos.sha(segmentos.GRUPOS):
+        rel.erro("o monitoramento/grupos.yaml mudou depois do make erro", "rode: make erro")
+        return
+    if str(f.get("champion")) != str(camp):
+        rel.erro("o relatório é da v%s; o @champion agora é a v%s" % (f.get("champion"), camp), "rode: make erro")
+        return
+    if not os.path.exists(segmentos.RELATORIO):
+        rel.erro("falta o monitoramento/erro.md", "rode: make erro")
+        return
+    g = f["geral"]
+    rel.ok("o erro do @champion v%s no teste: taxa geral %s em %d pedidos (%d fraudes passaram)"
+           % (f["champion"], _f(g["taxa"]), g["n"], g["fraude_que_passou"]))
+    piores = f.get("piores") or []
+    if piores:
+        x = piores[0]
+        rel.ok("a pior fatia: %s=%s em %s, taxa %s (é onde investigar: o roteiro pede achar onde piora)"
+               % (x["grupo"], x["valor"], x["periodo"], _f(x["taxa"])))
+    else:
+        rel.ok("nenhuma fatia passou de %sx o erro geral: o modelo erra parecido em todo lugar"
+               % ("%.1f" % regras["piora"]).replace(".", ","))
+
+
+# ------------------------------------------------------------------ etapa 13
+class _ModeloFalso:
+    """Um modelo de mentira, com notas conhecidas, para provar o pontuar() sem o MLflow."""
+    def __init__(self, probas):
+        self._p = probas
+
+    def predict_proba(self, X):
+        import numpy as np
+        p = np.asarray(self._p, dtype=float)
+        return np.column_stack([1 - p, p])
+
+
+def _etapa_13(rel, cliente):
+    import mlflow
+    import numpy as np
+    import pandas as pd
+    from liga import lote as lt
+    falta = [f for f in ("lote/lote.yaml", "lote/pontuar.py") if not os.path.exists(os.path.join(RAIZ, f))]
+    if falta:
+        rel.erro("falta%s: %s" % ("m" if len(falta) > 1 else "", ", ".join(falta)),
+                 "você os escreve nas seções 13.2 e 13.3 do roteiro")
+        return
+    try:
+        cfg = lt.ler_config()
+    except lt.ErroDeConfig as e:
+        rel.erro(str(e))
+        return
+    rel.ok("lote/lote.yaml: pontua com @%s a partição %s e grava em %s"
+           % (cfg["alias"], cfg["fonte"], cfg["destino"]))
+    try:
+        pontuar = lt.pontuador()
+    except lt.ErroDeConfig as e:
+        rel.erro(str(e))
+        return
+    except Exception as e:                               # noqa: BLE001
+        rel.erro("o lote/pontuar.py não carregou: %s" % (str(e).splitlines() or [repr(e)])[0][:120])
+        return
+    X = pd.DataFrame({"id_pedido": [10, 20, 30], "valor_total": [1.0, 2.0, 3.0]})
+    try:
+        r = pontuar(X, _ModeloFalso([0.9, 0.3, 0.5]), 0.5)
+    except Exception as e:                               # noqa: BLE001
+        rel.erro("o pontuar() de lote/pontuar.py quebrou: %s" % (str(e).splitlines() or [repr(e)])[0][:100],
+                 "compare com a seção 13.3")
+        return
+    colunas_ok = hasattr(r, "columns") and {"id_pedido", "probabilidade", "revisar"}.issubset(set(r.columns))
+    if not colunas_ok or list(r["id_pedido"]) != [10, 20, 30] \
+            or [round(float(p), 3) for p in r["probabilidade"]] != [0.9, 0.3, 0.5] \
+            or [bool(v) for v in r["revisar"]] != [True, False, True]:
+        rel.erro("o pontuar() não devolveu id_pedido, probabilidade e revisar como o esperado",
+                 "a nota igual ao corte vai para a revisão (>=); a ordem é a mesma de X (seção 13.3)")
+        return
+    rel.ok("o pontuar() acerta num modelo de teste: a nota, a decisão (nota >= corte) e a ordem dos pedidos")
+    f = _fato("lote")
+    if f is None:
+        rel.erro("o make lote ainda não rodou", "rode: make lote (seção 13.4)")
+        return
+    try:
+        camp = cliente.get_model_version_by_alias(MODELO, cfg["alias"]).version
+    except Exception:                                    # noqa: BLE001
+        camp = None
+    if str(f.get("champion")) != str(camp):
+        rel.erro("o lote é da v%s; o @%s agora é a v%s" % (f.get("champion"), cfg["alias"], camp), "rode: make lote")
+        return
+    from liga.banco import sql
+    esquema, _, tabela = cfg["destino"].partition(".")
+    try:
+        gravado = sql("SELECT * FROM %s.%s" % (esquema, tabela))
+    except Exception as e:                               # noqa: BLE001
+        rel.erro("não consegui ler a tabela %s" % cfg["destino"], str(e).splitlines()[0][:120], "rode: make lote")
+        return
+    X = lt.lote_de(cfg["fonte"])
+    if len(gravado) != len(X):
+        rel.erro("a tabela %s tem %d linhas; o lote tem %d pedidos" % (cfg["destino"], len(gravado), len(X)),
+                 "rode: make lote")
+        return
+    if set(gravado["versao"].astype(str)) != {str(camp)}:
+        rel.erro("a tabela %s não foi toda pontuada pela v%s" % (cfg["destino"], camp), "rode: make lote")
+        return
+    threshold = float(cliente.get_model_version(MODELO, camp).tags["threshold"])
+    modelo = mlflow.sklearn.load_model("models:/%s/%s" % (MODELO, camp))
+    proba = modelo.predict_proba(X)[:, 1]
+    g = gravado.set_index("id_pedido")
+    ids = X["id_pedido"].to_numpy()
+    da_tabela = g.loc[ids, "probabilidade"].to_numpy(dtype=float)
+    if len(da_tabela) != len(proba) or np.abs(da_tabela - proba).max() > 1e-6:
+        rel.erro("a probabilidade gravada é diferente da que o @champion v%s dá" % camp, "rode: make lote")
+        return
+    rev = [bool(v) for v in g.loc[ids, "revisar"].to_numpy()]
+    if rev != [bool(p >= threshold) for p in proba]:
+        rel.erro("a decisão revisar gravada não segue o corte da v%s (%s)" % (camp, _f(threshold)))
+        return
+    n, rev_n = len(X), int(sum(rev))
+    rel.ok("%s: %d pedidos pontuados pelo @%s v%s, a mesma nota que o registry dá"
+           % (cfg["destino"], n, cfg["alias"], camp))
+    rel.ok("a decisão revisar segue o corte da v%s: %d dos %d pedidos para revisão (threshold %s)"
+           % (camp, rev_n, n, _f(threshold)))
+
+
 # ------------------------------------------------------------------ geral
 CONFERENCIAS = {1: _etapa_1, 2: _etapa_2, 3: _etapa_3, 4: _etapa_4, 5: _etapa_5, 6: _etapa_6, 7: _etapa_7,
-                8: _etapa_8, 9: _etapa_9, 10: _etapa_10, 11: _etapa_11}
+                8: _etapa_8, 9: _etapa_9, 10: _etapa_10, 11: _etapa_11, 12: _etapa_12, 13: _etapa_13}
 
 
 def conferir(etapa=None):

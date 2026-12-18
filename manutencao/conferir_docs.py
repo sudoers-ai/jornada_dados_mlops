@@ -28,7 +28,9 @@ CRIADOS_PELO_ALUNO = {"servico/Dockerfile", "testes/test_features.py", "testes/t
                       "treino/desafiante.yaml", "treino/ab.py",
                       "producao/nginx/experimento.location", "producao/nginx/experimento.http",
                       "observabilidade/alertas.yml", "governanca/model_card.md",
-                      "servico/requirements.lock", "negocio/placar.md"}
+                      "servico/requirements.lock", "negocio/placar.md",
+                      "monitoramento/grupos.yaml", "monitoramento/erro.py", "monitoramento/erro.md",
+                      "lote/lote.yaml", "lote/pontuar.py", "lote/resultado.md"}
 erros, n_links, n_make = [], 0, 0
 
 

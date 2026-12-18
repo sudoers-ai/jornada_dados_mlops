@@ -1,6 +1,6 @@
 # 7️⃣ Observabilidade: Prometheus e Grafana
 
-> ⬅️ Anterior: [6. Shadow, canary e A/B](../06_shadow_canary_ab/README.md) · [README principal](../../README.md) · Etapa 7 de 11
+> ⬅️ Anterior: [6. Shadow, canary e A/B](../06_shadow_canary_ab/README.md) · [README principal](../../README.md) · Etapa 7 de 13
 
 | | |
 |---|---|

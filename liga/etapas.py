@@ -13,6 +13,8 @@ ETAPAS = [
     (9,  "Governança e LGPD",                     "09_governanca",             True),
     (10, "Segurança da cadeia",                   "10_seguranca",              True),
     (11, "Valor para o negócio",                  "11_valor_para_o_negocio",   True),
+    (12, "Onde o modelo erra, ao longo do tempo", "12_erro_por_grupo",         True),
+    (13, "Previsão em lote",                      "13_previsao_em_lote",       True),
 ]
 
 

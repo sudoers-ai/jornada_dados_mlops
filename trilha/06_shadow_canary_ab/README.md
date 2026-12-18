@@ -1,6 +1,6 @@
 # 6️⃣ Shadow, canary e A/B
 
-> ⬅️ Anterior: [5. Deploy e rollback](../05_deploy_e_rollback/README.md) · [README principal](../../README.md) · Etapa 6 de 11
+> ⬅️ Anterior: [5. Deploy e rollback](../05_deploy_e_rollback/README.md) · [README principal](../../README.md) · Etapa 6 de 13
 
 | | |
 |---|---|

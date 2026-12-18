@@ -160,7 +160,9 @@ Leia o roteiro de cada etapa e siga na ordem: cada etapa usa a anterior.
 | 9 | [Governança e LGPD](./trilha/09_governanca/README.md) | a trilha de auditoria, o model card do registry e o pseudônimo nos logs | `make conferir e=9` |
 | 10 | [Segurança da cadeia](./trilha/10_seguranca/README.md) | as bibliotecas com hash, e três ataques: o pacote falso, o pickle e o modelo trocado | `make conferir e=10` |
 | 11 | [Valor para o negócio](./trilha/11_valor_para_o_negocio/README.md) | as premissas e a conta em R$; o placar da entrega e do valor de cada campeão | `make conferir e=11` |
-| 12 | [Desafios](./desafios/desafios.md) | o que você quiser | os seus entregáveis |
+| 12 | [Onde o modelo erra, ao longo do tempo](./trilha/12_erro_por_grupo/README.md) | o erro do campeão por grupo e por período, e onde ele piora | `make conferir e=12` |
+| 13 | [Previsão em lote](./trilha/13_previsao_em_lote/README.md) | o job que pontua um lote de pedidos com o campeão e grava o resultado | `make conferir e=13` |
+| 14 | [Desafios](./desafios/desafios.md) | o que você quiser | os seus entregáveis |
 
 ---
 

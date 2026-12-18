@@ -1,6 +1,6 @@
 # 4️⃣ O portão de promoção
 
-> ⬅️ Anterior: [3. Pipeline reprodutível](../03_pipeline_reprodutivel/README.md) · [README principal](../../README.md) · Etapa 4 de 11
+> ⬅️ Anterior: [3. Pipeline reprodutível](../03_pipeline_reprodutivel/README.md) · [README principal](../../README.md) · Etapa 4 de 13
 
 | | |
 |---|---|

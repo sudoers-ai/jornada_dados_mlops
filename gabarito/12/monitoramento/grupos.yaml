@@ -1,0 +1,10 @@
+# Onde olhar o erro do modelo: por grupo (quem) e por periodo (quando).
+# make erro pontua o conjunto de teste com o @champion, junta o rotulo
+# verdadeiro e quebra o erro por estas fatias, para achar onde ele piora.
+
+grupos:                 # as colunas que definem "quem": cada valor vira um grupo
+  - forma_pagamento
+  - uf_compra
+periodo: mes            # "quando": o erro e medido mes a mes (a data e dt_venda)
+minimo: 30              # uma fatia com menos pedidos que isso nao entra (numero instavel)
+piora: 1.5              # uma fatia cujo erro passa de 1,5x o erro geral e destacada

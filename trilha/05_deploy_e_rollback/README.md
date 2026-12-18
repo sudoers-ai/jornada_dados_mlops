@@ -1,6 +1,6 @@
 # 5️⃣ Deploy e rollback
 
-> ⬅️ Anterior: [4. O portão de promoção](../04_portao_de_promocao/README.md) · [README principal](../../README.md) · Etapa 5 de 11
+> ⬅️ Anterior: [4. O portão de promoção](../04_portao_de_promocao/README.md) · [README principal](../../README.md) · Etapa 5 de 13
 
 | | |
 |---|---|

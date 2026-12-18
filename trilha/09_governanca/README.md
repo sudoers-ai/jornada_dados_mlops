@@ -1,6 +1,6 @@
 # 9️⃣ Governança e LGPD
 
-> ⬅️ Anterior: [8. Drift e o gatilho de retreino](../08_drift_e_retreino/README.md) · [README principal](../../README.md) · Etapa 9 de 11
+> ⬅️ Anterior: [8. Drift e o gatilho de retreino](../08_drift_e_retreino/README.md) · [README principal](../../README.md) · Etapa 9 de 13
 
 | | |
 |---|---|

@@ -1,6 +1,6 @@
 # 1️⃣1️⃣ Valor para o negócio
 
-> ⬅️ Anterior: [10. Segurança da cadeia](../10_seguranca/README.md) · [README principal](../../README.md) · Etapa 11 de 11
+> ⬅️ Anterior: [10. Segurança da cadeia](../10_seguranca/README.md) · [README principal](../../README.md) · Etapa 11 de 13
 
 | | |
 |---|---|
@@ -243,4 +243,4 @@ make conferir e=11
 
 ---
 
-# 🏁 Fim da trilha. Os próximos passos estão em [desafios/desafios.md](../../desafios/desafios.md)
+# ➡️ Continue em [trilha/12_erro_por_grupo/README.md](../12_erro_por_grupo/README.md)

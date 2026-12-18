@@ -1,6 +1,6 @@
 # 1️⃣ Do registry à imagem
 
-> ⬅️ Anterior: [README principal](../../README.md) · Etapa 1 de 11
+> ⬅️ Anterior: [README principal](../../README.md) · Etapa 1 de 13
 
 | | |
 |---|---|
