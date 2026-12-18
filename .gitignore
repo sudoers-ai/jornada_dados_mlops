@@ -20,6 +20,9 @@ producao/nginx/experimento.*
 governanca/model_card.md
 .ataque/
 negocio/placar.md
+# os relatorios que o aluno gera: o erro por grupo (make erro) e o lote (make lote)
+monitoramento/erro.md
+lote/resultado.md
 # os chamados do dia a dia (make cenario): o estado e os arquivos do aluno
 .cenarios/
 chamados/
