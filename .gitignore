@@ -23,3 +23,5 @@ negocio/placar.md
 # os chamados do dia a dia (make cenario): o estado e os arquivos do aluno
 .cenarios/
 chamados/
+# o alerta do plantao que o chamado p1 poe ao lado do seu alertas.yml
+observabilidade/alertas_plantao.yml
