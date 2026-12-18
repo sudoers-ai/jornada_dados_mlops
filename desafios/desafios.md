@@ -14,7 +14,7 @@ mesmo pedido para as duas e compare as notas.
 (*multi-stage*), ou tirar do modelo exportado os arquivos que a imagem não usa. Meça antes e
 depois com `docker image ls`, e prove com `make conferir e=1` que nada quebrou.
 
-**Sênior.** Fixe a imagem base pelo *digest* (`FROM python:3.11-slim@sha256:...`), rode o
+**Sênior.** Fixe a imagem base pelo *digest* (`FROM ghcr.io/sudoers-ai/liga-python:2027.1@sha256:...`), rode o
 container com o sistema de arquivos só de leitura (`read_only: true` no `docker-compose.yml`) e
 explique, num parágrafo, o que cada uma dessas duas mudanças impede.
 

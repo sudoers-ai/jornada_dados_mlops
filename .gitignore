@@ -1,4 +1,6 @@
 .env
+# a familia/momento instalados (liga.mk): fora do git, protege quem esta no meio do curso
+.liga.lock
 __pycache__/
 *.pyc
 .ipynb_checkpoints/

@@ -1,0 +1,5 @@
+# A versao da familia de imagens e do momento dos dados da Liga.
+# Lido pelo liga.mk (include no Makefile) e pelo docker compose.
+# Nao troque a mao: use "make atualizar" (protege quem esta no meio do curso).
+FAMILIA=2027.1
+MOMENTO=v1-padrao-2026-09

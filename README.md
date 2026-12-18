@@ -65,7 +65,7 @@ numa API. A pergunta mudou: **dá para confiar nele em produção, e provar isso
 
 * [ ] **Docker** e **Docker Compose v2**
 * [ ] **`make`** e **`git`**
-* [ ] ~4 GB de RAM livres e ~5 GB de disco
+* [ ] ~4 GB de RAM livres e ~6 GB de disco
 * [ ] Um navegador
 
 > **Você não precisa instalar Python, Jupyter, scikit-learn nem MLflow.** Tudo roda em containers.
@@ -116,7 +116,7 @@ Todas as linhas com ✅. Porta ocupada? O próprio comando diz que linha do `.en
 make subir
 ```
 
-Na primeira vez ele monta a imagem de ferramentas (alguns minutos), carrega os dados e recria o fim
+Na primeira vez ele baixa as imagens da família (alguns minutos), carrega os dados e recria o fim
 de `jornada_dados_ml` no MLflow (cerca de 1 minuto). No fim:
 
 ```text

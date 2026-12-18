@@ -9,15 +9,18 @@
 #
 # Repositorio AUTOCONTIDO: nao depende de nenhum outro repo no ar.
 # As portas so ficam visiveis na sua maquina (127.0.0.1).
-# postgres, mlflow, jupyter e api usam a MESMA imagem de ferramentas.
-# O servico usa a SUA imagem, e so ela.
+# mlflow, jupyter e api usam a MESMA imagem da familia (liga-jupyter:FAMILIA);
+# o postgres e o unico da familia (pgvector/pgvector:pg16).
+# A versao (FAMILIA) sai de liga.versao; o docker compose a le do ambiente
+# (o liga.mk a exporta) e cai no padrao da linha de baixo fora do make.
+# O servico usa a SUA imagem, e so ela (o Dockerfile que voce escreve na etapa 1).
 # ==========================================================================
 name: jornada_dados_mlops
 
 services:
 
   postgres:
-    image: postgres:16
+    image: pgvector/pgvector:pg16
     container_name: mlops_postgres
     environment:
       TZ: America/Sao_Paulo
@@ -37,8 +40,7 @@ services:
     networks: [mlops_net]
 
   mlflow:
-    build: ./ferramentas
-    image: jornada_dados_mlops/ferramentas
+    image: ghcr.io/sudoers-ai/liga-jupyter:${FAMILIA:-2027.1}
     container_name: mlops_mlflow
     environment:
       TZ: America/Sao_Paulo
@@ -69,7 +71,7 @@ services:
     networks: [mlops_net]
 
   jupyter:
-    image: jornada_dados_mlops/ferramentas
+    image: ghcr.io/sudoers-ai/liga-jupyter:${FAMILIA:-2027.1}
     container_name: mlops_jupyter
     # roda com o SEU usuario: os arquivos que ele grava (servico/modelo, notebooks) continuam seus
     user: "${UID:-1000}:${GID:-1000}"
@@ -109,7 +111,7 @@ services:
     networks: [mlops_net]
 
   api:
-    image: jornada_dados_mlops/ferramentas
+    image: ghcr.io/sudoers-ai/liga-jupyter:${FAMILIA:-2027.1}
     container_name: mlops_api
     user: "${UID:-1000}:${GID:-1000}"
     environment:
@@ -154,7 +156,7 @@ services:
 
   # ---- etapa 5: a producao azul/verde. Quem sobe estes tres e o make deploy.
   proxy:
-    image: nginx:1.27-alpine
+    image: nginx:1.27
     container_name: mlops_proxy
     profiles: [azulverde]
     ports:

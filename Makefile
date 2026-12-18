@@ -19,6 +19,12 @@ export MOTIVO := $(or $(motivo),$(MOTIVO))
 export UID := $(shell id -u)
 export GID := $(shell id -g)
 
+# a versao da familia de imagens e o momento dos dados (liga.versao).
+# Quando o liga.mk da unificacao chegar, ele passa a cuidar disto (include liga.mk)
+# e traz os alvos instalar, atualizar, restaurar-momento e conferir-momento.
+include liga.versao
+export FAMILIA MOMENTO
+
 $(shell [ -f .env ] || cp .env.example .env 2>/dev/null)
 # as portas escolhidas no .env valem tambem para o verificar e para as mensagens
 -include .env
@@ -49,7 +55,7 @@ verificar:   ## confere Docker, git, portas e memoria ANTES de subir
 	@bash scripts/verificar.sh
 
 subir:       ## sobe tudo, carrega os dados e recria o fim de jornada_dados_ml na primeira vez
-	$(DC) build mlflow
+	$(DC) pull
 	$(DC) up -d
 	@echo "aguardando os containers ficarem prontos..."
 	@bash scripts/esperar.sh
@@ -285,4 +291,4 @@ testar-trilha: ## (manutencao) faz a trilha inteira pelo gabarito e confere (APA
 	@bash manutencao/testar_trilha.sh
 
 testar-docs: ## (manutencao) confere links, comandos e alvos citados na documentacao
-	@docker run --rm -v "$$PWD":/app -w /app jornada_dados_mlops/ferramentas python manutencao/conferir_docs.py
+	@docker run --rm -v "$$PWD":/app -w /app ghcr.io/sudoers-ai/liga-jupyter:$(FAMILIA) python manutencao/conferir_docs.py

@@ -189,7 +189,7 @@ def _sem_rede(rel, cliente, meta, img):
     comparacao = (", contra %.0f MB da caixa de ferramentas" % (ferramentas["Size"] / 1e6)) if ferramentas else ""
     if r.get("ferramentas_presentes"):
         rel.erro("a imagem carrega ferramentas de que não precisa: %s" % ", ".join(r["ferramentas_presentes"]),
-                 "a base é python:3.11-slim e o pip instala só servico/requirements.txt (passos 1 e 2)")
+                 "a base é a liga-python da família e o pip instala só servico/requirements.txt (passos 1 e 2)")
     else:
         rel.ok("só o necessário para prever: %.0f MB%s" % (mb, comparacao))
     with open(os.path.join(RAIZ, "servico", "exemplo.json"), encoding="utf-8") as fh:

@@ -116,14 +116,15 @@ Agora crie o arquivo **`servico/Dockerfile`** no seu editor, com o conteúdo aba
 passos um a um, lendo o comentário de cada um:
 
 ```dockerfile
-# 1. A base: Python 3.11, a mesma versao do treino, na variante enxuta (slim).
-FROM python:3.11-slim
+# 1. A base: a liga-python da familia (python 3.11 slim, com fuso e usuario
+#    padrao), a mesma base do treino, presa a VERSAO da familia.
+ARG FAMILIA=2027.1
+FROM ghcr.io/sudoers-ai/liga-python:${FAMILIA}
 
-ENV PYTHONUNBUFFERED=1 \
-    PYTHONDONTWRITEBYTECODE=1 \
-    PIP_NO_CACHE_DIR=1 \
-    PIP_DISABLE_PIP_VERSION_CHECK=1 \
-    PIP_ROOT_USER_ACTION=ignore
+# A liga-python ja roda como usuario sem privilegios (liga). Para instalar as
+# bibliotecas e criar o usuario do servico, voltamos a root por enquanto.
+USER root
+ENV PIP_ROOT_USER_ACTION=ignore
 
 # 2. As bibliotecas ANTES do codigo: mudam pouco, entao esta camada fica em
 #    cache e o proximo build nao baixa tudo de novo.
@@ -177,7 +178,7 @@ make imagem
 Por baixo, é um `docker build` com dois argumentos, a versão do modelo e o commit do código:
 
 ```text
-docker build -f servico/Dockerfile --build-arg MODELO_VERSAO=1 --build-arg GIT_COMMIT=<commit> -t jornada_dados_mlops/antifraude:v1 .
+docker build -f servico/Dockerfile --build-arg FAMILIA=2027.1 --build-arg MODELO_VERSAO=1 --build-arg GIT_COMMIT=<commit> -t jornada_dados_mlops/antifraude:v1 .
 ```
 
 O nome da imagem leva a versão do modelo (`:v1`), e não `:latest`. Veja o que foi montado:
