@@ -18,7 +18,7 @@ from liga import privacidade
 
 APP = Path("servico/app.py")
 ANTES = '    v = META["versao"]\n    for n in resultados:\n'
-COLEGA = '''    # pedido da Prevencao (Rafa): de quem e cada nota, para ligar a revisao ao cliente
+COLEGA = '''    # pedido da Prevencao (Marta): de quem e cada nota, para ligar a revisao ao cliente
     registro = "".join(json.dumps({"evento": "nota", "id_pedido": p.id_pedido, "cliente": p.id_pessoa,
                                    "probabilidade": round(n.probabilidade, 4), "revisar": n.revisar}) + "\\n"
                        for p, n in zip(entrada.pedidos, resultados))

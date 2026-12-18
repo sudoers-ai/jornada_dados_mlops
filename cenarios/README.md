@@ -29,7 +29,7 @@ fora do git.
   um dia normal e o simulado da fila no Prometheus, o `p2` mede as versões de novo e passa pelo
   portão do aluno, o `p3` passa três semanas pela produção e pelo vigia do aluno.
 * **A última linha diz o que falta**, em português: é ela que a Jornada mostra.
-* **O repositório não sabe de moedas.** O relógio, o preço das dicas e as moedas são da Jornada.
+* **O repositório não sabe do placar.** O relógio, o preço das dicas e o placar são da Jornada.
 * **Sem solução aqui:** o repositório é público. As soluções ficam num lugar privado.
 
 ## Os três do Júnior

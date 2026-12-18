@@ -1,6 +1,6 @@
 # A produção não está com o campeão
 
-**De:** Rita, do time de Risco
+**De:** Marta, da Prevenção a Fraude
 
 > Desde o deploy de ontem à noite, a fila de revisão mudou: pedidos que iam para
 > revisão passam direto, e outros que passavam agora param. O MLflow diz que o

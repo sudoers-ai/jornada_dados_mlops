@@ -1,6 +1,6 @@
 # O modelo novo é pior, e o portão deixou passar
 
-**De:** Marta, da equipe de revisão de fraudes
+**De:** Marta, da Prevenção a Fraude
 
 > Ontem à noite rodou o retreino mensal, o portão aprovou e a versão nova foi para o
 > ar. Hoje a fila de revisão quase não chegou: a equipe ficou parada a manhã inteira,

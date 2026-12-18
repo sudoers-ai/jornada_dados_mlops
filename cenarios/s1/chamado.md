@@ -1,6 +1,6 @@
 # Quem trocou o modelo em produção?
 
-**De:** Paula, da Auditoria Interna
+**De:** Gabriela, da Governança
 
 > Na revisão do mês, vi que a fila de revisão mudou de tamanho na madrugada, sem
 > nenhuma promoção anunciada. A produção responde uma versão que não aparece em
