@@ -117,7 +117,8 @@ passos um a um, lendo o comentário de cada um:
 
 ```dockerfile
 # 1. A base: a liga-python da familia (python 3.11 slim, com fuso e usuario
-#    padrao), a mesma base do treino, presa a VERSAO da familia.
+#    padrao), a mesma base do treino, presa a VERSAO da familia (nao "a mais
+#    nova": a imagem montada hoje e a de daqui a um ano sao iguais).
 ARG FAMILIA=2027.1
 FROM ghcr.io/sudoers-ai/liga-python:${FAMILIA}
 
@@ -133,7 +134,8 @@ ENV PIP_ROOT_USER_ACTION=ignore
 COPY servico/requirements.txt /tmp/requirements.txt
 RUN pip install --no-deps -r /tmp/requirements.txt && pip check
 
-# 3. Um usuario sem privilegios. Se alguem conseguir explorar a API, nao vira root.
+# 3. Um usuario sem privilegios, so para o servico. Se alguem conseguir
+#    explorar a API, nao vira root.
 RUN useradd --uid 10001 --no-create-home --shell /usr/sbin/nologin servico
 
 # 4. O codigo: o MESMO contrato e o MESMO pipeline do treino, e a API.
