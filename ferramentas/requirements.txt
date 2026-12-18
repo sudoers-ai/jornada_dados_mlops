@@ -12,6 +12,10 @@ nbconvert==7.16.4
 ipykernel==6.29.5
 # o ciclo de vida do modelo: experimentos, versoes e a API
 mlflow==3.18.0
+# a mesma do servico/requirements.txt (a imagem de producao instala o
+# opentelemetry-api, que vem com o MLflow): sem fixar aqui, o build pega a
+# mais nova, e o treino e a producao ficam com versoes diferentes
+opentelemetry-api==1.46.1
 fastapi==0.165.0
 uvicorn[standard]==0.55.0
 pydantic==2.14.4

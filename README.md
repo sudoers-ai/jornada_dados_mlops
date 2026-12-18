@@ -193,7 +193,9 @@ Depois da trilha, vem o trabalho de verdade: alguém da empresa abre um chamado,
 problema aparece **no seu ambiente**. São 9 chamados em três níveis: 🟢 Júnior
 (`j1` a `j3`), 🟡 Pleno (`p1` a `p3`) e 🔴 Sênior (`s1` a `s3`). Por enquanto,
 estão prontos os do Júnior, que pedem a trilha feita até a etapa 5 (a produção
-azul/verde atrás do proxy).
+azul/verde atrás do proxy), e os do Pleno, que pedem a trilha até a etapa 8 (os
+alertas, o portão e o vigia). No Pleno, a causa não aparece de cara: é preciso
+investigar.
 
 | Comando | O que faz |
 |---|---|

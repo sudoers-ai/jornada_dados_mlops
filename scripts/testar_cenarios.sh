@@ -6,8 +6,9 @@
 #   make testar-cenarios s=PASTA    e tambem roda PASTA/<c>.sh (a solucao) e confere que passa
 #
 # As solucoes NAO ficam neste repositorio, que e publico. O estado do aluno
-# (.cenarios/ e chamados/) e guardado antes e devolvido no fim. Os chamados
-# pedem a trilha feita ate a etapa 5 (a producao azul/verde atras do proxy).
+# (.cenarios/ e chamados/) e guardado antes e devolvido no fim. Cada chamado e
+# desfeito antes de o proximo abrir. Os do Junior pedem a trilha feita ate a
+# etapa 5 (a producao azul/verde atras do proxy); os do Pleno, ate a etapa 8.
 # ==========================================================================
 set -uo pipefail
 cd "$(dirname "$0")/.."
@@ -31,15 +32,16 @@ for c in j1 j2 j3 p1 p2 p3 s1 s2 s3; do
   if saida=$(bash scripts/cenario.sh conferir "$c" 2>&1); then fal "$c: a conferência passou sem resolver"
   else echo "  ✅ $c reprova o problema: $(echo "$saida" | ultima)"; fi
   for n in 1 2 3; do bash scripts/cenario.sh dica "$c" >/dev/null || fal "$c: make dica falhou na dica $n"; done
-  if [ -n "$S" ]; then
-    if [ ! -f "$S/$c.sh" ]; then fal "$c: sem solução em $S/$c.sh"; continue; fi
+  if [ -n "$S" ] && [ ! -f "$S/$c.sh" ]; then
+    fal "$c: sem solução em $S/$c.sh"
+  elif [ -n "$S" ]; then
     ( . "$S/$c.sh" )
     if saida=$(bash scripts/cenario.sh conferir "$c" 2>&1); then echo "  ✅ $c aprova a solução"
     else fal "$c: a solução não passou: $(echo "$saida" | ultima)"; fi
     [ -f "$S/$c.limpar.sh" ] && ( . "$S/$c.limpar.sh" )   # o que a solucao deixou e impediria reabrir
   fi
+  bash scripts/cenario.sh abrir 0 >/dev/null   # desfaz, para o proximo abrir num ambiente sem defeito
 done
-bash scripts/cenario.sh abrir 0 >/dev/null
 
 rm -rf .cenarios chamados
 cp -a "$guarda/." . 2>/dev/null

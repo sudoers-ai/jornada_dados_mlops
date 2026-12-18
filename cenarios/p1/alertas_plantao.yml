@@ -1,0 +1,20 @@
+# Os alertas do plantão: a fila de revisão de CADA slot.
+#
+# Escrito pelo plantão. O observabilidade/alertas.yml continua sendo o da
+# etapa 7: o Prometheus lê os dois (o prometheus.yml carrega
+# observabilidade/alertas*.yml), e o make observar recarrega os dois.
+groups:
+  - name: plantao
+    rules:
+      # a fila de cada slot, separada: com o azul/verde e o canary, o plantão
+      # precisa saber QUAL slot está mandando gente demais para a revisão
+      - alert: FilaAltaNoSlot
+        expr: |
+          rate(antifraude_predicoes_total{revisar="sim"}[1m])
+            / rate(antifraude_predicoes_total[1m]) > 0.15
+        for: 15s
+        labels:
+          severidade: critico
+          equipe: plantao
+        annotations:
+          resumo: "a fila do slot {{ $labels.slot }} está em {{ $value | humanizePercentage }}"
