@@ -8,7 +8,8 @@
 # As solucoes NAO ficam neste repositorio, que e publico. O estado do aluno
 # (.cenarios/ e chamados/) e guardado antes e devolvido no fim. Cada chamado e
 # desfeito antes de o proximo abrir. Os do Junior pedem a trilha feita ate a
-# etapa 5 (a producao azul/verde atras do proxy); os do Pleno, ate a etapa 8.
+# etapa 5 (a producao azul/verde atras do proxy); os do Pleno, ate a etapa 8;
+# os do Senior, ate a etapa 9.
 # ==========================================================================
 set -uo pipefail
 cd "$(dirname "$0")/.."

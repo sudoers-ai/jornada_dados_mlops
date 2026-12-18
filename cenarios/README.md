@@ -64,6 +64,28 @@ vigia (o ciclo da etapa 8 pela metade).
 
 Mexer no vigia muda as regras dele: a prova da etapa 8 pede o ciclo de novo com as regras novas.
 
+## Os três do Sênior
+
+No Sênior, o aluno investiga e também decide como o problema não volta. Os três pedem a trilha
+até a etapa 9 (a auditoria e o pseudônimo).
+
+| | O defeito | O que o `abrir` faz |
+|---|---|---|
+| `s1` | uma troca por fora: o `@champion` vai, direto no MLflow, para uma versão que o portão barrou | aponta o alias sem passar pela trilha e põe essa versão no slot livre, com o tráfego |
+| `s2` | o "log da Prevenção", de um colega, grava o `id_pessoa` do corpo do pedido | muda o `servico/app.py`, monta a imagem do `@champion` com ele, a põe no slot livre e passa pedidos |
+| `s3` | a fraude de um grupo passa a ter cara de pedido bom, e a média esconde | grava a `ml.semanas_rotuladas`: o teste (semana 0) e 6 semanas pontuadas pela produção, com os rótulos |
+
+A conferência refaz a conta e reprova também quem resolve estragando. No `s1`, ela confere o
+registry, a produção, o slot do rollback e a trilha (que precisa contar o incidente), e depois
+repete a troca por fora e chama o `producao/deploy.sh` do aluno: ele tem que recusar a versão de
+fora e continuar pondo no ar o `@anterior`. Assumir a troca com `make assumir` não fecha o
+chamado. No `s2`, manda pedidos novos aos dois slots, lê os logs e roda o `make varrer`: o id
+não pode aparecer, e a nota de cada pedido continua no log com o pseudônimo (jogar fora a
+mudança do colega não fecha). No `s3`, roda o `treino/grupos.py` do aluno nas 6 semanas e em
+semanas inventadas (outro grupo piora; um grupo pequeno erra tudo): o alerta tem que acusar o
+grupo certo e ficar quieto no resto. O `s2` recusa abrir se o `servico/app.py` já não é o
+original.
+
 ## Testar
 
 ```bash
@@ -71,8 +93,8 @@ make testar-cenarios            # abre, reprova, pede as 3 dicas e desfaz cada c
 make testar-cenarios s=PASTA    # e roda PASTA/<c>.sh (a solução) e confere que passa
 ```
 
-Antes, a trilha até a etapa 8 (`make gabarito e=1` a `e=8`). O teste guarda e devolve o estado do
+Antes, a trilha até a etapa 9 (`make gabarito e=1` a `e=9`). O teste guarda e devolve o estado do
 aluno (`.cenarios/` e `chamados/`) e desfaz cada chamado antes de abrir o próximo. As soluções do
-`j2`, do `p2` e do `p3` mudam arquivos do aluno (o código, o portão, o vigia): o
-`PASTA/<c>.limpar.sh` os devolve. O `p1` leva uns 3 minutos para conferir, e o `p2` uns 2 para
-abrir.
+`j2`, do `p2`, do `p3`, do `s1`, do `s2` e do `s3` mudam arquivos do aluno (o código, o portão,
+o vigia, o `deploy.sh`, o `app.py`, o `treino/grupos.py`): o `PASTA/<c>.limpar.sh` os devolve.
+O `p1` leva uns 3 minutos para conferir, e o `p2` uns 2 para abrir.
