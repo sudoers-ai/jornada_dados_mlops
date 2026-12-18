@@ -42,6 +42,9 @@ services:
   mlflow:
     image: ghcr.io/sudoers-ai/liga-jupyter:${FAMILIA}
     container_name: mlops_mlflow
+    # root: o volume nomeado mlartifacts nasce dono de root; o servidor (sem
+    # dados do aluno) precisa grava-lo. Os artefatos sao lidos via API do MLflow.
+    user: "0:0"
     environment:
       TZ: America/Sao_Paulo
       # os agendadores de avaliacao de LLM do MLflow 3: nao usamos, e custam mais de 1 GB de RAM
@@ -82,6 +85,8 @@ services:
       PGPASSWORD: password
       PGDATABASE: liga_sudoers_dw
       PYTHONPATH: /app
+      HOME: /tmp
+      MPLCONFIGDIR: /tmp/matplotlib
       MLFLOW_TRACKING_URI: http://mlflow:5000
       # o nome que aparece como autor dos runs no MLflow
       LOGNAME: aluno
@@ -100,6 +105,9 @@ services:
       # o momento (universo v1) so de leitura, para conferir-momento
       - momento:/momento:ro
     working_dir: /app
+    command: ["jupyter", "lab", "--ip=0.0.0.0", "--port=8888", "--no-browser",
+              "--IdentityProvider.token=", "--ServerApp.password=",
+              "--ServerApp.root_dir=/app", "--LabApp.default_url=/lab/tree/trilha"]
     depends_on:
       postgres:
         condition: service_healthy
