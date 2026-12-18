@@ -3,12 +3,15 @@
 # mc do MinIO e o gerador canonico do universo.
 # As demais imagens (liga-jupyter etc.) fazem FROM desta, por tag local.
 
+# A familia entra pelo build-arg FAMILIA (o workflow e o Makefile passam a tag
+# do ciclo ou da etiqueta de ensaio); declarada ANTES do primeiro FROM para ser
+# um ARG global, usavel no FROM da liga-python mais abaixo. Assim o FROM nunca
+# fixa um ciclo.
+ARG FAMILIA=2027.1
+
 # o cliente mc vem da mesma imagem travada que o curso de cloud usa hoje
 FROM pgsty/minio:RELEASE.2026-08-04T00-00-00Z AS minio
 
-# A familia entra pelo build-arg FAMILIA (o workflow e o Makefile passam a tag
-# do ciclo ou da etiqueta de ensaio); assim o FROM nunca fixa um ciclo.
-ARG FAMILIA=2027.1
 FROM ghcr.io/sudoers-ai/liga-python:${FAMILIA}
 
 LABEL org.opencontainers.image.source=https://github.com/sudoers-ai/jornada_imagens
