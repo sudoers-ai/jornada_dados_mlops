@@ -33,7 +33,15 @@ CRIADOS_PELO_ALUNO = {"servico/Dockerfile", "testes/test_features.py", "testes/t
                       "lote/lote.yaml", "lote/pontuar.py", "lote/resultado.md",
                       "treino/vigia.yaml", "treino/vigia.py", "treino/retreino.yaml",
                       "governanca/ficha.yaml", "governanca/privacidade.py",
-                      "negocio/premissas.yaml", "negocio/valor.py"}
+                      "negocio/premissas.yaml", "negocio/valor.py",
+                      # criados pelos chamados dos cenarios: nao ficam no repositorio.
+                      # observabilidade/alertas_plantao.yml: cenarios/p1/abrir.sh o copia de
+                      #   cenarios/p1/alertas_plantao.yml (o aluno conserta a regra FilaAltaNoSlot).
+                      # treino/grupos.py e treino/grupos.yaml: o que o aluno entrega no chamado s3.
+                      # governanca/liberar.py: o aluno escreve no chamado s1 (ver cenarios/s1/dica3.md).
+                      "observabilidade/alertas_plantao.yml",
+                      "treino/grupos.py", "treino/grupos.yaml",
+                      "governanca/liberar.py"}
 erros, n_links, n_make = [], 0, 0
 
 
