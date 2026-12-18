@@ -1348,23 +1348,27 @@ def _etapa_12(rel, cliente):
     except Exception as e:                               # noqa: BLE001
         rel.erro("o monitoramento/erro.py não carregou: %s" % (str(e).splitlines() or [repr(e)])[0][:120])
         return
+    import pandas as pd
     problemas = []
-    for args, esperado in _casos_do_erro():
-        try:
-            r = erro(*args)
-        except Exception as e:                           # noqa: BLE001
-            problemas.append((str(e).splitlines() or [repr(e)])[0][:80])
-            break
-        ruins = [k for k, x in esperado.items() if not isinstance(r, dict) or k not in r or r.get(k) != x]
-        if ruins:
-            problemas.append(", ".join("%s deu %s (o certo é %s)"
-                                       % (k, r.get(k) if isinstance(r, dict) else "?", esperado[k]) for k in ruins[:3]))
+    for (y, revisar), esperado in _casos_do_erro():
+        for molde, yy, rr in (("listas", y, revisar), ("pd.Series", pd.Series(y), pd.Series(revisar))):
+            try:
+                r = erro(yy, rr)
+            except Exception as e:                       # noqa: BLE001
+                problemas.append("com %s, %s" % (molde, (str(e).splitlines() or [repr(e)])[0][:80]))
+                break
+            ruins = [k for k, x in esperado.items() if not isinstance(r, dict) or k not in r or r.get(k) != x]
+            if ruins:
+                problemas.append("com %s, %s" % (molde, ", ".join("%s deu %s (o certo é %s)"
+                                 % (k, r.get(k) if isinstance(r, dict) else "?", esperado[k]) for k in ruins[:3])))
+                break
+        if problemas:
             break
     if problemas:
         rel.erro("o erro() do monitoramento/erro.py errou a conta: " + "; ".join(problemas[:2]),
                  "compare com a seção 12.3")
         return
-    rel.ok("o erro() acerta a conta em 3 casos conhecidos (fraude que passa e honesto revisado)")
+    rel.ok("o erro() acerta a conta em 3 casos conhecidos (fraude que passa e honesto revisado), com listas e com pd.Series")
     f = _fato("segmentos")
     if f is None:
         rel.erro("o make erro ainda não rodou", "rode: make erro (seção 12.4)")
@@ -1383,15 +1387,16 @@ def _etapa_12(rel, cliente):
         rel.erro("falta o monitoramento/erro.md", "rode: make erro")
         return
     g = f["geral"]
-    rel.ok("o erro do @champion v%s no teste: taxa geral %s em %d pedidos (%d fraudes passaram)"
-           % (f["champion"], _f(g["taxa"]), g["n"], g["fraude_que_passou"]))
+    passou = g["fraude_que_passou"] / g["fraudes"] if g["fraudes"] else 0.0
+    rel.ok("o @champion v%s no teste: %s das %d fraudes passaram direto (o prejuízo) em %d pedidos; %d honestos revisados (o atrito, à parte)"
+           % (f["champion"], _f(passou), g["fraudes"], g["n"], g["honesto_revisado"]))
     piores = f.get("piores") or []
     if piores:
         x = piores[0]
-        rel.ok("a pior fatia: %s=%s em %s, taxa %s (é onde investigar: o roteiro pede achar onde piora)"
-               % (x["grupo"], x["valor"], x["periodo"], _f(x["taxa"])))
+        rel.ok("a pior fatia (onde investigar): %s=%s em %s, %s das %d fraudes passaram direto"
+               % (x["grupo"], x["valor"], x["periodo"], _f(x["passa"]), x["fraudes"]))
     else:
-        rel.ok("nenhuma fatia passou de %sx o erro geral: o modelo erra parecido em todo lugar"
+        rel.ok("nenhuma fatia passou de %sx a fraude que passa no geral: o modelo deixa passar parecido em todo lugar"
                % ("%.1f" % regras["piora"]).replace(".", ","))
 
 

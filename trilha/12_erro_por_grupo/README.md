@@ -37,8 +37,17 @@ jeitos:
 * **deixa passar uma fraude** (`y=1`, não revisou): o falso negativo, o que custa o chargeback;
 * **manda revisar um honesto** (`y=0`, revisou): o falso positivo, o atrito com o cliente.
 
-A **taxa de erro** de uma fatia é a fração dos pedidos dela em que o modelo errou de um jeito ou de
-outro. É simples de propósito: o que importa aqui é **comparar fatias**, não cravar um número.
+Os dois erros não doem igual, então olhamos **duas taxas, cada uma com um dono**:
+
+* a **fraude que passa** — das fraudes da fatia, quantas o modelo deixou passar direto
+  (`fraude que passou / fraudes`): é ela que aponta o **prejuízo** (o chargeback), e é por ela que o
+  relatório escolhe a pior fatia;
+* o **atrito** — os honestos que foram mandados para revisão: aparece **à parte**, porque é um custo
+  de outra natureza (a fila de revisão, o cliente incomodado), não o prejuízo da fraude.
+
+É o mesmo jeito de olhar do chamado `s3` do Sênior: medir a fraude que passa grupo a grupo, e tratar
+o atrito separado. É simples de propósito: o que importa aqui é **comparar fatias**, não cravar um
+número.
 
 ### 12.2 As fatias
 
@@ -119,9 +128,9 @@ O `make erro` pontua o conjunto de teste com o `@champion`, aplica a sua conta a
 escreve `monitoramento/erro.md`:
 
 ```text
-Onde o modelo erra  (@champion v1, 1481 pedidos de teste)
-  taxa de erro geral: 7,2%
-  pior fatia: forma_pagamento=cartao_credito em 2026-07 — 14,7% (contra 7,2% no geral)
+Onde o modelo erra  (@champion v9, 1481 pedidos de teste)
+  fraude que passa direto (o prejuízo): 22,2% das 117 fraudes
+  pior fatia: forma_pagamento=pix em 2026-07 — 100,0% das 5 fraudes passaram (contra 22,2% no geral)
   gravado em monitoramento/erro.md. Confira: make conferir e=12
 ```
 
@@ -130,10 +139,11 @@ mês a mês e a lista das fatias que passaram do limite.
 
 ### 12.5 Lendo o relatório
 
-Uma fatia com erro bem acima do geral é um pedido de investigação, não uma sentença: pode ser que
-aquele grupo tenha mesmo mais fraude, ou que o modelo não o enxergue bem. O que a etapa entrega é
-**onde olhar primeiro**. Ver o erro subir período a período num grupo é o sinal de que o mundo
-daquele grupo mudou — a deixa para o vigia da etapa 8 e, se for o caso, para um retreino.
+Uma fatia onde passa muito mais fraude que no geral é um pedido de investigação, não uma sentença:
+pode ser que aquele grupo tenha mesmo mais fraude, ou que o modelo não o enxergue bem. O que a etapa
+entrega é **onde olhar primeiro**. Ver a fraude que passa subir período a período num grupo é o sinal
+de que o mundo daquele grupo mudou — a deixa para o vigia da etapa 8 e, se for o caso, para um
+retreino.
 
 ### 12.6 A prova
 
@@ -145,9 +155,9 @@ make conferir e=12
 
 ```text
   ✅ monitoramento/grupos.yaml: grupos forma_pagamento, uf_compra, por mes, mínimo 30 pedidos, destaque acima de 1,5x o geral
-  ✅ o erro() acerta a conta em 3 casos conhecidos (fraude que passa e honesto revisado)
-  ✅ o erro do @champion v1 no teste: taxa geral 0,072 em 1481 pedidos (17 fraudes passaram)
-  ✅ a pior fatia: forma_pagamento=cartao_credito em 2026-07, taxa 0,147 (é onde investigar: o roteiro pede achar onde piora)
+  ✅ o erro() acerta a conta em 3 casos conhecidos (fraude que passa e honesto revisado), com listas e com pd.Series
+  ✅ o @champion v9 no teste: 0,222 das 117 fraudes passaram direto (o prejuízo) em 1481 pedidos; 54 honestos revisados (o atrito, à parte)
+  ✅ a pior fatia (onde investigar): forma_pagamento=pix em 2026-07, 1,000 das 5 fraudes passaram direto
 
 ✅ Etapa 12 concluída!
 ```

@@ -74,6 +74,23 @@ def _pct(x):
     return ("%.1f%%" % (100 * x)).replace(".", ",")
 
 
+def _numeros(r):
+    """Converte os campos de erro() (que podem vir como tipos do numpy/pandas, se o
+    aluno escrever a conta com pandas) para int/float puros, para o JSON e as contas."""
+    r = dict(r)
+    for k in ("n", "fraudes", "fraude_que_passou", "honesto_revisado", "erros"):
+        if k in r:
+            r[k] = int(r[k])
+    if "taxa" in r:
+        r["taxa"] = float(r["taxa"])
+    return r
+
+
+def _passa(r):
+    """A fracao das fraudes da fatia que o modelo deixou passar direto: o prejuizo."""
+    return (r["fraude_que_passou"] / r["fraudes"]) if r["fraudes"] else 0.0
+
+
 def medir():
     regras = ler_regras()
     erro = conta()
@@ -94,9 +111,10 @@ def medir():
         base[c] = X[c].astype(object).where(X[c].notna(), "(sem valor)").astype(str)
 
     def fatia(df):
-        return erro(df["y"], df["revisar"])
+        return _numeros(erro(df["y"], df["revisar"]))
 
     geral = fatia(base)
+    geral_passa = _passa(geral)
     por_periodo = {p: fatia(d) for p, d in base.groupby("periodo")}
     por_grupo, piores = {}, []
     for c in regras["grupos"]:
@@ -104,9 +122,14 @@ def medir():
         for (valor, periodo), d in base.groupby([c, "periodo"]):
             r = fatia(d)
             por_grupo[c].setdefault(str(valor), {})[periodo] = r
-            if r["n"] >= regras["minimo"] and geral["taxa"] > 0 and r["taxa"] >= regras["piora"] * geral["taxa"]:
-                piores.append({"grupo": c, "valor": str(valor), "periodo": periodo, "n": r["n"], "taxa": r["taxa"]})
-    piores.sort(key=lambda x: -x["taxa"])
+            # a pior fatia e a que deixa passar a maior fracao das suas fraudes (o prejuizo);
+            # o atrito (honestos revisados) fica a parte, nas colunas do relatorio.
+            if (r["n"] >= regras["minimo"] and r["fraudes"] > 0 and geral_passa > 0
+                    and _passa(r) >= regras["piora"] * geral_passa):
+                piores.append({"grupo": c, "valor": str(valor), "periodo": periodo, "n": r["n"],
+                               "fraudes": r["fraudes"], "fraude_que_passou": r["fraude_que_passou"],
+                               "honesto_revisado": r["honesto_revisado"], "passa": _passa(r)})
+    piores.sort(key=lambda x: -x["passa"])
     return regras, {"champion": str(mv.version), "grupos_sha256": sha(GRUPOS), "geral": geral,
                     "por_periodo": por_periodo, "por_grupo": por_grupo, "piores": piores}
 
@@ -117,21 +140,31 @@ def escrever(regras, res):
         json.dump(res, fh, ensure_ascii=False)
     linhas = ["# Onde o modelo erra", ""]
     g = res["geral"]
+    passa = _passa(g)
+    honestos = g["n"] - g["fraudes"]
+    atrito = (g["honesto_revisado"] / honestos) if honestos else 0.0
     linhas.append("@champion: versão %s · conjunto de teste · %d pedidos" % (res["champion"], g["n"]))
     linhas.append("")
-    linhas.append("Taxa de erro geral: **%s** (%d fraudes passaram, %d honestos revisados)."
-                  % (_pct(g["taxa"]), g["fraude_que_passou"], g["honesto_revisado"]))
+    linhas.append("Fraude que passa direto (o prejuízo): **%s** das %d fraudes."
+                  % (_pct(passa), g["fraudes"]))
+    linhas.append("")
+    linhas.append("Atrito (à parte): %s dos %d honestos foram mandados para revisão (%d pedidos)."
+                  % (_pct(atrito), honestos, g["honesto_revisado"]))
     linhas += ["", "## Ao longo do tempo (%s)" % regras["periodo"], "",
-               "| período | pedidos | taxa de erro | fraudes que passaram |", "|---|---|---|---|"]
+               "| período | pedidos | fraudes | fraude que passa | honestos revisados |",
+               "|---|---|---|---|---|"]
     for p in sorted(res["por_periodo"]):
         r = res["por_periodo"][p]
-        linhas.append("| %s | %d | %s | %d |" % (p, r["n"], _pct(r["taxa"]), r["fraude_que_passou"]))
-    linhas += ["", "## As fatias onde o erro passa de %sx o geral"
+        linhas.append("| %s | %d | %d | %s | %d |" % (p, r["n"], r["fraudes"], _pct(_passa(r)), r["honesto_revisado"]))
+    linhas += ["", "## As fatias onde a fraude que passa é de %sx o geral"
                % ("%.1f" % regras["piora"]).replace(".", ","), ""]
     if res["piores"]:
-        linhas += ["| grupo | valor | período | pedidos | taxa de erro |", "|---|---|---|---|---|"]
+        linhas += ["| grupo | valor | período | pedidos | fraudes | fraude que passa | honestos revisados |",
+                   "|---|---|---|---|---|---|---|"]
         for x in res["piores"]:
-            linhas.append("| %s | %s | %s | %d | %s |" % (x["grupo"], x["valor"], x["periodo"], x["n"], _pct(x["taxa"])))
+            linhas.append("| %s | %s | %s | %d | %d | %s | %d |"
+                          % (x["grupo"], x["valor"], x["periodo"], x["n"], x["fraudes"], _pct(x["passa"]),
+                             x["honesto_revisado"]))
     else:
         linhas.append("Nenhuma fatia (com pelo menos %d pedidos) passou do limite." % regras["minimo"])
     linhas.append("")
@@ -150,13 +183,13 @@ def main():
     print()
     print("%sOnde o modelo erra%s  %s(@champion v%s, %d pedidos de teste)%s"
           % (N, F, C, res["champion"], g["n"], F))
-    print("  taxa de erro geral: %s" % _pct(g["taxa"]))
+    print("  fraude que passa direto (o prejuízo): %s das %d fraudes" % (_pct(_passa(g)), g["fraudes"]))
     if res["piores"]:
         x = res["piores"][0]
-        print("  pior fatia: %s=%s em %s — %s (contra %s no geral)"
-              % (x["grupo"], x["valor"], x["periodo"], _pct(x["taxa"]), _pct(g["taxa"])))
+        print("  pior fatia: %s=%s em %s — %s das %d fraudes passaram (contra %s no geral)"
+              % (x["grupo"], x["valor"], x["periodo"], _pct(x["passa"]), x["fraudes"], _pct(_passa(g))))
     else:
-        print("  nenhuma fatia passou do limite: o erro é parecido em todo lugar")
+        print("  nenhuma fatia passou do limite: a fraude passa parecido em todo lugar")
     print("  %sgravado em monitoramento/erro.md. Confira: make conferir e=12%s" % (V, F))
     print()
     return 0
