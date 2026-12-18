@@ -1337,8 +1337,8 @@ def _etapa_12(rel, cliente):
     except segmentos.ErroDeConfig as e:
         rel.erro(str(e))
         return
-    rel.ok("monitoramento/grupos.yaml: grupos %s, por %s, mínimo %d pedidos, destaque acima de %sx o geral"
-           % (", ".join(regras["grupos"]), regras["periodo"], regras["minimo"],
+    rel.ok("monitoramento/grupos.yaml: grupos %s, por %s, mínimo %d pedidos e %d fraudes, destaque acima de %sx o geral"
+           % (", ".join(regras["grupos"]), regras["periodo"], regras["minimo"], segmentos.FRAUDES_MINIMAS,
               ("%.1f" % regras["piora"]).replace(".", ",")))
     try:
         erro = segmentos.conta()

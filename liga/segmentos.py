@@ -29,6 +29,10 @@ ERRO = os.path.join(RAIZ, "monitoramento", "erro.py")
 RELATORIO = os.path.join(RAIZ, "monitoramento", "erro.md")
 FATO = os.path.join(RAIZ, ".fatos", "segmentos.json")
 PERIODOS = {"mes": "%Y-%m", "semana": "%Y-sem%W", "dia": "%Y-%m-%d"}
+# uma fatia precisa de um minimo de fraudes para entrar no destaque: com poucas
+# fraudes, a taxa de fraude que passa e sorte (uma ou duas mudam tudo). E o mesmo
+# cuidado do chamado s3 do Senior (fraudes_minimas).
+FRAUDES_MINIMAS = 10
 
 
 class ErroDeConfig(Exception):
@@ -124,7 +128,7 @@ def medir():
             por_grupo[c].setdefault(str(valor), {})[periodo] = r
             # a pior fatia e a que deixa passar a maior fracao das suas fraudes (o prejuizo);
             # o atrito (honestos revisados) fica a parte, nas colunas do relatorio.
-            if (r["n"] >= regras["minimo"] and r["fraudes"] > 0 and geral_passa > 0
+            if (r["n"] >= regras["minimo"] and r["fraudes"] >= FRAUDES_MINIMAS and geral_passa > 0
                     and _passa(r) >= regras["piora"] * geral_passa):
                 piores.append({"grupo": c, "valor": str(valor), "periodo": periodo, "n": r["n"],
                                "fraudes": r["fraudes"], "fraude_que_passou": r["fraude_que_passou"],
@@ -166,7 +170,8 @@ def escrever(regras, res):
                           % (x["grupo"], x["valor"], x["periodo"], x["n"], x["fraudes"], _pct(x["passa"]),
                              x["honesto_revisado"]))
     else:
-        linhas.append("Nenhuma fatia (com pelo menos %d pedidos) passou do limite." % regras["minimo"])
+        linhas.append("Nenhuma fatia (com pelo menos %d pedidos e %d fraudes) passou do limite."
+                      % (regras["minimo"], FRAUDES_MINIMAS))
     linhas.append("")
     with open(RELATORIO, "w", encoding="utf-8") as fh:
         fh.write("\n".join(linhas))
