@@ -40,7 +40,7 @@ services:
     networks: [mlops_net]
 
   mlflow:
-    image: ghcr.io/sudoers-ai/liga-jupyter:${FAMILIA:-2027.1}
+    image: ghcr.io/sudoers-ai/liga-jupyter:${FAMILIA}
     container_name: mlops_mlflow
     environment:
       TZ: America/Sao_Paulo
@@ -71,7 +71,7 @@ services:
     networks: [mlops_net]
 
   jupyter:
-    image: ghcr.io/sudoers-ai/liga-jupyter:${FAMILIA:-2027.1}
+    image: ghcr.io/sudoers-ai/liga-jupyter:${FAMILIA}
     container_name: mlops_jupyter
     # roda com o SEU usuario: os arquivos que ele grava (servico/modelo, notebooks) continuam seus
     user: "${UID:-1000}:${GID:-1000}"
@@ -97,12 +97,16 @@ services:
       - "127.0.0.1:${PORTA_JUPYTER:-8899}:8888"
     volumes:
       - ./:/app
+      # o momento (universo v1) so de leitura, para conferir-momento
+      - momento:/momento:ro
     working_dir: /app
     depends_on:
       postgres:
         condition: service_healthy
       mlflow:
         condition: service_healthy
+      liga-dados:
+        condition: service_completed_successfully
     healthcheck:
       test: ["CMD-SHELL", "curl -fsS http://localhost:8888/api >/dev/null"]
       interval: 5s
@@ -111,7 +115,7 @@ services:
     networks: [mlops_net]
 
   api:
-    image: ghcr.io/sudoers-ai/liga-jupyter:${FAMILIA:-2027.1}
+    image: ghcr.io/sudoers-ai/liga-jupyter:${FAMILIA}
     container_name: mlops_api
     user: "${UID:-1000}:${GID:-1000}"
     environment:
@@ -144,7 +148,7 @@ services:
   # DENTRO da imagem) e nenhum endereco do MLflow (ela nao precisa dele).
   # ------------------------------------------------------------------------
   servico:
-    image: jornada_dados_mlops/antifraude:${VERSAO:-v1}
+    image: jornada_dados_mlops/antifraude:${VERSAO}
     container_name: mlops_servico
     profiles: [producao]
     environment:
@@ -232,6 +236,18 @@ services:
     restart: unless-stopped
     networks: [mlops_net]
 
+  # Dados congelados do momento da Liga (universo v1): entrega /momento num
+  # volume nomeado. O banco deste curso NAO e carregado deste volume: a carga
+  # e GERATIVA (o gerador canonico, md5 c3dfeabc..., reproduz este mesmo
+  # momento e alimenta a extensao). O volume serve de ancora para o
+  # conferir-momento (as contagens batem com o momento congelado).
+  liga-dados:
+    image: ghcr.io/sudoers-ai/liga-dados:${MOMENTO}
+    container_name: mlops_dados
+    volumes:
+      - momento:/momento
+    networks: [mlops_net]
+
 networks:
   mlops_net:
     name: jornada_dados_mlops_net
@@ -239,3 +255,4 @@ networks:
 volumes:
   pgdata:
   mlartifacts:
+  momento:

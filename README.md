@@ -113,11 +113,13 @@ Todas as linhas com ✅. Porta ocupada? O próprio comando diz que linha do `.en
 ### 4. Suba o ambiente
 
 ```bash
+make instalar
 make subir
 ```
 
-Na primeira vez ele baixa as imagens da família (alguns minutos), carrega os dados e recria o fim
-de `jornada_dados_ml` no MLflow (cerca de 1 minuto). No fim:
+O `make instalar` baixa as imagens prontas da família (só na primeira vez; depois ficam guardadas
+no seu computador). Na primeira subida o `make subir` carrega os dados e recria o fim de
+`jornada_dados_ml` no MLflow (cerca de 1 minuto). No fim:
 
 ```text
 ✅ Ponto de partida pronto: o modelo antifraude no MLflow

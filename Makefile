@@ -19,11 +19,22 @@ export MOTIVO := $(or $(motivo),$(MOTIVO))
 export UID := $(shell id -u)
 export GID := $(shell id -g)
 
-# a versao da familia de imagens e o momento dos dados (liga.versao).
-# Quando o liga.mk da unificacao chegar, ele passa a cuidar disto (include liga.mk)
-# e traz os alvos instalar, atualizar, restaurar-momento e conferir-momento.
-include liga.versao
-export FAMILIA MOMENTO
+# ---- familia de imagens e momento dos dados (peca comum: liga.mk) ----
+# O core dos dados e o MOMENTO v1-padrao-2026-09, reproduzido pelo gerador
+# canonico (md5 c3dfeabc, identico ao momento) e carregado por
+# carga/carregar.sh; a extensao (dispositivos, enderecos, transportes,
+# pagamentos, status, auditoria) roda sobre ele. Por isso restaurar-momento
+# recarrega essa carga gerativa e conferir-momento confere as contagens-ancora.
+LIGA_SERVICO_BANCO := postgres
+LIGA_SERVICO_DADOS := liga-dados
+LIGA_VOLUME_BANCO  := pgdata
+LIGA_DB_USER       := sudoers
+LIGA_DB_NAME       := liga_sudoers_dw
+# o momento instalado = a pasta que o volume do liga-dados entrega
+LIGA_CMD_MOMENTO   := $(DC) exec -T jupyter sh -c 'ls -1 /momento 2>/dev/null | head -1'
+# confere as contagens-ancora do momento no transacional (erro => reprova)
+LIGA_CMD_CONFERIR  := $(DC) exec -T jupyter psql -v ON_ERROR_STOP=1 -tAqX -U sudoers -d liga_sudoers -c "SELECT 1/(CASE WHEN (SELECT count(*) FROM pessoas)=500 AND (SELECT count(*) FROM produtos)=200 AND (SELECT count(*) FROM pedidos)=5000 AND (SELECT count(*) FROM itens_pedidos)=14976 THEN 1 ELSE 0 END)"
+include liga.mk
 
 $(shell [ -f .env ] || cp .env.example .env 2>/dev/null)
 # as portas escolhidas no .env valem tambem para o verificar e para as mensagens
@@ -40,7 +51,8 @@ export VERSAO = v$(v)
         enderecos psql conferir progresso gabarito recomecar prever exportar imagem testar-imagem servir \
         prever-servico testar mutantes ci treinar reproduzir comparar portao promover deploy rollback ensaio \
         ensaio-ingenuo producao experimento trafego analise observar incidente semana vigiar auditoria assumir model-card varrer esquecer travar ataque placar erro lote testar-trilha testar-docs \
-        cenario dica cenarios testar-cenarios
+        cenario dica cenarios testar-cenarios \
+        testar-sem-solucao testar-com-solucao restaurar-momento conferir-momento atualizar
 
 ajuda:  ## mostra esta ajuda
 	@echo ""
@@ -55,7 +67,6 @@ verificar:   ## confere Docker, git, portas e memoria ANTES de subir
 	@bash scripts/verificar.sh
 
 subir:       ## sobe tudo, carrega os dados e recria o fim de jornada_dados_ml na primeira vez
-	$(DC) pull
 	$(DC) up -d
 	@echo "aguardando os containers ficarem prontos..."
 	@bash scripts/esperar.sh
@@ -290,5 +301,41 @@ testar-cenarios: ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA te
 testar-trilha: ## (manutencao) faz a trilha inteira pelo gabarito e confere (APAGA o seu trabalho no MLflow)
 	@bash manutencao/testar_trilha.sh
 
-testar-docs: ## (manutencao) confere links, comandos e alvos citados na documentacao
+testar-docs: ## (prova) coerencia dos .md e sentinela da familia de imagens
 	@docker run --rm -v "$$PWD":/app -w /app ghcr.io/sudoers-ai/liga-jupyter:$(FAMILIA) python manutencao/conferir_docs.py
+	@python3 checar_familia.py .
+
+# ------------------------------------------------- provas publicas (sem solucao)
+testar-sem-solucao: subir ## (prova) etapas reprovam sem nada feito + sentinela da familia
+	@bash manutencao/provar_sem_solucao.sh
+	@$(MAKE) --no-print-directory testar-docs
+
+testar-com-solucao: subir ## (prova, repo privado) aplica SOLUCOES=pasta nos chamados: aprovam, e sem elas reprovam
+	@test -n "$(SOLUCOES)" || (echo "uso: make testar-com-solucao SOLUCOES=caminho/da/pasta" && exit 1)
+	@bash scripts/testar_cenarios.sh "$(SOLUCOES)"
+
+# ---- restaurar-momento do MLOps: carga GERATIVA (= momento por md5) ----
+# Sobrescreve o alvo generico do liga.mk: aqui o banco nao vem de uma imagem
+# de dados, e sim do gerador canonico (identico ao momento por md5).
+restaurar-momento:
+	@if [ "$(SIM)" != "1" ]; then \
+	  echo "  Isto APAGA o banco e recarrega o momento $(MOMENTO)."; \
+	  printf "  Para confirmar, digite SIM: "; read r; \
+	  [ "$$r" = "SIM" ] || { echo "  Cancelado."; exit 1; }; \
+	fi
+	@$(DC) up -d
+	@bash scripts/esperar.sh
+	@$(NO_JUPYTER) bash carga/carregar.sh --limpar
+	@echo "  Momento $(MOMENTO) recarregado (carga do gerador canonico)."
+
+# ---- atualizar do MLOps: recusa com chamado aberto (.cenarios/<c>.aberto) ----
+# Sobrescreve o alvo do liga.mk, que procura o estado em .cenarios.json; aqui o
+# estado dos chamados fica em .cenarios/ (um arquivo <c>.aberto por chamado).
+atualizar:
+	@if ls .cenarios/*.aberto >/dev/null 2>&1; then \
+	  echo "  Feche ou desfaca os chamados abertos antes de atualizar."; exit 1; \
+	fi
+	@printf 'FAMILIA=%s\nMOMENTO=%s\n' '$(FAMILIA_DECL)' '$(MOMENTO_DECL)' > .liga.lock
+	@echo "  Versao fixada: familia $(FAMILIA_DECL), momento $(MOMENTO_DECL)."
+	@FAMILIA='$(FAMILIA_DECL)' MOMENTO='$(MOMENTO_DECL)' $(DC) pull
+	@$(MAKE) --no-print-directory restaurar-momento SIM=1
