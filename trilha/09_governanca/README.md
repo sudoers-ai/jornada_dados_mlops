@@ -293,6 +293,7 @@ make conferir e=9
 ## 🎬 Vídeos desta etapa
 
 - [Aula 02 - Governança de Dados](https://www.youtube.com/watch?v=SaSXiymcBUE)
+- [Governança de Machine Learning importa!](https://www.youtube.com/shorts/tRqdzuiGugA) — corte rápido
 <!-- videos:fim -->
 
 ---

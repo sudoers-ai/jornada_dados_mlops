@@ -29,6 +29,7 @@ quatro.
 - [Aula 19 - Pipeline de Machine Learning para Classificação (Titanic)](https://www.youtube.com/watch?v=UDI1iL6KMgQ)
 - [Import e Export - MLFlow](https://www.youtube.com/watch?v=RlaFzdT26eE)
 - [Aula 11 - Introdução ao pipeline de Machine Learning](https://www.youtube.com/watch?v=h1tiPPxNIj4)
+- [A importância do versionamento de dados](https://www.youtube.com/shorts/kWVAAT_fgEs) — corte rápido
 <!-- videos:fim -->
 
 Do curso **MLOps na Prática** (em breve no canal): *O que o MLOps gerencia: código, dados,

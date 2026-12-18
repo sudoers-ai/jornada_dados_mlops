@@ -197,3 +197,9 @@ make conferir e=12
 ---
 
 # ➡️ Continue em [trilha/13_previsao_em_lote/README.md](../13_previsao_em_lote/README.md)
+
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
+
+- [Como os Vieses Afetam Modelos Previsivos](https://www.youtube.com/shorts/KQkx6nQ5IAk) — corte rápido
+<!-- videos:fim -->

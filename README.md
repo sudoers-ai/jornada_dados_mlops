@@ -250,7 +250,7 @@ O curso **MLOps na Prática** é a base teórica desta disciplina (em breve no c
 aponta o vídeo que casa com ela; abaixo ficam os cortes de apoio e as aulas para aprofundar.
 
 <!-- videos:inicio apoio -->
-## 📚 Material de apoio
+## 🎬 Cortes de apoio
 
 Cortes rápidos que ajudam no dia a dia.
 
@@ -265,11 +265,12 @@ Cortes rápidos que ajudam no dia a dia.
 <!-- videos:inicio aprofundar -->
 ## Para aprofundar
 
-Aulas mais longas, para quem quer ir além da trilha.
+Aulas e artigos mais longos, para quem quer ir além da trilha.
 
 **MLOps, do modelo ao serviço confiável**
 
 - [Aula 03 - Ferramentas e metodologia para governança](https://www.youtube.com/watch?v=p-1COTAHoS4)
+- [Capítulo 08 — A Era da Inteligência: Quando os Sistemas Começaram a Decidir](https://medium.com/@aquino.vale/cap%C3%ADtulo-08-a-era-da-intelig%C3%AAncia-quando-os-sistemas-come%C3%A7aram-a-decidir-2d597759678c) — artigo
 <!-- videos:fim aprofundar -->
 
 **📖 Artigos** (Medium, para ler com calma):

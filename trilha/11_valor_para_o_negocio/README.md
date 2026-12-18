@@ -244,3 +244,9 @@ make conferir e=11
 ---
 
 # ➡️ Continue em [trilha/12_erro_por_grupo/README.md](../12_erro_por_grupo/README.md)
+
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
+
+- [A Importância do Contexto nos Negócios e Modelos Simples](https://www.youtube.com/shorts/SzYp7v8MonU) — corte rápido
+<!-- videos:fim -->

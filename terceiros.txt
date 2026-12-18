@@ -16,6 +16,3 @@ redis
 neo4j
 cassandra
 clickhouse/clickhouse-server
-# imagem do exercicio antifraude: o aluno a constroi (servico/Dockerfile, make imagem).
-# Nao e terceiro; entra aqui porque a sentinela da familia so aceita familia ou esta lista.
-jornada_dados_mlops/antifraude

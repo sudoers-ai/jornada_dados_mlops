@@ -4,6 +4,7 @@
 # Gere/confira com: python3 gerar_videos.py [--conferir]
 canal: "@TalkSudoers"
 catalogo: ferramentas/familia/videos/canal_2026-12-18.tsv
+catalogo_medium: ferramentas/familia/videos/medium_2026-12-18.tsv
 curso_readme: README.md
 etapas_glob: trilha/*/README.md
 chamados_path: cenarios/{c}/chamado.md
@@ -12,18 +13,24 @@ chamados_path: cenarios/{c}/chamado.md
 # O curso MLOps na Pratica ainda nao esta publicado; as etapas usam as aulas ja
 # no ar dos cursos de ML e de Big Data.
 etapas:
-  1:
+  01_do_registry_a_imagem:
     - JjW6LEd0ExM
     - FGNX5V7Ug-8
-  2:
+  02_testes_e_ci:
     - FGNX5V7Ug-8
-  3:
+  03_pipeline_reprodutivel:
     - 7H4eg46n2qo
     - UDI1iL6KMgQ
     - RlaFzdT26eE
     - h1tiPPxNIj4
-  9:
+    - kWVAAT_fgEs
+  09_governanca:
     - SaSXiymcBUE
+    - tRqdzuiGugA
+  11_valor_para_o_negocio:
+    - SzYp7v8MonU
+  12_erro_por_grupo:
+    - KQkx6nQ5IAk
 
 # Aula de governanca ligada ao chamado senior, para quem quer ir alem da trilha.
 aprofundar:
@@ -31,9 +38,15 @@ aprofundar:
     - p-1COTAHoS4
 
 # Cortes de apoio sobre praticas de MLOps.
+apoio_titulo: "## 🎬 Cortes de apoio"
 apoio:
   Práticas de MLOps em 1 minuto:
     - kWVAAT_fgEs
     - jC7NVm31doc
     - tRqdzuiGugA
     - dyS5cCTjBJE
+
+# Artigos do Medium (so ids: o hex no fim da URL, do catalogo do Medium), por tema.
+artigos_aprofundar:
+  MLOps, do modelo ao serviço confiável:
+    - 2d597759678c
