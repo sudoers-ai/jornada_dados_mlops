@@ -18,7 +18,7 @@ sem resposta:
 1. **Do que a produção depende?** Se o MLflow cair, a API cai junto?
 2. **O que estava no ar ontem às 3h10?** "O que o alias apontava quando alguém chamou
    `/recarregar`" não é uma resposta que se audita.
-3. **Onde ela roda?** Na mesma caixa de ferramentas de 1,2 GB do Jupyter, com o código montado
+3. **Onde ela roda?** Na mesma caixa de ferramentas de 1,6 GB do Jupyter, com o código montado
    da sua pasta. É o "na minha máquina funciona", agora com um modelo dentro.
 
 A resposta do MLOps: o que vai para produção é um **artefato imutável**, uma imagem com o código, o
@@ -193,7 +193,7 @@ docker image inspect jornada_dados_mlops/antifraude:v1 --format '{{json .Config.
 docker image history jornada_dados_mlops/antifraude:v1
 ```
 
-Cerca de 500 MB, contra 1,2 GB da caixa de ferramentas. O `history` mostra as camadas na ordem do
+Cerca de 500 MB, contra 1,6 GB da caixa de ferramentas. O `history` mostra as camadas na ordem do
 Dockerfile. Rode `make imagem` de novo: tudo sai do cache (`CACHED`) e leva segundos. Mude uma
 linha do `servico/app.py` e rode outra vez: só as camadas dos passos 4 a 7 são refeitas.
 
