@@ -77,7 +77,7 @@ não testa nada.
 
 Crie o arquivo **`testes/test_features.py`**:
 
-<!-- arquivo: gabarito/02/testes/test_features.py -->
+<!-- arquivo: testes/test_features.py -->
 ```python
 # -*- coding: utf-8 -*-
 """
@@ -161,7 +161,7 @@ make testar t=test_features.py
 
 Crie o arquivo **`testes/test_modelo.py`**:
 
-<!-- arquivo: gabarito/02/testes/test_modelo.py -->
+<!-- arquivo: testes/test_modelo.py -->
 ```python
 # -*- coding: utf-8 -*-
 """
@@ -222,7 +222,7 @@ make testar t=test_modelo.py
 
 Crie o arquivo **`testes/test_api.py`**:
 
-<!-- arquivo: gabarito/02/testes/test_api.py -->
+<!-- arquivo: testes/test_api.py -->
 ```python
 # -*- coding: utf-8 -*-
 """
@@ -306,7 +306,7 @@ na que está no ar. Pôr a imagem no ar é **entrega contínua** (CD), assunto d
 O GitHub Actions lê os arquivos da pasta `.github/workflows`. Crie o arquivo
 **`.github/workflows/ci.yml`**:
 
-<!-- arquivo: gabarito/02/.github/workflows/ci.yml -->
+<!-- arquivo: .github/workflows/ci.yml -->
 ```yaml
 # O CI do antifraude: a cada push e a cada pull request, uma maquina zerada
 # do GitHub faz o mesmo que voce faz na sua: sobe o ambiente e roda o make ci.
@@ -404,7 +404,8 @@ os seus testes contra os seis mutantes.)
 | `o código ou os testes mudaram depois do último make ci` | `make ci` de novo |
 | `o workflow tem que rodar make subir e depois make ci` | Confira a ordem dos passos no `ci.yml` |
 | `o .github/workflows/ci.yml não é um YAML válido` | Indentação com espaços, nunca com tab |
-| Travei | `make gabarito e=2` (os seus arquivos, se existirem, são mantidos) |
+
+🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=2` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 ## ✅ Antes de seguir
 

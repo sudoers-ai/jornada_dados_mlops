@@ -2,7 +2,7 @@
 precisa_no_ar postgres mlflow jupyter
 precisa_producao
 [ -f observabilidade/alertas.yml ] \
-  || recusa "Este chamado é dos alertas da etapa 7: faça-a antes (observabilidade/alertas.yml). Travou? make gabarito e=7"
+  || recusa "Este chamado é dos alertas da etapa 7: faça-a antes (observabilidade/alertas.yml). 🧭 Travou? Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode \`make conferir e=7\` para ver o que falta e peça ajuda na Recepção da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta."
 [ "$(docker inspect -f '{{.State.Running}}' mlops_prometheus 2>/dev/null)" = true ] \
   || recusa "O Prometheus está desligado. Rode: make observar"
 o=$(outro "$(ativo)")

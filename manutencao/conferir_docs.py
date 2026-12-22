@@ -8,12 +8,9 @@ Confere se a documentacao diz a verdade sobre o repositorio:
   2. todo `make <alvo>` citado existe, e todo e=N e uma etapa;
   3. todo arquivo `pasta/arquivo` citado em codigo no texto existe
      (menos os que o aluno cria: servico/Dockerfile e servico/modelo/);
-  4. o Dockerfile do roteiro da etapa 1 e o do gabarito sao o mesmo;
-  5. todo bloco de codigo marcado com <!-- arquivo: gabarito/... --> e
-     igual ao arquivo do gabarito (o aluno copia do roteiro; o make
-     gabarito copia do gabarito: os dois tem que dar o mesmo resultado).
+  4. o gabarito (alvo, arquivos e mencao em mensagem) nao voltou ao
+     repositorio publico.
 """
-import glob
 import os
 import re
 import sys
@@ -98,25 +95,20 @@ for arq, texto in textos:
         if c not in CRIADOS_PELO_ALUNO and not os.path.exists(os.path.join(RAIZ, c)):
             erros.append("%s: arquivo citado nao existe -> %s" % (arq, c))
 
-# o Dockerfile que o roteiro manda escrever e o do gabarito tem que ser o mesmo (sem o cabecalho)
-roteiro = re.search(r"```dockerfile\n(.*?)```", ler("trilha/01_do_registry_a_imagem/README.md"), re.S).group(1)
-gabarito = ler("gabarito/01/Dockerfile")
-gabarito = gabarito[gabarito.index("# 1. A base"):]
-if roteiro.strip() != gabarito.strip():
-    erros.append("trilha/01: o Dockerfile do roteiro e diferente de gabarito/01/Dockerfile")
+# o gabarito e privado: nem o alvo, nem os arquivos, nem a mencao podem voltar
+for raiz, pastas, nomes in os.walk(RAIZ):
+    pastas[:] = [p for p in pastas if p not in {".git", "saida", "entregas", "chamados", "__pycache__",
+                                                ".ipynb_checkpoints", ".fatos"}]
+    for n in sorted(pastas + nomes):
+        if "gabarito" in n.lower():
+            erros.append("%s: arquivo de gabarito no publico" % os.path.relpath(os.path.join(raiz, n), RAIZ))
+for alvo in sorted(a for a in alvos if a.startswith("gabarito")):
+    erros.append("Makefile: o alvo `make %s` voltou ao publico" % alvo)
+for arq in list(arquivos(".py")) + list(arquivos(".sh")):
+    if not arq.startswith(("manutencao" + os.sep, "carga" + os.sep)) and "make gabarito" in ler(arq):
+        erros.append("%s: mensagem oferece `make gabarito`" % arq)
 
-# os arquivos que o roteiro mostra inteiros tem que ser iguais aos do gabarito
-n_blocos = 0
-for arq in sorted(glob.glob(os.path.join(RAIZ, "trilha", "*", "README.md"))):
-    texto = ler(os.path.relpath(arq, RAIZ))
-    for alvo, bloco in re.findall(r"<!-- arquivo: ([\w./-]+) -->\n```\w*\n(.*?)```", texto, re.S):
-        n_blocos += 1
-        if not os.path.exists(os.path.join(RAIZ, alvo)):
-            erros.append("%s: o bloco aponta para um arquivo que nao existe -> %s" % (os.path.relpath(arq, RAIZ), alvo))
-        elif bloco.strip() != ler(alvo).strip():
-            erros.append("%s: o bloco do roteiro e diferente de %s" % (os.path.relpath(arq, RAIZ), alvo))
-
-print("links: %d   comandos make: %d   etapas: %d   arquivos do gabarito: %d" % (n_links, n_make, len(etapas), n_blocos))
+print("links: %d   comandos make: %d   etapas: %d" % (n_links, n_make, len(etapas)))
 for e in erros:
     print("%s❌%s %s" % (R, F, e))
 if erros:

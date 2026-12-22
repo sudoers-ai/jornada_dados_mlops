@@ -26,5 +26,7 @@ deram certo ficam no cache.
 jornada_dados_mlops/antifraude:v1`. O `make limpar` não apaga imagens.
 
 **Travei.**
-`make gabarito e=N` faz os passos da etapa. Ainda travado? `make diagnostico` e mande a saída para
+🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=N` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
+
+Ainda travado? `make diagnostico` e mande a saída para
 quem estiver te ajudando.

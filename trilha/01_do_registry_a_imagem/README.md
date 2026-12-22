@@ -286,7 +286,8 @@ make conferir e=1
 | `o Docker ainda não considera o mlops_servico saudável` | Espere 20 segundos e confira de novo. Persiste? `make logs s=servico` |
 | `a imagem não está no ar`, depois de um `make derruba` | É o esperado: o `make subir` não liga a imagem. Rode `make servir` |
 | `port is already allocated` no `make servir` | A porta 8200 está ocupada: troque `PORTA_SERVICO` no `.env` |
-| Travei | `make gabarito e=1` faz os passos por você (o seu Dockerfile, se existir, é mantido) |
+
+🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=1` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 ## ✅ Antes de seguir
 

@@ -56,7 +56,7 @@ número.
 
 Crie o arquivo **`monitoramento/grupos.yaml`**:
 
-<!-- arquivo: gabarito/12/monitoramento/grupos.yaml -->
+<!-- arquivo: monitoramento/grupos.yaml -->
 ```yaml
 # Onde olhar o erro do modelo: por grupo (quem) e por periodo (quando).
 # make erro pontua o conjunto de teste com o @champion, junta o rotulo
@@ -81,7 +81,7 @@ piora: 1.5              # uma fatia cujo erro passa de 1,5x o erro geral e desta
 
 Crie o arquivo **`monitoramento/erro.py`**:
 
-<!-- arquivo: gabarito/12/monitoramento/erro.py -->
+<!-- arquivo: monitoramento/erro.py -->
 ```python
 # -*- coding: utf-8 -*-
 """
@@ -185,7 +185,8 @@ make conferir e=12
 | `o monitoramento/grupos.yaml mudou depois do make erro` | `make erro` |
 | `o relatório é da vN; o @champion agora é a vM` | `make erro` |
 | `a trilha não tem nenhum @champion` | `make recomecar` |
-| Travei | `make gabarito e=12` (os seus arquivos, se existirem, são mantidos) |
+
+🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=12` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 ## ✅ Antes de seguir
 

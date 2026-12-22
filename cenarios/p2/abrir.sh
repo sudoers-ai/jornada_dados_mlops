@@ -5,7 +5,7 @@ camp=$(champion); noar=$(no_ar)
 { [ -n "$camp" ] && [ "$noar" = "$camp" ]; } \
   || recusa "A produção não está com o @champion (versão ${camp:-?}; no ar: ${noar:-nada}). Ponha o campeão no ar antes: make deploy v=$camp"
 for f in treino/treinar.py treino/portao.yaml treino/portao.py producao/deploy.sh; do
-  [ -f "$f" ] || recusa "Falta o $f: este chamado pede a trilha até a etapa 5. Travou? make gabarito e=5"
+  [ -f "$f" ] || recusa "Falta o $f: este chamado pede a trilha até a etapa 5. 🧭 Travou? Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode \`make conferir e=5\` para ver o que falta e peça ajuda na Recepção da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta."
 done
 py_linhas cenarios/p2/preparar.py antes
 [ -z "$FALHAS" ] || exit 1

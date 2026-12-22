@@ -1,9 +1,0 @@
-# O portao: o que um @candidato precisa para virar @champion.
-# make portao mede o candidato e o campeao nos mesmos pedidos (o conjunto de teste).
-
-ap_minimo: 0.70            # o mesmo piso do testes/test_modelo.py
-perda_maxima_de_ap: 0.01   # pode perder no maximo 0,01 de AP para o campeao de agora
-fila_maxima: 0.15          # no maximo 15% dos pedidos na fila de revisao
-latencia_p95_ms: 200       # 95% das previsoes de um pedido em ate 200 ms
-tamanho_maximo_mb: 50      # o arquivo do modelo, que vai dentro da imagem
-exige_receita: true        # so entra versao que se refaz (make treinar, etapa 3)

@@ -57,7 +57,7 @@ numa API. A pergunta mudou: **dá para confiar nele em produção, e provar isso
 3. **Cada etapa tem um roteiro** na pasta `trilha/`, com os comandos na ordem.
 4. **Toda etapa termina com uma prova** (`make conferir e=N`), que olha o estado real: a imagem que
    o Docker guardou, o container no ar, o que o MLflow sabe.
-5. **Travou?** `make gabarito e=N` faz os passos por você.
+5. 🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=N` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 ---
 
@@ -217,8 +217,8 @@ investigar. No Sênior, além de investigar, é preciso decidir como o problema 
 | `make conferir c=j1` | resolveu? sem estragar o resto? |
 | `make cenario c=0` | desfaz os chamados abertos (os seus arquivos ficam) |
 
-Os arquivos de cada chamado ficam em `chamados/`, fora do git. O `make gabarito` não
-resolve chamado, e o `make conferir` percebe quem resolve estragando o resto.
+Os arquivos de cada chamado ficam em `chamados/`, fora do git. O `make conferir` percebe quem
+resolve estragando o resto.
 
 > Quem é da Liga Sudoers (Os escolhidos) abre os chamados pela **Jornada**, na tela
 > **Meu trabalho**. Lá o chamado tem relógio, cada dica mostra o preço antes de abrir e
@@ -235,7 +235,6 @@ trilha/        o roteiro passo a passo de cada etapa
 servico/       a imagem de produção: a API, o autoteste e o Dockerfile que você escreve
 api/           a API de jornada_dados_ml (o "antes")
 liga/          o código: o contrato e o pipeline herdados, o ponto de partida e as provas
-gabarito/      o que o make gabarito usa quando você trava
 carga/         do gerador ao Data Warehouse e à tabela ml.pedidos (a mesma de jornada_dados_ml)
 gerador/       o universo da Liga Sudoers (o mesmo gerador e a mesma semente dos outros repositórios)
 scripts/       o que está por trás de cada make
@@ -291,8 +290,7 @@ Deixe seu like e comentário nos vídeos do YouTube, isso ajuda e incentiva noss
 
 ## 🤝 Contribuição
 
-Contribuições são bem-vindas! Abra uma *issue* ou envie um *pull request*. Antes: `make testar-trilha`
-e `make testar-docs`.
+Contribuições são bem-vindas! Abra uma *issue* ou envie um *pull request*. Antes: `make testar-docs`.
 
 ## 📜 Licença
 

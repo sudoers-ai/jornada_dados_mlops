@@ -1539,8 +1539,8 @@ def conferiu(etapa=None, silencioso=True):
         print()
         if rel.pend:
             print("%s❌ %d pendência(s) na etapa %d.%s Corrija e confira de novo." % (R, len(rel.pend), etapa, F))
-            print("   %sRoteiro: %s/README.md · Travou? `make gabarito e=%d` faz os passos por você.%s"
-                  % (C, pasta(etapa), etapa, F))
+            print("   %sRoteiro: %s/README.md%s" % (C, pasta(etapa), F))
+            print("🧭 Travou? Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=%d` para ver o que falta e peça ajuda na Recepção da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta." % etapa)
         else:
             print("%s✅ Etapa %d concluída!%s" % (V, etapa, F))
         print()
