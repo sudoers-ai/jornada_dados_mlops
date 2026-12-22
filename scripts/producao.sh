@@ -125,16 +125,18 @@ _voltar() {
 }
 
 _religar() {
-  local a slot
+  local a slot parada=""
   a=$(ativo)
   [ -z "$a" ] && { echo "  a produção não está no proxy: nada a religar"; return 0; }
+  # só avisa que religou quando o slot ativo ou o proxy estavam parados
+  ligado "$a" && [ "$(docker inspect -f '{{.State.Running}}' mlops_proxy 2>/dev/null)" = "true" ] || parada=1
   for slot in azul verde; do
     docker image inspect "jornada_dados_mlops/antifraude:$slot" >/dev/null 2>&1 && \
       $_DC up -d --no-deps "$slot" >/dev/null 2>&1
   done
   esperar_saudavel "$a" || { echo "❌ o slot $a não ficou saudável" >&2; return 1; }
   $_DC up -d --no-deps proxy >/dev/null 2>&1
-  echo "✅ produção religada: o proxy manda para o $a (versão $(versao_do_slot "$a"))"
+  [ -z "$parada" ] || echo "✅ produção religada: o proxy manda para o $a (versão $(versao_do_slot "$a"))"
 }
 
 if [ "${BASH_SOURCE[0]}" = "$0" ]; then
