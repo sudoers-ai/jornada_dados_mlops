@@ -108,16 +108,19 @@ GNU Make 4.3
 
 ## Passo 4 — Baixar o repositório no lugar certo
 
-No terminal do Ubuntu:
+No terminal do Ubuntu, uma linha de cada vez:
 
 ```bash
-cd ~
+mkdir -p ~/jornada
+cd ~/jornada
 git clone https://github.com/sudoers-ai/jornada_dados_mlops.git
 cd jornada_dados_mlops
 ```
 
+É a mesma pasta do botão **Instalar**, então a Jornada reconhece a cópia. Se ela já estiver aberta, recarregue a página.
+
 > ⚠️ **Clone dentro do Linux (`~`), e não numa pasta do Windows
-> (`/mnt/c/...`).** O `cd ~` da primeira linha existe para isso. O Docker
+> (`/mnt/c/...`).** O `cd ~/jornada` existe para isso. O Docker
 > fica muito mais lento quando lê arquivos que estão no disco do Windows, e
 > os finais de linha podem quebrar os scripts.
 
@@ -139,7 +142,7 @@ Python, Anaconda nem Jupyter no Windows.
 > pasta do repositório, com `servico/`, `trilha/` e `liga/`.
 
 **Onde ficam os arquivos que você cria.** Dentro do Linux, em
-`~/jornada_dados_mlops` (o `servico/Dockerfile` da etapa 1, por exemplo).
+`~/jornada/jornada_dados_mlops` (o `servico/Dockerfile` da etapa 1, por exemplo).
 Edite com o VS Code (`code .` no terminal do Ubuntu, com a extensão WSL) ou
 com o editor do próprio JupyterLab. O seu trabalho continua lá depois de
 `make derruba`.
@@ -162,12 +165,12 @@ JupyterLab, abra outro Ubuntu pelo menu Iniciar, ou uma nova aba no Windows
 Terminal, e entre na pasta:
 
 ```bash
-cd ~/jornada_dados_mlops
+cd ~/jornada/jornada_dados_mlops
 ```
 
 **Ao fim da aula.** `make derruba` para os containers e mantém o seu
 progresso. Na próxima aula: abra o Docker Desktop, abra o Ubuntu,
-`cd ~/jornada_dados_mlops` e `make subir`.
+`cd ~/jornada/jornada_dados_mlops` e `make subir`.
 
 ---
 
@@ -180,8 +183,8 @@ progresso. Na próxima aula: abra o Docker Desktop, abra o Ubuntu,
 | `The command 'docker' could not be found in this WSL 2 distro` | A integração com o WSL está desligada | Passo 2, item 4 |
 | `wsl --install` não é reconhecido | Windows desatualizado | Rode o Windows Update e tente de novo |
 | Erro de virtualização ao instalar o WSL ou o Docker | A virtualização está desligada no BIOS/UEFI | Ligue *Intel VT-x* ou *AMD-V* (ou *SVM*) no BIOS do computador |
-| Tudo muito lento | O repositório está em `/mnt/c/...` | Rode `pwd`. Se o caminho começar com `/mnt/`, clone de novo dentro de `~` (passo 4) |
-| `$'\r': command not found` ou `bad interpreter` | Os arquivos foram baixados com final de linha do Windows | Clone de novo **pelo terminal do Ubuntu**, dentro de `~` |
+| Tudo muito lento | O repositório está em `/mnt/c/...` | Rode `pwd`. Se o caminho começar com `/mnt/`, clone de novo dentro de `~/jornada` (passo 4) |
+| `$'\r': command not found` ou `bad interpreter` | Os arquivos foram baixados com final de linha do Windows | Clone de novo **pelo terminal do Ubuntu**, dentro de `~/jornada` |
 | O computador fica sem memória | O WSL usa, por padrão, até metade da RAM | Feche o que não estiver usando. A trilha roda com 8 GB de RAM |
 | `http://localhost:8899` não abre no navegador | O JupyterLab ainda está subindo, ou o Docker foi fechado | `make status`. Espere os containers ficarem `healthy` |
 | `ports are not available` ou `address already in use` no `make subir` | Outro programa do Windows usa uma das portas (8899, 5051, 8101 ou 5470) | Abra o arquivo `.env` (`nano .env`), troque `PORTA_JUPYTER=8899` por `PORTA_JUPYTER=8999` (ou `PORTA_POSTGRES=5470` por `5570`), salve com `Ctrl+O`, `Enter`, `Ctrl+X` e rode `make subir` de novo. O endereço passa a ser http://localhost:8999 |
