@@ -201,7 +201,7 @@ make conferir        # todas as etapas prontas
 git pull --ff-only
 ```
 
-Já baixou em outra pasta? Mova a pasta do curso para `~/jornada` e recarregue a página.
+Já baixou em outra pasta e ainda não clicou em **Instalar**? Mova a pasta do curso para `~/jornada` e recarregue a página. Se já clicou, peça ajuda na Recepção da Liga antes de mover.
 
 ---
 
