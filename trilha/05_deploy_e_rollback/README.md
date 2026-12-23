@@ -72,7 +72,7 @@ Montar as peças na ordem certa é com você.
 
 Crie o arquivo **`producao/deploy.sh`**:
 
-<!-- arquivo: gabarito/05/producao/deploy.sh -->
+<!-- arquivo: producao/deploy.sh -->
 ```bash
 #!/usr/bin/env bash
 # ==========================================================================
@@ -204,7 +204,8 @@ make conferir e=5
 | Depois de um `make derruba`, a porta 8200 não responde | `make subir` religa a produção; ou `make producao` |
 | `o producao/deploy.sh mudou depois do último ensaio` | `make ensaio` de novo |
 | `no último ensaio, N pedidos falharam` | O `deploy.sh` vira o tráfego antes do slot novo estar saudável? |
-| Travei | `make gabarito e=5` (o seu `deploy.sh`, se existir, é mantido) |
+
+🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=5` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 ## ✅ Antes de seguir
 

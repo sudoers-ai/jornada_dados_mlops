@@ -50,7 +50,7 @@ Nenhum desses números foi anotado à mão. Saíram do trabalho de cada etapa.
 
 Crie o arquivo **`negocio/premissas.yaml`**:
 
-<!-- arquivo: gabarito/11/negocio/premissas.yaml -->
+<!-- arquivo: negocio/premissas.yaml -->
 ```yaml
 # As premissas do negócio: quanto custa revisar, quanto custa deixar passar.
 # Os números são do financeiro e da operação, não do time de dados.
@@ -79,7 +79,7 @@ quem a forneceu, e não sobre o código.
 
 Crie o arquivo **`negocio/valor.py`**:
 
-<!-- arquivo: gabarito/11/negocio/valor.py -->
+<!-- arquivo: negocio/valor.py -->
 ```python
 # -*- coding: utf-8 -*-
 """
@@ -232,7 +232,8 @@ make conferir e=11
 | `as premissas ou o valor.py mudaram depois do placar` | `make placar` |
 | `o placar é da vN; o @champion agora é a vM` | `make placar` |
 | `a trilha não tem nenhum @champion` | `make recomecar` (o ponto de partida põe o @champion) |
-| Travei | `make gabarito e=11` (os seus arquivos, se existirem, são mantidos) |
+
+🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=11` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 ## ✅ Antes de seguir
 

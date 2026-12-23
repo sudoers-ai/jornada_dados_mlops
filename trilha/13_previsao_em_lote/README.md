@@ -38,7 +38,7 @@ mesmos da etapa 8). O resultado vai para uma tabela nova, `ml.lote`, uma linha p
 
 Crie o arquivo **`lote/lote.yaml`**:
 
-<!-- arquivo: gabarito/13/lote/lote.yaml -->
+<!-- arquivo: lote/lote.yaml -->
 ```yaml
 # A previsao em lote: pontuar de uma vez um lote de pedidos com o @champion
 # e guardar o resultado para o resto da empresa usar.
@@ -56,7 +56,7 @@ destino: ml.lote       # onde o resultado e gravado (uma linha por pedido)
 
 Crie o arquivo **`lote/pontuar.py`**:
 
-<!-- arquivo: gabarito/13/lote/pontuar.py -->
+<!-- arquivo: lote/pontuar.py -->
 ```python
 # -*- coding: utf-8 -*-
 """
@@ -158,7 +158,8 @@ make conferir e=13
 | `o make lote ainda não rodou` | `make lote` |
 | `a probabilidade gravada é diferente da que o @champion dá` | `make lote` de novo (o `@champion` mudou) |
 | `a partição ... está vazia` | `make carregar` |
-| Travei | `make gabarito e=13` (os seus arquivos, se existirem, são mantidos) |
+
+🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=13` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 ## ✅ Antes de seguir
 

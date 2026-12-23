@@ -79,7 +79,7 @@ RUN pip install --require-hashes --no-deps -r /tmp/requirements.lock && pip chec
 ```
 
 O `--require-hashes` faz o `pip` recusar qualquer arquivo cujo sha256 não esteja no lock, e
-qualquer pacote sem hash. O arquivo inteiro está em `gabarito/10/Dockerfile`.
+qualquer pacote sem hash.
 
 ### 10.4 A imagem nova, no ar
 
@@ -189,11 +189,12 @@ make conferir e=10
 | `falta o servico/requirements.lock` | `make travar` |
 | `o PyPI não respondeu` | O `make travar` precisa de internet: tente de novo |
 | `o servico/requirements.lock não é o do requirements.txt de agora` | `make travar` |
-| `o servico/Dockerfile ainda instala sem conferir os hashes` | Seção 10.3: compare com `gabarito/10/Dockerfile` |
+| `o servico/Dockerfile ainda instala sem conferir os hashes` | Seção 10.3 |
 | `THESE PACKAGES DO NOT MATCH THE HASHES` no `make imagem` | O lock foi editado à mão, ou é de outro requirements: `make travar` |
 | `a imagem no ar foi montada sem o --require-hashes` | `make imagem` e `make deploy v=N` (seção 10.4) |
 | `o código ou os testes mudaram depois do último make ci` (etapa 2) | `make ci` |
-| Travei | `make gabarito e=10` (os seus arquivos, se existirem, são mantidos) |
+
+🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=10` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 ## ✅ Antes de seguir
 

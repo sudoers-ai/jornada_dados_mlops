@@ -47,7 +47,7 @@ Quem decide o que é bom o bastante são as suas regras.
 
 Crie o arquivo **`treino/portao.yaml`**:
 
-<!-- arquivo: gabarito/04/treino/portao.yaml -->
+<!-- arquivo: treino/portao.yaml -->
 ```yaml
 # O portao: o que um @candidato precisa para virar @champion.
 # make portao mede o candidato e o campeao nos mesmos pedidos (o conjunto de teste).
@@ -64,7 +64,7 @@ exige_receita: true        # so entra versao que se refaz (make treinar, etapa 3
 
 Crie o arquivo **`treino/portao.py`**:
 
-<!-- arquivo: gabarito/04/treino/portao.py -->
+<!-- arquivo: treino/portao.py -->
 ```python
 # -*- coding: utf-8 -*-
 """
@@ -199,7 +199,8 @@ make conferir e=4
 | `o @candidato já é o @champion` | Não há o que decidir: `make treinar` registra um candidato novo |
 | `o @champion mudou depois do portão` | `make portao` de novo, contra o campeão de agora |
 | `o @champion (versão N) não passou pelo portão` | O alias foi movido à mão: `make treinar`, `make portao` e `make promover` |
-| Travei | `make gabarito e=4` (os seus arquivos, se existirem, são mantidos) |
+
+🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=4` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 ## ✅ Antes de seguir
 

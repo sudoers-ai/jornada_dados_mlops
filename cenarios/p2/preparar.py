@@ -31,7 +31,7 @@ if sys.argv[1:2] == ["antes"]:
     try:
         receita = mlflow.artifacts.load_dict("runs:/%s/receita.yaml" % camp.run_id)
     except Exception:                                    # noqa: BLE001
-        recusa("O @champion (versão %s) não guardou a receita: este chamado pede a trilha até a etapa 5. Travou? make gabarito e=5"
+        recusa("O @champion (versão %s) não guardou a receita: este chamado pede a trilha até a etapa 5. 🧭 Travou? Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=5` para ver o que falta e peça ajuda na Recepção da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta."
                % camp.version)
     # o retreino do mes: a receita do campeao, com o corte tirado da validacao e uma fila de 2%
     receita["threshold"] = {"fila": 0.02}

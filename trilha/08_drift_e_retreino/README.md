@@ -52,7 +52,7 @@ revisão da semana fica perto de 14%: acima dos 10% planejados, como na etapa 11
 
 Crie o arquivo **`treino/vigia.yaml`**:
 
-<!-- arquivo: gabarito/08/treino/vigia.yaml -->
+<!-- arquivo: treino/vigia.yaml -->
 ```yaml
 # O vigia: o que olhar na semana que chegou, e quando agir.
 # make vigiar compara a semana (a tabela ml.producao) com o treino e chama
@@ -81,7 +81,7 @@ que os clientes mudaram. A `acao` é a receita que o gatilho treina; você a esc
 
 Crie o arquivo **`treino/vigia.py`**:
 
-<!-- arquivo: gabarito/08/treino/vigia.py -->
+<!-- arquivo: treino/vigia.py -->
 ```python
 # -*- coding: utf-8 -*-
 """
@@ -143,7 +143,7 @@ roda, fica um run com o que ele viu (a fila, o PSI de cada coluna) e o que decid
 
 Crie o arquivo **`treino/retreino.yaml`**:
 
-<!-- arquivo: gabarito/08/treino/retreino.yaml -->
+<!-- arquivo: treino/retreino.yaml -->
 ```yaml
 # O retreino do gatilho (etapa 8): a receita do campeao, com o threshold
 # tirado das notas da SEMANA que chegou, e nao da validacao.
@@ -183,8 +183,7 @@ do `if`:
 
 O `rc.corte_da_semana` pontua os pedidos da `ml.producao` com o modelo novo e devolve o corte que
 deixa 10% deles para a revisão. E as impressões digitais do run (etapa 3) passam a guardar também
-de que semana o corte saiu (a tag `semana_sha256`). O arquivo inteiro está em
-`gabarito/08/treino/treinar.py`.
+de que semana o corte saiu (a tag `semana_sha256`).
 
 ### 8.6 A promoção
 
@@ -299,7 +298,8 @@ make conferir e=8
 | `o treino/vigia.py errou ... semanas inventadas` | A linha diz qual semana falhou: compare com o roteiro |
 | `o vigia ainda não rodou com as regras de agora` | Você mudou o `treino/vigia.yaml` ou o `treino/vigia.py`: refaça as seções 8.4 e 8.6 a 8.9 |
 | `falta: ...` | A linha seguinte diz qual seção refazer, na ordem: promoção, a mesma semana, a semana normal duas vezes |
-| Travei | `make gabarito e=8` (os seus arquivos, se existirem, são mantidos) |
+
+🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=8` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 ## ✅ Antes de seguir
 

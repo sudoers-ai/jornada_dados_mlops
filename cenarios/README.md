@@ -22,7 +22,6 @@ fora do git.
 
 ## As regras
 
-* **Nenhum atalho resolve.** O `make gabarito` não fecha chamado.
 * **Só vale com o chamado aberto:** a conferência compara com o que o `abrir` guardou.
 * **A conferência refaz a conta:** o `j1` pergunta a versão à produção e ao registry, o `j2`
   pontua o lote de novo e roda os testes do aluno duas vezes, o `j3` monta a imagem, o `p1` faz
@@ -93,7 +92,7 @@ make testar-cenarios            # abre, reprova, pede as 3 dicas e desfaz cada c
 make testar-cenarios s=PASTA    # e roda PASTA/<c>.sh (a solução) e confere que passa
 ```
 
-Antes, a trilha até a etapa 9 (`make gabarito e=1` a `e=9`). O teste guarda e devolve o estado do
+Antes, a trilha até a etapa 9. O teste guarda e devolve o estado do
 aluno (`.cenarios/` e `chamados/`) e desfaz cada chamado antes de abrir o próximo. As soluções do
 `j2`, do `p2`, do `p3`, do `s1`, do `s2` e do `s3` mudam arquivos do aluno (o código, o portão,
 o vigia, o `deploy.sh`, o `app.py`, o `treino/grupos.py`): o `PASTA/<c>.limpar.sh` os devolve.

@@ -17,7 +17,7 @@ V="\033[92m"; R="\033[91m"; C="\033[90m"; N="\033[1m"; F="\033[0m"
 
 if [ ! -f servico/Dockerfile ]; then
   echo -e "  ${R}❌${F} falta o arquivo ${N}servico/Dockerfile${F}: você o escreve na seção 1.4 do roteiro."
-  echo "     Travou? make gabarito e=1"
+  echo "     🧭 Travou? Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode \`make conferir e=1\` para ver o que falta e peça ajuda na Recepção da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta."
   exit 1
 fi
 if [ ! -f servico/modelo/modelo.json ]; then

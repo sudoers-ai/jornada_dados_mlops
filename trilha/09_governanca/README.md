@@ -102,7 +102,7 @@ O registry sabe os números, a receita, o portão e a imagem. Não sabe para que
 responde por ele e o que ele faz com dado pessoal: isso, só uma pessoa sabe. Crie o arquivo
 **`governanca/ficha.yaml`**:
 
-<!-- arquivo: gabarito/09/governanca/ficha.yaml -->
+<!-- arquivo: governanca/ficha.yaml -->
 ```yaml
 # A ficha do antifraude: a parte do model card que o registry nao sabe.
 # Os numeros, a receita, o portao e a trilha o make model-card busca sozinho.
@@ -185,7 +185,7 @@ ele ficou guardado mesmo assim.
 
 Crie o arquivo **`governanca/privacidade.py`**:
 
-<!-- arquivo: gabarito/09/governanca/privacidade.py -->
+<!-- arquivo: governanca/privacidade.py -->
 ```python
 # -*- coding: utf-8 -*-
 """
@@ -280,7 +280,8 @@ make conferir e=9
 | `o governanca/privacidade.py não faz um pseudônimo seguro` | A linha seguinte diz o que falhou: compare com o roteiro |
 | `a varredura achou o id_pessoa em: ...` | `make esquecer` e `make varrer` |
 | `chegou tráfego depois da última varredura` | `make varrer` |
-| Travei | `make gabarito e=9` (os seus arquivos, se existirem, são mantidos) |
+
+🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=9` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 ## ✅ Antes de seguir
 

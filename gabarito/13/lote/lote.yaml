@@ -1,6 +1,0 @@
-# A previsao em lote: pontuar de uma vez um lote de pedidos com o @champion
-# e guardar o resultado para o resto da empresa usar.
-
-alias: champion        # o lote e pontuado pelo modelo que esta em producao
-fonte: sem_rotulo      # o lote: os pedidos da semana que ainda nao tem rotulo
-destino: ml.lote       # onde o resultado e gravado (uma linha por pedido)

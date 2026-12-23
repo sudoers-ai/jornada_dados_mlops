@@ -48,7 +48,6 @@ Todo `make` é um atalho para comandos `docker`. Nada roda direto na sua máquin
 | `make placar` | `python -m liga.placar` | o placar do MLOps: a entrega da trilha e o valor de cada `@champion` em R$, em `negocio/placar.md` (etapa 11) |
 | `make conferir e=1` | `bash scripts/fatos.sh` e `python -m liga.conferir 1` | a prova da etapa |
 | `make progresso` | `python -m liga.progresso` | o placar |
-| `make gabarito e=1` | `bash scripts/gabarito.sh 1` | faz os passos da etapa por você |
 | `make cenarios` | `bash scripts/cenario.sh listar` | os chamados do dia a dia: abertos, resolvidos e as dicas vistas |
 | `make cenario c=j1` | `bash scripts/cenario.sh abrir j1` | abre o chamado `j1`: cria o problema e mostra o pedido (`c=0` desfaz os abertos) |
 | `make dica c=j1` | `bash scripts/cenario.sh dica j1` | a próxima dica do chamado (são 3) |
@@ -61,5 +60,4 @@ Todo `make` é um atalho para comandos `docker`. Nada roda direto na sua máquin
 | `make limpar` | `bash scripts/limpar.sh` (`docker compose down -v`) | mostra o que vai apagar, pede `APAGAR` e **apaga** banco e MLflow |
 | `make consertar` | `docker compose up -d --force-recreate` | recria containers, sem apagar dados |
 | `make diagnostico` | `bash scripts/diagnostico.sh` | relatório para quem for te ajudar |
-| `make testar-trilha` | `bash manutencao/testar_trilha.sh` | manutenção: refaz a trilha pelo gabarito (**apaga** o seu trabalho no MLflow) |
 | `make testar-docs` | `python manutencao/conferir_docs.py` (no container de ferramentas) | manutenção: links e comandos |

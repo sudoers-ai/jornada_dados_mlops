@@ -52,7 +52,7 @@ entre no experimento **antifraude** e abra o run da versão 1 (o mais antigo, ch
 
 Crie o arquivo **`treino/params.yaml`**:
 
-<!-- arquivo: gabarito/03/treino/params.yaml -->
+<!-- arquivo: treino/params.yaml -->
 ```yaml
 # A receita do treino: tudo o que muda o modelo, num arquivo so.
 # make treinar le este arquivo. Mudou uma linha? E outro modelo.
@@ -81,7 +81,7 @@ hiperparâmetros são os do scikit-learn; a semente é o `random_state`.
 
 Crie o arquivo **`treino/treinar.py`**:
 
-<!-- arquivo: gabarito/03/treino/treinar.py -->
+<!-- arquivo: treino/treinar.py -->
 ```python
 # -*- coding: utf-8 -*-
 """
@@ -243,7 +243,8 @@ a última versão.
 | `Não reproduziu` e `a receita não tem semente` | Ponha `semente: 0` e rode `make treinar` de novo |
 | `Não reproduziu` e `mudou desde o treino: o código` | Você mexeu em `liga/` ou no `treinar.py` depois do treino: `make treinar` de novo |
 | `@candidato não aponta para a versão N` | O `treinar.py` termina com `set_registered_model_alias` |
-| Travei | `make gabarito e=3` (os seus arquivos, se existirem, são mantidos) |
+
+🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=3` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 ## ✅ Antes de seguir
 

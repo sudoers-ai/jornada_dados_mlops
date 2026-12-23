@@ -48,7 +48,7 @@ v ?= $(EXPORTADA)
 export VERSAO = v$(v)
 
 .PHONY: ajuda verificar subir carregar ponto-de-partida status derruba limpar logs consertar diagnostico \
-        enderecos psql conferir progresso gabarito recomecar prever exportar imagem testar-imagem servir \
+        enderecos psql conferir progresso recomecar prever exportar imagem testar-imagem servir \
         prever-servico testar mutantes ci treinar reproduzir comparar portao promover deploy rollback ensaio \
         ensaio-ingenuo producao experimento trafego analise observar incidente semana vigiar auditoria assumir model-card varrer esquecer travar ataque placar erro lote testar-trilha testar-docs \
         cenario dica cenarios testar-cenarios \
@@ -274,10 +274,6 @@ progresso:   ## o seu placar na trilha
 	@bash scripts/fatos.sh
 	@$(PY) -m liga.progresso
 
-gabarito:    ## faz por voce os passos de uma etapa (make gabarito e=1)
-	@test -n "$(e)" || (echo "uso: make gabarito e=<numero da etapa>" && exit 1)
-	@bash scripts/gabarito.sh $(e)
-
 recomecar:   ## APAGA o modelo no MLflow e recria o ponto de partida (seus arquivos e imagens ficam)
 	@$(PY) -m liga.limpar
 	@$(PY) -m liga.ponto_de_partida
@@ -298,8 +294,9 @@ cenarios:    ## os chamados do dia a dia: abertos, resolvidos e as dicas vistas
 testar-cenarios: ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA testa tambem as solucoes
 	@bash scripts/testar_cenarios.sh $(s)
 
-testar-trilha: ## (manutencao) faz a trilha inteira pelo gabarito e confere (APAGA o seu trabalho no MLflow)
-	@bash manutencao/testar_trilha.sh
+testar-trilha: ## (manutencao, repo privado) SOLUCOES=pasta: faz a trilha inteira e confere (APAGA o seu trabalho no MLflow)
+	@test -n "$(SOLUCOES)" || (echo "uso: make testar-trilha SOLUCOES=caminho/da/pasta" && exit 1)
+	@bash scripts/trilha_privada.sh "$(SOLUCOES)" bash manutencao/testar_trilha.sh
 
 testar-docs: ## (prova) coerencia dos .md e sentinela da familia de imagens
 	@docker run --rm -v "$$PWD":/app -w /app ghcr.io/sudoers-ai/liga-jupyter:$(FAMILIA) python manutencao/conferir_docs.py
@@ -315,7 +312,7 @@ testar-sem-solucao: subir ## (prova) etapas reprovam sem nada feito + sentinela 
 testar-com-solucao: subir ## (prova, repo privado) aplica SOLUCOES=pasta nos chamados: aprovam, e sem elas reprovam
 	@test -n "$(SOLUCOES)" || (echo "uso: make testar-com-solucao SOLUCOES=caminho/da/pasta" && exit 1)
 	@test -d "$(SOLUCOES)" || { echo "  A pasta das solucoes nao existe: $(SOLUCOES)"; exit 1; }
-	@bash manutencao/testar_trilha.sh
+	@bash scripts/trilha_privada.sh "$(SOLUCOES)" bash manutencao/testar_trilha.sh
 	@bash scripts/testar_cenarios.sh "$(SOLUCOES)"
 
 # ---- restaurar-momento do MLOps: carga GERATIVA (= momento por md5) ----

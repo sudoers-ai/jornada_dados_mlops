@@ -94,7 +94,7 @@ divisão dá a fração que foi para a revisão. É a mesma consulta do painel *
 
 Crie o arquivo **`observabilidade/alertas.yml`**:
 
-<!-- arquivo: gabarito/07/observabilidade/alertas.yml -->
+<!-- arquivo: observabilidade/alertas.yml -->
 ```yaml
 # Os alertas do antifraude. O Prometheus avalia cada regra de 5 em 5 segundos;
 # quando a expressao fica verdadeira pelo tempo do `for`, o alerta dispara.
@@ -216,7 +216,8 @@ make conferir e=7
 | `o alerta ... não disparou` | Confira a expressão e o `for` da regra, `make observar` e o `make incidente` de novo |
 | `o observabilidade/alertas.yml mudou depois do simulado` | `make observar` e os dois `make incidente` de novo |
 | `porta 9190` ou `3100` ocupada | Troque `PORTA_PROMETHEUS` ou `PORTA_GRAFANA` no `.env` |
-| Travei | `make gabarito e=7` (o seu arquivo, se existir, é mantido) |
+
+🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=7` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 ## ✅ Antes de seguir
 

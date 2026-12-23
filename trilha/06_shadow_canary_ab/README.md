@@ -33,7 +33,7 @@ A/B, canary e rollback*.
 
 Crie o arquivo **`treino/desafiante.yaml`**:
 
-<!-- arquivo: gabarito/06/treino/desafiante.yaml -->
+<!-- arquivo: treino/desafiante.yaml -->
 ```yaml
 # O desafiante: a regressao logistica da etapa 9 de jornada_dados_ml, agora
 # com receita. No conjunto de teste ela teve AP maior que a do campeao.
@@ -118,7 +118,7 @@ No canary, cada modelo atendeu **outros** clientes. A diferença entre os grupos
 modelo com o acaso de quem caiu em cada grupo. Para separar os dois, um intervalo de confiança.
 Crie o arquivo **`treino/ab.py`**:
 
-<!-- arquivo: gabarito/06/treino/ab.py -->
+<!-- arquivo: treino/ab.py -->
 ```python
 # -*- coding: utf-8 -*-
 """
@@ -234,7 +234,8 @@ make conferir e=6
 | `o @challenger não é a versão treinada com o treino/desafiante.yaml de agora` | A receita mudou depois do treino: `make treinar receita=treino/desafiante.yaml` |
 | `o treino/ab.py errou ... experimentos inventados` | A linha diz qual experimento falhou: compare com o roteiro |
 | `o tráfego ou o treino/ab.py mudaram depois da última análise` | `make analise` |
-| Travei | `make gabarito e=6` (os seus arquivos, se existirem, são mantidos) |
+
+🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=6` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 ## ✅ Antes de seguir
 

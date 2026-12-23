@@ -50,7 +50,7 @@ precisa_no_ar() {   # servicos do docker-compose.yml: postgres, mlflow, jupyter.
 }
 precisa_producao() {   # a producao azul/verde da etapa 5, atras do proxy
   . scripts/producao.sh
-  [ -n "$(ativo)" ] || recusa "Este chamado é da produção azul/verde: faça antes a etapa 5 (make deploy). Travou? make gabarito e=5"
+  [ -n "$(ativo)" ] || recusa "Este chamado é da produção azul/verde: faça antes a etapa 5 (make deploy). 🧭 Travou? Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode \`make conferir e=5\` para ver o que falta e peça ajuda na Recepção da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta."
   [ "$(docker inspect -f '{{.State.Running}}' mlops_proxy 2>/dev/null)" = true ] \
     || recusa "O proxy da produção está desligado. Rode: make producao"
 }

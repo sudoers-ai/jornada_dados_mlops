@@ -17,7 +17,7 @@ from liga.banco import sql
 try:
     regras = vigia.ler_regras()
 except vigia.VigiaInvalido as e:
-    recusa("%s (este chamado é do vigia da etapa 8; travou? make gabarito e=8)" % e)
+    recusa("%s (este chamado é do vigia da etapa 8). 🧭 Travou? Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=8` para ver o que falta e peça ajuda na Recepção da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta." % e)
 
 
 def pct(x):
