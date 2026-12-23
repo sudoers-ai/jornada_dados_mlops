@@ -27,7 +27,10 @@ devolver() {   # a producao volta a ser a de antes do teste: os slots recriados 
 }
 tentar() {     # tentar <versao>: roda o deploy.sh do aluno; devolve o codigo
   echo -e "  ${C}bash producao/deploy.sh $1${F}"
-  timeout 300 bash producao/deploy.sh "$1" > "$ESTADO/s1.deploy" 2>&1
+  # num terminal, o timeout poe o deploy em segundo plano: se ele (ou o docker compose exec) ler o teclado, o terminal o para
+  # (o Mac nao tem o comando timeout: la, roda sem limite)
+  local limite=""; command -v timeout >/dev/null && limite="timeout --foreground 300"
+  $limite bash producao/deploy.sh "$1" > "$ESTADO/s1.deploy" 2>&1 < /dev/null
 }
 antes=$(fotografia)
 tentar "$X"; cod=$?
